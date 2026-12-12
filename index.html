@@ -1,0 +1,4083 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="C++ Arena — современный тренажер по C++ с задачами, курсом теории и ИИ-решателем." />
+  <title>C++ Arena — тренажер по программированию</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23A855F7'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23060810'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='url(%23g)' stroke-width='1.5'/%3E%3Cpath d='M22 22 L16 32 L22 42' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 22 L44 32 L32 42' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='38' y1='20' x2='28' y2='44' stroke='%23A3E635' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+
+  <style>
+    /* ============================================================
+       БАЗОВАЯ ТЕМА = ТЁМНАЯ (КИБЕР)
+       ============================================================ */
+    :root {
+      color-scheme: dark;
+      --bg: #060810;
+      --bg-panel: rgba(17, 24, 39, 0.65);
+      --bg-panel-2: rgba(26, 34, 53, 0.7);
+      --bg-input: rgba(10, 15, 25, 0.85);
+      --border: rgba(168, 85, 247, 0.15);
+      --border-light: rgba(168, 85, 247, 0.3);
+      --text: #E2E8F0;
+      --text-dim: #94A3B8;
+      --text-muted: #64748B;
+
+      --accent: #A855F7;
+      --accent-hover: #C084FC;
+      --accent-glow: rgba(168, 85, 247, 0.35);
+      --cyan: #22D3EE;
+      --cyan-glow: rgba(34, 211, 238, 0.3);
+      --lime: #A3E635;
+      --lime-glow: rgba(163, 230, 53, 0.3);
+
+      --green: #34D399;
+      --red: #F87171;
+      --yellow: #FBBF24;
+      --blue: #60A5FA;
+
+      --radius: 10px;
+      --radius-sm: 6px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-mono: 'Fira Code', 'Cascadia Code', 'JetBrains Mono', 'Consolas', monospace;
+      --font-heading: inherit;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body.theme-light {
+      color-scheme: light;
+      --bg: #FAFBFC;
+      --bg-panel: #FFFFFF;
+      --bg-panel-2: #F8FAFC;
+      --bg-input: #FFFFFF;
+      --border: #E2E8F0;
+      --border-light: #CBD5E1;
+      --text: #0F172A;
+      --text-dim: #475569;
+      --text-muted: #94A3B8;
+      --accent: #6D28D9;
+      --accent-hover: #7C3AED;
+      --accent-glow: rgba(109, 40, 217, 0.12);
+      --cyan: #0891B2;
+      --cyan-glow: rgba(8, 145, 178, 0.12);
+      --lime: #65A30D;
+      --lime-glow: rgba(101, 163, 13, 0.14);
+      --green: #059669;
+      --red: #DC2626;
+      --yellow: #D97706;
+      --blue: #2563EB;
+    }
+
+    body.theme-coquette {
+      color-scheme: light;
+      --bg: #FFF7FA;
+      --bg-panel: #FFFFFF;
+      --bg-panel-2: #FEF2F5;
+      --bg-input: #FFFFFF;
+      --border: #FBCFE8;
+      --border-light: #F9A8D4;
+      --text: #4A2F3B;
+      --text-dim: #8B6B7C;
+      --text-muted: #B694A8;
+      --accent: #DB2777;
+      --accent-hover: #EC4899;
+      --accent-glow: rgba(219, 39, 119, 0.18);
+      --cyan: #A78BFA;
+      --cyan-glow: rgba(167, 139, 250, 0.18);
+      --lime: #E11D48;
+      --lime-glow: rgba(225, 29, 72, 0.15);
+      --green: #10B981;
+      --red: #E11D48;
+      --yellow: #F59E0B;
+      --blue: #8B5CF6;
+    }
+
+    body.theme-gothic {
+      color-scheme: dark;
+      --bg: #09090B;
+      --bg-panel: #121216;
+      --bg-panel-2: #18181B;
+      --bg-input: #0C0C10;
+      --border: #27272A;
+      --border-light: #3F3F46;
+      --text: #E4E4E7;
+      --text-dim: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #A1A1AA;
+      --accent-hover: #D4D4D8;
+      --accent-glow: rgba(161, 161, 170, 0.15);
+      --cyan: #71717A;
+      --cyan-glow: rgba(113, 113, 122, 0.15);
+      --lime: #881337;
+      --lime-glow: rgba(136, 19, 55, 0.3);
+      --green: #4ADE80;
+      --red: #BE123C;
+      --yellow: #A1A1AA;
+      --blue: #71717A;
+      --font-heading: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ============================================================
+       ФИКС #1: убираем overflow: hidden у html/body,
+       добавляем вертикальный скролл страницы
+       ============================================================ */
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    /* ============================================================
+       ФИКС #2: body — вертикальный flex на всю высоту экрана
+       ============================================================ */
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body.theme-gothic { font-family: Georgia, 'Times New Roman', serif; }
+
+    /* Тонкий фон */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(168, 85, 247, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    body.theme-light::before,
+    body.theme-coquette::before {
+      background-image:
+        linear-gradient(rgba(109, 40, 217, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(109, 40, 217, 0.03) 1px, transparent 1px);
+    }
+    body.theme-gothic::before {
+      background-image:
+        radial-gradient(circle at 30% 20%, rgba(161, 161, 170, 0.03) 0%, transparent 50%);
+    }
+
+    body.theme-gothic .page-header h1,
+    body.theme-gothic .condition-title,
+    body.theme-gothic .modal-title,
+    body.theme-gothic .theory-lesson-title {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      font-style: italic;
+    }
+
+    body.christmas .header::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 2px;
+      background: repeating-linear-gradient(90deg,
+        #EF4444 0, #EF4444 20px,
+        #FBBF24 20px, #FBBF24 40px,
+        #38BDF8 40px, #38BDF8 60px,
+        #22C55E 60px, #22C55E 80px);
+      background-size: 80px 100%;
+      animation: garlandRun 3s linear infinite;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+      z-index: 5;
+    }
+    @keyframes garlandRun {
+      from { background-position: 0 0; }
+      to { background-position: 80px 0; }
+    }
+
+    /* ============================================================
+       ТИПОГРАФИКА
+       ============================================================ */
+    .tech-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .tech-label.accent { color: var(--accent); }
+    .tech-label.cyan { color: var(--cyan); }
+    .tech-label.lime { color: var(--lime); }
+
+    /* ============================================================
+       ИКОНКИ SVG
+       ============================================================ */
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .icon-lg { width: 20px; height: 20px; }
+    .icon-sm { width: 14px; height: 14px; }
+
+    /* ============================================================
+       ШАПКА
+       ============================================================ */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      height: 60px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      z-index: 100;
+      position: relative;
+    }
+    body.theme-light .header,
+    body.theme-coquette .header {
+      background: #FFFFFF;
+    }
+    body.theme-gothic .header {
+      background: #09090B;
+      border-bottom: 1px solid #27272A;
+    }
+
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .logo-icon-wrap {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+    }
+    body.theme-coquette .brand-svg .brand-stroke-1 { stroke: #DB2777; }
+    body.theme-coquette .brand-svg .brand-stroke-2 { stroke: #DB2777; }
+    body.theme-coquette .brand-svg .brand-stroke-3 { stroke: #A78BFA; }
+    body.theme-gothic .brand-svg .brand-stroke-1 { stroke: #A1A1AA; }
+    body.theme-gothic .brand-svg .brand-stroke-2 { stroke: #A1A1AA; }
+    body.theme-gothic .brand-svg .brand-stroke-3 { stroke: #881337; }
+    body.theme-light .brand-svg .brand-stroke-1 { stroke: #6D28D9; }
+    body.theme-light .brand-svg .brand-stroke-2 { stroke: #6D28D9; }
+    body.theme-light .brand-svg .brand-stroke-3 { stroke: #65A30D; }
+
+    body.theme-coquette .logo-icon-wrap::after {
+      content: '🎀';
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      font-size: 13px;
+      transform: rotate(18deg);
+      filter: drop-shadow(0 2px 3px rgba(219, 39, 119, 0.4));
+    }
+    body.theme-gothic .logo-icon-wrap::after {
+      content: '⚜';
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      font-size: 15px;
+      color: #A1A1AA;
+      text-shadow: 0 0 6px rgba(161, 161, 170, 0.5);
+    }
+
+    .santa-hat {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: 38px;
+      height: 38px;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5));
+      transform-origin: 50% 100%;
+      animation: santaWobble 3s ease-in-out infinite;
+      z-index: 2;
+    }
+    .santa-hat.hidden { display: none; }
+
+    @keyframes santaWobble {
+      0%, 100% { transform: rotate(-15deg); }
+      50% { transform: rotate(-5deg); }
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .logo-text .title {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+    .logo-text .title span { color: var(--accent); }
+    .logo-text .subtitle {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+    body.theme-gothic .logo-text .title {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 17px;
+    }
+    body.theme-gothic .logo-text .title span { color: #A1A1AA; }
+
+    .header-tabs {
+      display: flex;
+      gap: 0;
+      height: 100%;
+    }
+
+    .header-tab {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      position: relative;
+    }
+
+    .header-tab:hover { color: var(--text); }
+    .header-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    body.theme-gothic .header-tab.active {
+      border-bottom-color: #881337;
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .header-tab .icon { color: var(--text-muted); }
+    .header-tab.active .icon { color: var(--accent); }
+    body.theme-gothic .header-tab.active .icon { color: #881337; }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .xp-badge, .level-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      font-family: var(--font-mono);
+      transition: all var(--transition);
+    }
+    .xp-badge { color: var(--lime); }
+    .level-badge { color: var(--cyan); }
+    .xp-badge .icon, .level-badge .icon { width: 12px; height: 12px; }
+
+    .theme-switcher {
+      display: flex;
+      gap: 1px;
+      padding: 2px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .theme-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      color: var(--text-muted);
+    }
+    .theme-btn:hover { background: var(--border); color: var(--text); }
+    .theme-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    body.theme-light .theme-btn.active,
+    body.theme-coquette .theme-btn.active,
+    body.theme-gothic .theme-btn.active {
+      color: #fff;
+      background: var(--accent);
+    }
+
+    .xmas-toggle {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      color: var(--text-dim);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .xmas-toggle:hover { color: var(--text); border-color: var(--border-light); }
+    .xmas-toggle.active {
+      background: linear-gradient(135deg, #EF4444, #F59E0B);
+      border-color: #FBBF24;
+      color: #fff;
+    }
+    .xmas-toggle .xmas-icon {
+      font-size: 13px;
+      transition: transform 0.3s ease;
+    }
+    .xmas-toggle.active .xmas-icon { transform: rotate(15deg) scale(1.1); }
+    .xmas-toggle .xmas-label {
+      font-family: var(--font-body);
+    }
+
+    .auth-btn {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .auth-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .auth-btn .icon { color: currentColor; }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 12px 3px 3px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel-2);
+      transition: all var(--transition);
+      max-width: 180px;
+      cursor: pointer;
+    }
+    .user-badge:hover { border-color: var(--border-light); }
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: 0.3px;
+    }
+    .user-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 110px;
+    }
+
+    /* ============================================================
+       СТРОКА СТАТУСА
+       ============================================================ */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 28px;
+      background: var(--bg-panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      flex-shrink: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    body.theme-light .status-bar,
+    body.theme-coquette .status-bar { background: #F8FAFC; }
+    body.theme-gothic .status-bar { background: #0C0C10; border-bottom-color: #27272A; }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .status-item .icon { width: 11px; height: 11px; color: var(--text-muted); }
+    .status-item strong { color: var(--text-dim); font-weight: 600; }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      display: inline-block;
+      margin-right: 2px;
+      animation: statusPulse 2s ease-in-out infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .status-sep {
+      color: var(--border-light);
+      user-select: none;
+    }
+
+    /* ============================================================
+       ФИКС #3: MAIN — flex: 1, растягивается, не перекрывает footer
+       ============================================================ */
+    .main {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .page { display: none; width: 100%; height: 100%; overflow-y: auto; }
+    .page.active { display: block; }
+
+    .page-header {
+      padding: 32px 40px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-panel);
+      flex-shrink: 0;
+    }
+    body.theme-light .page-header,
+    body.theme-coquette .page-header { background: #FFFFFF; }
+    body.theme-gothic .page-header { background: #09090B; border-bottom-color: #27272A; }
+
+    .page-header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      margin-bottom: 4px;
+      font-family: var(--font-heading);
+      line-height: 1.2;
+    }
+    .page-header h1 .accent-mark {
+      background: linear-gradient(135deg, var(--accent), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.theme-gothic .page-header h1 .accent-mark {
+      background: linear-gradient(135deg, #A1A1AA, #D4D4D8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-header p {
+      color: var(--text-dim);
+      font-size: 13.5px;
+      max-width: 720px;
+    }
+
+    body.theme-coquette .page-header h1::before { content: '🎀 '; }
+    body.theme-gothic .page-header h1::before { content: '⚜ '; color: #A1A1AA; }
+
+    /* ============================================================
+       КАТАЛОГ
+       ============================================================ */
+    .catalog-page {
+      padding: 24px 40px 40px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .catalog-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .catalog-toolbar-stats {
+      display: flex;
+      gap: 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .catalog-toolbar-stats strong { color: var(--text); font-weight: 600; }
+
+    .catalog-filters {
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .filter-btn {
+      padding: 5px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .filter-btn:hover { color: var(--text); }
+    .filter-btn.active {
+      background: var(--bg-panel);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      font-weight: 600;
+    }
+    body.theme-gothic .filter-btn.active {
+      background: #27272A;
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .tasks-table {
+      width: 100%;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-family: var(--font-body);
+    }
+    body.theme-light .tasks-table,
+    body.theme-coquette .tasks-table { background: #FFFFFF; }
+    body.theme-gothic .tasks-table { background: #121216; border-color: #27272A; }
+
+    .tasks-table-header {
+      display: grid;
+      grid-template-columns: 40px 60px 1fr 130px 110px 80px;
+      gap: 0;
+      padding: 10px 20px;
+      background: var(--bg-panel-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-family: var(--font-mono);
+    }
+    body.theme-light .tasks-table-header,
+    body.theme-coquette .tasks-table-header { background: #F8FAFC; }
+    body.theme-gothic .tasks-table-header {
+      background: #18181B;
+      border-bottom-color: #27272A;
+      font-family: var(--font-heading);
+      font-style: italic;
+      text-transform: none;
+      font-size: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .task-row {
+      display: grid;
+      grid-template-columns: 40px 60px 1fr 130px 110px 80px;
+      gap: 0;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background var(--transition);
+      align-items: center;
+      font-size: 13.5px;
+    }
+    body.theme-gothic .task-row { border-bottom-color: #27272A; }
+    .task-row:last-child { border-bottom: none; }
+    .task-row:hover { background: var(--bg-panel-2); }
+    body.theme-light .task-row:hover,
+    body.theme-coquette .task-row:hover { background: #F8FAFC; }
+    body.theme-gothic .task-row:hover { background: #18181B; }
+
+    .task-row.solved .task-status-icon { color: var(--green); }
+
+    .task-status-icon {
+      color: var(--border-light);
+      display: flex;
+      align-items: center;
+    }
+    .task-status-icon .icon { width: 16px; height: 16px; }
+
+    .task-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    body.theme-gothic .task-id { font-family: var(--font-heading); font-style: italic; }
+
+    .task-title-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .task-title-cell .title-text {
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    body.theme-gothic .task-title-cell .title-text {
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .task-topic-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-dim);
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    body.theme-light .task-topic-tag,
+    body.theme-coquette .task-topic-tag { background: #F8FAFC; }
+    body.theme-gothic .task-topic-tag {
+      background: #18181B;
+      border-color: #27272A;
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .task-diff-cell {
+      font-size: 12px;
+      font-weight: 600;
+      font-family: var(--font-body);
+    }
+    .task-diff-cell.diff-easy { color: var(--green); }
+    .task-diff-cell.diff-medium { color: var(--yellow); }
+    .task-diff-cell.diff-hard { color: var(--red); }
+
+    .task-xp-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--lime);
+      font-weight: 600;
+      text-align: right;
+    }
+    body.theme-gothic .task-xp-cell { color: #881337; font-family: var(--font-heading); }
+
+    /* ============================================================
+       РЕШЕНИЕ ЗАДАЧИ
+       ============================================================ */
+    .solve-header-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 28px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    body.theme-light .solve-header-bar,
+    body.theme-coquette .solve-header-bar { background: #FFFFFF; }
+    body.theme-gothic .solve-header-bar { background: #09090B; border-bottom-color: #27272A; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-dim);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+    }
+    .back-btn:hover { color: var(--text); border-color: var(--border-light); }
+
+    .solve-layout {
+      display: flex;
+      width: 100%;
+      flex: 1;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .solve-left {
+      width: 42%;
+      min-width: 320px;
+      overflow-y: auto;
+      padding: 24px 28px;
+      border-right: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    body.theme-light .solve-left,
+    body.theme-coquette .solve-left { background: #FFFFFF; }
+    body.theme-gothic .solve-left { background: #0C0C10; border-right-color: #27272A; }
+
+    .solve-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      background: var(--bg-panel-2);
+      min-width: 0;
+    }
+    body.theme-light .solve-right,
+    body.theme-coquette .solve-right { background: #F8FAFC; }
+    body.theme-gothic .solve-right { background: #121216; }
+
+    .condition-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+      font-family: var(--font-heading);
+    }
+    body.theme-gothic .condition-title { font-style: italic; font-weight: 400; }
+
+    .condition-meta {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .condition-meta .badge {
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: var(--bg-panel-2);
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+    }
+
+    .condition-text {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    body.theme-gothic .condition-text { font-family: Georgia, serif; }
+
+    .io-block {
+      border-left: 2px solid var(--border-light);
+      padding: 2px 0 2px 14px;
+      margin-bottom: 16px;
+    }
+    .io-block h3 {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-family: var(--font-mono);
+    }
+    .io-block p { font-size: 13px; color: var(--text-dim); line-height: 1.6; }
+
+    .sample-block {
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    body.theme-light .sample-block,
+    body.theme-coquette .sample-block { background: #F8FAFC; }
+    body.theme-gothic .sample-block { background: #18181B; border-color: #27272A; }
+
+    .sample-block-header {
+      padding: 5px 12px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    body.theme-light .sample-block-header,
+    body.theme-coquette .sample-block-header { background: #FFFFFF; }
+    body.theme-gothic .sample-block-header { background: #0C0C10; border-bottom-color: #27272A; }
+
+    .sample-block pre {
+      padding: 8px 12px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       РЕДАКТОР
+       ============================================================ */
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    body.theme-light .editor-toolbar,
+    body.theme-coquette .editor-toolbar { background: #FFFFFF; }
+    body.theme-gothic .editor-toolbar { background: #0C0C10; border-bottom-color: #27272A; }
+
+    .editor-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .lang-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .editor-toolbar-right {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      font-family: inherit;
+      white-space: nowrap;
+      justify-content: center;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-success {
+      background: var(--lime);
+      color: #060810;
+      font-weight: 600;
+    }
+    body.theme-light .btn-success,
+    body.theme-coquette .btn-success { color: #fff; }
+    .btn-success:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-dim);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      color: var(--text);
+      border-color: var(--border-light);
+      background: var(--bg-panel-2);
+    }
+
+    .btn-ai {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-ai:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid var(--border);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--bg-panel-2);
+      border-color: var(--red);
+    }
+
+    .editor-area {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 16px;
+      background: var(--bg-panel-2);
+      min-height: 308px !important;
+    }
+    body.theme-light .editor-area,
+    body.theme-coquette .editor-area { background: #F8FAFC; }
+    body.theme-gothic .editor-area { background: #121216; }
+
+    .hacker-editor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 280px !important;
+      background: #030508;
+      border: 1px solid #8b5cf6;
+      border-radius: 8px;
+      box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.1);
+      overflow: hidden;
+      display: flex;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    body.theme-gothic .hacker-editor {
+      border-color: #52525B;
+    }
+
+    .line-numbers {
+      flex-shrink: 0;
+      width: 48px;
+      background: rgba(139, 92, 246, 0.04);
+      border-right: 1px solid rgba(139, 92, 246, 0.15);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      pointer-events: none;
+    }
+    body.theme-gothic .line-numbers {
+      background: rgba(161, 161, 170, 0.04);
+      border-right-color: rgba(161, 161, 170, 0.15);
+    }
+
+    .line-numbers-inner {
+      padding: 12px 8px 12px 0;
+      text-align: right;
+      color: rgba(139, 92, 246, 0.5);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre;
+      will-change: transform;
+    }
+    body.theme-gothic .line-numbers-inner { color: rgba(161, 161, 170, 0.5); }
+
+    .code-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .code-container .highlight-layer {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      tab-size: 4;
+      white-space: pre;
+      overflow: hidden;
+      border: none;
+      background: transparent;
+      color: #E2E8F0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .code-container .highlight-layer code {
+      display: block;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      background: transparent !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      color: inherit;
+      white-space: pre;
+      tab-size: 4;
+    }
+
+    .code-container textarea {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      tab-size: 4;
+      white-space: pre;
+      overflow: auto;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      caret-color: #a3e635;
+      resize: none;
+      z-index: 2;
+    }
+
+    .code-container textarea::selection {
+      background: rgba(139, 92, 246, 0.35);
+      color: transparent;
+    }
+
+    .code-container textarea::placeholder {
+      color: rgba(100, 116, 139, 0.65);
+      -webkit-text-fill-color: rgba(100, 116, 139, 0.65);
+      font-style: italic;
+    }
+
+    .hacker-code .hljs { background: transparent !important; color: #E2E8F0 !important; padding: 0 !important; }
+    .hacker-code .hljs-keyword,
+    .hacker-code .hljs-built_in,
+    .hacker-code .hljs-literal { color: #e879f9 !important; }
+    .hacker-code .hljs-meta,
+    .hacker-code .hljs-meta-keyword,
+    .hacker-code .hljs-preprocessor { color: #22d3ee !important; }
+    .hacker-code .hljs-type,
+    .hacker-code .hljs-class,
+    .hacker-code .hljs-title.class_ { color: #22d3ee !important; }
+    .hacker-code .hljs-string,
+    .hacker-code .hljs-char { color: #a3e635 !important; }
+    .hacker-code .hljs-number { color: #a3e635 !important; }
+    .hacker-code .hljs-comment,
+    .hacker-code .hljs-quote { color: #64748b !important; font-style: italic; }
+    .hacker-code .hljs-function,
+    .hacker-code .hljs-title.function_ { color: #c084fc !important; }
+    .hacker-code .hljs-title { color: #f472b6 !important; }
+    .hacker-code .hljs-operator,
+    .hacker-code .hljs-punctuation { color: #94a3b8 !important; }
+    .hacker-code .hljs-variable,
+    .hacker-code .hljs-params,
+    .hacker-code .hljs-attr { color: #e2e8f0 !important; }
+
+    .io-run-panel {
+      display: flex;
+      height: 200px;
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg-panel);
+    }
+    body.theme-light .io-run-panel,
+    body.theme-coquette .io-run-panel { background: #FFFFFF; }
+    body.theme-gothic .io-run-panel { background: #0C0C10; border-top-color: #27272A; }
+
+    .io-run-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .io-run-stdin { border-right: 1px solid var(--border); }
+    body.theme-gothic .io-run-stdin { border-right-color: #27272A; }
+
+    .io-run-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 8px;
+    }
+    body.theme-gothic .io-run-header { border-bottom-color: #27272A; }
+
+    .stdin-textarea {
+      flex: 1;
+      width: 100%;
+      padding: 8px 14px;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text);
+      caret-color: var(--lime);
+    }
+
+    .stdin-textarea::placeholder { color: var(--text-muted); }
+
+    .output-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-dim);
+      line-height: 1.6;
+    }
+
+    .output-body.success { color: var(--green); }
+    .output-body.error { color: var(--red); }
+    .output-body.info { color: var(--cyan); }
+
+    /* ============================================================
+       ТЕОРИЯ
+       ============================================================ */
+    .theory-page {
+      padding: 24px 40px 40px;
+      max-width: 1440px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .theory-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .theory-sidebar {
+      position: sticky;
+      top: 0;
+      border-right: 1px solid var(--border);
+      padding-right: 16px;
+      max-height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+    body.theme-gothic .theory-sidebar { border-right-color: #27272A; }
+
+    .theory-lesson-nav {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-bottom: 1px;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      border-radius: 0;
+    }
+
+    .theory-lesson-nav:hover {
+      color: var(--text);
+      background: var(--bg-panel-2);
+    }
+
+    .theory-lesson-nav.active {
+      color: var(--text);
+      border-left-color: var(--accent);
+      background: var(--bg-panel-2);
+      font-weight: 600;
+    }
+    body.theme-gothic .theory-lesson-nav.active {
+      border-left-color: #881337;
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .theory-lesson-nav .nav-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+      min-width: 18px;
+    }
+    .theory-lesson-nav.done .nav-num::after {
+      content: ' ✓';
+      color: var(--green);
+    }
+
+    .theory-content {
+      min-height: 400px;
+    }
+
+    .theory-lesson-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      letter-spacing: -0.4px;
+      font-family: var(--font-heading);
+    }
+    body.theme-gothic .theory-lesson-title { font-style: italic; font-weight: 400; }
+
+    .theory-lesson-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-bottom: 24px;
+      letter-spacing: 0.2px;
+    }
+
+    .theory-explanation {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+    body.theme-gothic .theory-explanation { font-family: Georgia, serif; }
+
+    .theory-explanation p { margin-bottom: 12px; }
+    .theory-explanation strong { color: var(--accent-hover); font-weight: 600; }
+    body.theme-gothic .theory-explanation strong { color: #D4D4D8; }
+    .theory-explanation ul, .theory-explanation ol { padding-left: 22px; margin: 12px 0; }
+    .theory-explanation li { margin-bottom: 4px; }
+    .theory-explanation code {
+      background: var(--bg-panel-2);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-hover);
+      border: 1px solid var(--border);
+    }
+
+    .theory-example {
+      margin-bottom: 24px;
+    }
+
+    .theory-example-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 14px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      gap: 8px;
+    }
+
+    .theory-example-body {
+      background: #030508;
+      border: 1px solid #8b5cf6;
+      border-radius: 0 0 6px 6px;
+      overflow-x: auto;
+      padding: 12px 0;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    body.theme-gothic .theory-example-body { border-color: #52525B; }
+
+    .theory-example-line {
+      position: relative;
+      padding-left: 46px;
+      padding-right: 14px;
+      min-height: 1.65em;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #E2E8F0;
+    }
+
+    .theory-example-line .theory-line-num {
+      position: absolute;
+      left: 0;
+      width: 34px;
+      text-align: right;
+      padding-right: 8px;
+      color: rgba(139, 92, 246, 0.5);
+      user-select: none;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+    }
+    body.theme-gothic .theory-example-line .theory-line-num { color: rgba(161, 161, 170, 0.5); }
+
+    .theory-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    body.theme-gothic .theory-actions { border-top-color: #27272A; }
+
+    .theory-progress {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================================
+       ИИ-РЕШАТЕЛЬ
+       ============================================================ */
+    .solver-page {
+      padding: 24px 40px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .solver-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .solver-form textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: 14px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.65;
+      resize: vertical;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    body.theme-light .solver-form textarea,
+    body.theme-coquette .solver-form textarea { background: #FFFFFF; }
+    body.theme-gothic .solver-form textarea {
+      background: #121216;
+      border-color: #27272A;
+      font-family: Georgia, serif;
+    }
+    .solver-form textarea:focus { border-color: var(--accent); }
+    .solver-form textarea::placeholder { color: var(--text-muted); }
+
+    .solver-form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .solver-result {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    body.theme-light .solver-result,
+    body.theme-coquette .solver-result { background: #FFFFFF; }
+    body.theme-gothic .solver-result { background: #121216; border-color: #27272A; }
+
+    .solver-result-header {
+      padding: 12px 20px;
+      background: var(--bg-panel-2);
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+    }
+    body.theme-light .solver-result-header,
+    body.theme-coquette .solver-result-header { background: #F8FAFC; }
+    body.theme-gothic .solver-result-header {
+      background: #18181B;
+      border-bottom-color: #27272A;
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .solver-result-body { padding: 20px; }
+    .solver-result-body h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 20px 0 8px;
+      color: var(--text);
+      font-family: var(--font-heading);
+    }
+    .solver-result-body h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      margin: 18px 0 6px;
+      color: var(--text);
+    }
+    body.theme-gothic .solver-result-body h2,
+    body.theme-gothic .solver-result-body h3 { font-style: italic; }
+    .solver-result-body h2:first-child, .solver-result-body h3:first-child { margin-top: 0; }
+    .solver-result-body p, .solver-result-body li {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+    body.theme-gothic .solver-result-body p,
+    body.theme-gothic .solver-result-body li { font-family: Georgia, serif; }
+    .solver-result-body strong { color: var(--text); }
+    .solver-result-body ul, .solver-result-body ol { padding-left: 22px; margin-bottom: 12px; }
+    .solver-result-body hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+    .solver-result-body code:not(.ai-line-code) {
+      background: var(--bg-panel-2);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent-hover);
+      border: 1px solid var(--border);
+    }
+
+    .ai-code-block {
+      margin: 14px 0;
+      background: #030508;
+      border: 1px solid #8b5cf6;
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    body.theme-gothic .ai-code-block { border-color: #52525B; }
+
+    .ai-code-block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 14px;
+      background: rgba(139, 92, 246, 0.06);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+      gap: 8px;
+    }
+
+    .ai-code-block-body {
+      padding: 10px 0;
+      overflow-x: auto;
+    }
+
+    .ai-code-line {
+      position: relative;
+      padding-left: 46px;
+      padding-right: 14px;
+      min-height: 1.65em;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #E2E8F0;
+    }
+
+    .ai-line-num {
+      position: absolute;
+      left: 0;
+      width: 34px;
+      text-align: right;
+      padding-right: 8px;
+      color: rgba(139, 92, 246, 0.5);
+      user-select: none;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+    }
+
+    .ai-line-code { white-space: pre-wrap; word-break: break-word; }
+
+    .ai-runner {
+      margin-top: 16px;
+      background: #030508;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .ai-runner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: rgba(139, 92, 246, 0.06);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+      gap: 8px;
+    }
+
+    .ai-runner-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .ai-runner-col { display: flex; flex-direction: column; min-width: 0; }
+    .ai-runner-col:first-child { border-right: 1px solid rgba(139, 92, 246, 0.15); }
+
+    .ai-runner-label {
+      padding: 6px 14px;
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+    }
+
+    .ai-stdin {
+      min-height: 90px;
+      max-height: 200px;
+      padding: 8px 14px;
+      background: transparent;
+      border: none;
+      outline: none;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #E2E8F0;
+      caret-color: #a3e635;
+    }
+    .ai-stdin::placeholder { color: #475569; }
+
+    .ai-stdout {
+      min-height: 90px;
+      max-height: 200px;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #94A3B8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+      overflow-y: auto;
+    }
+    .ai-stdout.success { color: #a3e635; }
+    .ai-stdout.error { color: #F87171; }
+
+    .ai-runner-actions {
+      padding: 8px 14px;
+      border-top: 1px solid rgba(139, 92, 246, 0.15);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .sandbox-note {
+      margin-top: 14px;
+      padding: 8px 12px;
+      background: var(--bg-panel-2);
+      border-left: 2px solid var(--cyan);
+      border-radius: 0 4px 4px 0;
+      font-size: 12px;
+      color: var(--cyan);
+      font-family: var(--font-mono);
+    }
+
+    .error-box {
+      background: var(--bg-panel);
+      border-left: 2px solid var(--red);
+      border-radius: 0 4px 4px 0;
+      padding: 12px 16px;
+      color: var(--red);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================================
+       ПРОФИЛЬ
+       ============================================================ */
+    .profile-page {
+      padding: 24px 40px 40px;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .profile-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+      background: var(--bg-panel);
+    }
+    body.theme-light .profile-card,
+    body.theme-coquette .profile-card { background: #FFFFFF; }
+    body.theme-gothic .profile-card { background: #121216; border-color: #27272A; }
+
+    .profile-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+    }
+
+    .profile-stat { text-align: left; }
+
+    .profile-stat-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+      font-family: var(--font-mono);
+      letter-spacing: -0.5px;
+    }
+    body.theme-gothic .profile-stat-value { font-family: var(--font-heading); font-style: italic; }
+
+    .profile-stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-weight: 500;
+    }
+
+    .progress-bar-container { margin-top: 20px; }
+    .progress-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+    }
+    .progress-bar-track {
+      height: 6px;
+      background: var(--bg-panel-2);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    body.theme-gothic .progress-bar-track { background: #18181B; }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+
+    .solved-list { margin-top: 12px; }
+    .solved-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    body.theme-gothic .solved-item { border-bottom-color: #27272A; }
+    .solved-item:last-child { border-bottom: none; }
+    .solved-item .check { color: var(--green); font-size: 14px; }
+    .solved-item .name { flex: 1; }
+    .solved-item .xp {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      font-family: var(--font-mono);
+    }
+
+    /* ============================================================
+       МОДАЛЬНОЕ ОКНО
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.2s ease;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 26px 22px;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+      animation: modalSlide 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    body.theme-light .modal-card,
+    body.theme-coquette .modal-card { background: #FFFFFF; }
+    body.theme-gothic .modal-card { background: #121216; border-color: #3F3F46; }
+
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-align: center;
+      font-family: var(--font-heading);
+    }
+    body.theme-gothic .modal-title { font-style: italic; font-weight: 400; }
+
+    .modal-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { color: var(--text); background: var(--bg-panel-2); }
+
+    .modal-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .modal-tab {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-dim);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all var(--transition);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+    .modal-tab:hover { color: var(--text); }
+    .modal-tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    body.theme-gothic .modal-tab.active {
+      border-bottom-color: #881337;
+      font-family: var(--font-heading);
+      font-style: italic;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .auth-form.hidden { display: none; }
+
+    .auth-form input {
+      padding: 10px 12px;
+      background: var(--bg-panel-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    body.theme-gothic .auth-form input {
+      background: #18181B;
+      border-color: #27272A;
+      font-family: Georgia, serif;
+    }
+    .auth-form input:focus { border-color: var(--accent); }
+    .auth-form input::placeholder { color: var(--text-muted); }
+    .auth-form .btn {
+      margin-top: 4px;
+      padding: 10px;
+      font-size: 13.5px;
+    }
+
+    .demo-login {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    body.theme-gothic .demo-login { border-top-color: #27272A; }
+    .demo-login .btn { width: 100%; padding: 10px; font-size: 12.5px; }
+
+    .auth-error {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--bg-panel-2);
+      border-left: 2px solid var(--red);
+      color: var(--red);
+      font-size: 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    .auth-error.hidden { display: none; }
+
+    .auth-success {
+      margin-top: 12px;
+      padding: 8px 12px;
+      background: var(--bg-panel-2);
+      border-left: 2px solid var(--green);
+      color: var(--green);
+      font-size: 12px;
+      border-radius: 0 4px 4px 0;
+    }
+    .auth-success.hidden { display: none; }
+
+    /* ============================================================
+       ФИКС #4: FOOTER — всегда после main, никогда не перекрывает
+       ============================================================ */
+    .footer {
+      position: static !important;
+      top: auto !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: auto !important;
+      z-index: auto !important;
+
+      margin-top: 60px;
+      flex-shrink: 0;
+
+      background: var(--bg-panel);
+      border-top: 1px solid var(--border);
+      padding: 32px 40px 24px;
+    }
+    body.theme-light .footer,
+    body.theme-coquette .footer { background: #FFFFFF; }
+    body.theme-gothic .footer { background: #09090B; border-top-color: #27272A; }
+
+    .footer-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 32px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+    }
+    body.theme-gothic .footer-col h4 {
+      font-family: var(--font-heading);
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-col p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-col li { margin-bottom: 6px; }
+
+    .footer-col a {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-decoration: none;
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .footer-col a:hover { color: var(--accent); }
+
+    .footer-bottom {
+      max-width: 1440px;
+      margin: 24px auto 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    body.theme-gothic .footer-bottom { border-top-color: #27272A; }
+
+    /* ============================================================
+       УТИЛИТЫ
+       ============================================================ */
+    .hidden { display: none !important; }
+    .spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    .code-container textarea::-webkit-scrollbar { width: 10px; height: 10px; }
+    .code-container textarea::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 5px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    /* ============================================================
+       АДАПТИВ
+       ============================================================ */
+    @media (max-width: 900px) {
+      .header {
+        padding: 0 16px;
+        height: auto;
+        min-height: 56px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .header-logo { flex: 1 1 auto; }
+      .header-tabs {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        height: 44px;
+      }
+      .header-tab { padding: 0 12px; font-size: 12.5px; }
+      .header-stats { gap: 5px; }
+      .header-stats .xp-badge,
+      .header-stats .level-badge { padding: 4px 8px; font-size: 11px; }
+      .user-name { display: none; }
+      .user-badge { padding: 3px; max-width: none; }
+      .xmas-toggle .xmas-label { display: none; }
+      .xmas-toggle { padding: 5px 8px; }
+      .theme-btn { width: 24px; height: 24px; font-size: 11px; }
+
+      .status-bar { padding: 6px 16px; font-size: 10.5px; gap: 10px; }
+
+      .page-header { padding: 24px 16px 18px; }
+      .page-header h1 { font-size: 22px; }
+      .catalog-page, .solver-page, .profile-page, .theory-page { padding: 16px 16px 28px; }
+
+      .tasks-table-header { display: none; }
+      .task-row {
+        grid-template-columns: 32px 1fr auto;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .task-row .task-topic-tag { display: none; }
+      .task-row .task-diff-cell { font-size: 11px; }
+      .task-row .task-xp-cell { font-size: 11px; }
+
+      .solve-layout { flex-direction: column; height: auto; overflow: visible; }
+      .solve-left {
+        width: 100%;
+        min-width: 0;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 18px 16px;
+      }
+      .solve-right { flex: none; width: 100%; overflow: visible; }
+      .editor-area { min-height: 308px !important; padding: 8px; }
+      .hacker-editor { min-height: 280px !important; }
+      .editor-toolbar { padding: 8px 12px; }
+      .editor-toolbar-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+        width: 100%;
+      }
+      .editor-toolbar-right .btn:last-child { grid-column: 1 / -1; }
+      .editor-toolbar-right .btn { padding: 7px 10px; font-size: 12px; }
+
+      .io-run-panel { flex-direction: column; height: auto; }
+      .io-run-col { min-height: 140px; }
+      .io-run-stdin { border-right: none; border-bottom: 1px solid var(--border); }
+
+      .line-numbers { width: 40px; }
+      .hacker-editor { font-size: 12.5px; }
+      .code-container textarea,
+      .code-container .highlight-layer,
+      .line-numbers-inner { font-size: 12.5px; }
+
+      .ai-runner-body { grid-template-columns: 1fr; }
+      .ai-runner-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid rgba(139, 92, 246, 0.15);
+      }
+
+      .theory-layout { grid-template-columns: 1fr; }
+      .theory-sidebar {
+        position: static;
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-right: 0;
+        padding-bottom: 8px;
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      .theory-lesson-nav {
+        flex-shrink: 0;
+        margin-bottom: 0;
+        padding: 6px 10px;
+        font-size: 12px;
+        width: auto;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+      }
+      .theory-lesson-nav.active {
+        border-left: none;
+        border-bottom-color: var(--accent);
+        background: transparent;
+      }
+      .theory-lesson-title { font-size: 18px; }
+
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .footer { padding: 24px 16px 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .header-tab { padding: 0 10px; font-size: 12px; }
+      .header-tab span.tab-label { display: none; }
+      .header-tab .icon { width: 18px; height: 18px; }
+      .status-bar { font-size: 10px; }
+      .status-bar .status-item:nth-child(n+4) { display: none; }
+    }
+  </style>
+ <style>
+  html, body { height: auto !important; min-height: 100vh !important; display: flex !important; flex-direction: column !important; }
+  main, .main-content, #app { flex: 1 0 auto !important; position: relative !important; z-index: 1 !important; }
+  footer, .footer { position: static !important; bottom: auto !important; margin-top: 60px !important; width: 100% !important; z-index: 1 !important; }
+</style>
+</head>
+<body>
+
+  <canvas id="snowCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;display:none;"></canvas>
+
+  <header class="header">
+    <a class="header-logo" href="#" onclick="switchPage('catalog'); return false;">
+      <div class="logo-icon-wrap">
+        <svg class="brand-svg" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A855F7"/>
+              <stop offset="100%" stop-color="#22D3EE"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="62" height="62" rx="14" fill="#060810" stroke="url(#brandGrad)" stroke-width="1.5"/>
+          <path class="brand-stroke-1" d="M22 22 L15 32 L22 42" fill="none" stroke="url(#brandGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="brand-stroke-2" d="M32 22 L45 32 L32 42" fill="none" stroke="url(#brandGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <line class="brand-stroke-3" x1="38" y1="20" x2="28" y2="44" stroke="#A3E635" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <svg class="santa-hat hidden" id="santaHat" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="hatGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F87171"/>
+              <stop offset="100%" stop-color="#B91C1C"/>
+            </linearGradient>
+          </defs>
+          <path d="M10 50 Q 14 18 38 8 Q 46 14 50 24 Q 49 42 46 50 Z" fill="url(#hatGrad)"/>
+          <circle cx="44" cy="11" r="7" fill="#FFFFFF"/>
+          <ellipse cx="30" cy="51" rx="22" ry="6.5" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="title"><span>C++</span> Arena</div>
+        <div class="subtitle">by riegrow</div>
+      </div>
+    </a>
+
+    <nav class="header-tabs" id="headerTabs">
+      <button class="header-tab active" data-page="catalog">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="tab-label">Задачи</span>
+      </button>
+      <button class="header-tab" data-page="theory">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="tab-label">Теория</span>
+      </button>
+      <button class="header-tab" data-page="solver">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span class="tab-label">ИИ-Решатель</span>
+      </button>
+      <button class="header-tab" data-page="profile">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/></svg>
+        <span class="tab-label">Профиль</span>
+      </button>
+    </nav>
+
+    <div class="header-stats">
+      <div class="theme-switcher" id="themeSwitcher" title="Тема оформления">
+        <button class="theme-btn active" data-theme="dark" title="Тёмная">🌙</button>
+        <button class="theme-btn" data-theme="light" title="Светлая">☀️</button>
+        <button class="theme-btn" data-theme="coquette" title="Coquette">🎀</button>
+        <button class="theme-btn" data-theme="gothic" title="Gothic">🕯️</button>
+      </div>
+
+      <button class="xmas-toggle" id="xmasToggle" title="Новогодний режим">
+        <span class="xmas-icon">🎄</span>
+        <span class="xmas-label">Новый год</span>
+      </button>
+
+      <button class="auth-btn" id="authBtn">
+        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Войти
+      </button>
+      <div class="user-badge hidden" id="userBadge">
+        <div class="user-avatar" id="userAvatar">?</div>
+        <span class="user-name" id="userName"></span>
+      </div>
+
+      <div class="xp-badge" title="Опыт">
+        <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span id="xpDisplay">0 XP</span>
+      </div>
+      <div class="level-badge" title="Уровень">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span id="levelDisplay">Ур. 1</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-bar">
+    <span class="status-item">
+      <svg class="icon" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      <strong>Компилятор:</strong> GCC 13.2 (C++17)
+    </span>
+    <span class="status-sep">•</span>
+    <span class="status-item">
+      <span class="status-dot"></span>
+      <strong>Серверы:</strong> Online
+    </span>
+    <span class="status-sep">•</span>
+    <span class="status-item">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <strong>Автор:</strong> riegrow
+    </span>
+    <span class="status-sep">•</span>
+    <span class="status-item">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <strong>2026</strong>
+    </span>
+  </div>
+
+  <main class="main">
+
+    <section class="page active" id="page-catalog">
+      <div class="page-header">
+        <div class="page-header-inner">
+          <h1>Каталог <span class="accent-mark">задач</span></h1>
+          <p>20 задач от простых к сложным, выстроенных по хронологии обучения C++</p>
+        </div>
+      </div>
+
+      <div class="catalog-page">
+        <div class="catalog-toolbar">
+          <div class="catalog-toolbar-stats">
+            <span>Всего: <strong id="catalogTotal">20</strong></span>
+            <span>Решено: <strong id="catalogSolved">0</strong> / 20</span>
+            <span>Опыт: <strong id="catalogXP">0</strong> XP</span>
+          </div>
+
+          <div class="catalog-filters" id="catalogFilters">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="easy">Лёгкие</button>
+            <button class="filter-btn" data-filter="medium">Средние</button>
+            <button class="filter-btn" data-filter="hard">Сложные</button>
+          </div>
+        </div>
+
+        <div class="tasks-table">
+          <div class="tasks-table-header">
+            <div></div>
+            <div>#</div>
+            <div>Задача</div>
+            <div>Тема</div>
+            <div>Сложность</div>
+            <div style="text-align:right;">XP</div>
+          </div>
+          <div id="taskGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-theory">
+      <div class="page-header">
+        <div class="page-header-inner">
+          <h1>Теория <span class="accent-mark">C++</span></h1>
+          <p>Пошаговый курс с нуля: от первой программы до олимпиадных задач</p>
+        </div>
+      </div>
+
+      <div class="theory-page">
+        <div class="theory-layout">
+          <aside class="theory-sidebar" id="theorySidebar"></aside>
+          <div class="theory-content" id="theoryContent"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-solve">
+      <div class="solve-header-bar">
+        <button class="back-btn" id="backToCatalog">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Каталог
+        </button>
+        <span class="tech-label" id="solveHeaderLabel"></span>
+      </div>
+
+      <div class="solve-layout">
+        <div class="solve-left" id="solveLeft">
+          <div id="conditionContent"></div>
+        </div>
+
+        <div class="solve-right">
+          <div class="editor-toolbar">
+            <div class="editor-toolbar-left">
+              <span class="lang-badge">C++17</span>
+            </div>
+            <div class="editor-toolbar-right">
+              <button class="btn btn-outline" id="btnHint">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Подсказка
+              </button>
+              <button class="btn btn-primary" id="btnRun">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg>
+                Запустить
+              </button>
+              <button class="btn btn-success" id="btnSubmit">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                Сдать
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-area">
+            <div class="hacker-editor hacker-code" id="hackerEditor">
+              <div class="line-numbers">
+                <div class="line-numbers-inner" id="lineNumbers">1</div>
+              </div>
+              <div class="code-container">
+                <pre class="highlight-layer" aria-hidden="true"><code id="highlightCode" class="language-cpp hljs"></code></pre>
+                <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Редактор кода C++" placeholder="// Напишите ваш код на C++ здесь..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="io-run-panel">
+            <div class="io-run-col io-run-stdin">
+              <div class="io-run-header">
+                <span class="tech-label cyan">STDIN</span>
+                <span class="tech-label" style="opacity:0.6;">Входные данные</span>
+              </div>
+              <textarea id="stdinInput" class="stdin-textarea" spellcheck="false" placeholder="Введите входные данные..."></textarea>
+            </div>
+            <div class="io-run-col io-run-stdout">
+              <div class="io-run-header">
+                <span class="tech-label lime">STDOUT</span>
+                <span class="tech-label" id="outputStatus" style="opacity:0.7;"></span>
+              </div>
+              <div class="output-body" id="outputBody">Здесь появится результат...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-solver">
+      <div class="page-header">
+        <div class="page-header-inner">
+          <h1>ИИ-<span class="accent-mark">Решатель</span></h1>
+          <p>Опишите задачу — ИИ структурирует условие, проверит на логические ошибки и предложит решение на C++ с разбором</p>
+        </div>
+      </div>
+
+      <div class="solver-page">
+        <div class="solver-form">
+          <textarea id="solverInput" placeholder="Вставьте условие задачи сюда...&#10;&#10;Например:&#10;Напишите программу, которая считывает два числа и выводит их сумму."></textarea>
+          <div class="solver-form-row">
+            <button class="btn btn-ai" id="btnSolveAI">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              Решить через ИИ
+            </button>
+            <button class="btn btn-outline" id="btnClearSolver">Очистить</button>
+          </div>
+        </div>
+
+        <div id="solverResultContainer"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-profile">
+      <div class="page-header">
+        <div class="page-header-inner">
+          <h1>Профиль</h1>
+          <p>Ваша статистика и достижения</p>
+        </div>
+      </div>
+
+      <div class="profile-page">
+        <div class="profile-card">
+          <div class="profile-stats-grid">
+            <div class="profile-stat">
+              <div class="profile-stat-value" id="profileLevel">1</div>
+              <div class="profile-stat-label">Уровень</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-value" id="profileXP">0</div>
+              <div class="profile-stat-label">Опыт (XP)</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-value" id="profileSolved">0</div>
+              <div class="profile-stat-label">Решено задач</div>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-bar-label">
+              <span>Прогресс до следующего уровня</span>
+              <span id="progressText">0 / 100 XP</span>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h2 style="font-size:15px;font-weight:700;margin-bottom:12px;">Решённые задачи</h2>
+          <div class="solved-list" id="solvedList">
+            <p style="color:var(--text-muted);font-size:13px;">Пока нет решённых задач. Начните с каталога.</p>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-danger hidden" id="btnLogout">Выйти из аккаунта</button>
+          <button class="btn btn-outline" id="btnResetProgress">Сбросить прогресс</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>О проекте</h4>
+        <p>C++ Arena — открытый тренажер по C++ для начинающих и практикующих разработчиков. 20 задач по хронологии обучения, 8 уроков теории с нуля, ИИ-решатель и встроенный компилятор GCC 13.2.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Навигация</h4>
+        <ul>
+          <li><a onclick="switchPage('catalog')">Каталог задач</a></li>
+          <li><a onclick="switchPage('theory')">Теория C++</a></li>
+          <li><a onclick="switchPage('solver')">ИИ-Решатель</a></li>
+          <li><a onclick="switchPage('profile')">Профиль</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Разработка</h4>
+        <p style="margin-bottom:8px;">Автор: <strong style="color:var(--text);">riegrow</strong></p>
+        <p>2026 · C++ Arena<br>Сделано с вниманием к деталям.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Разработано: <strong style="color:var(--text);">riegrow</strong> • 2026</span>
+      <span>C++ Arena • v2.0</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal-title">Вход в аккаунт</div>
+      <div class="modal-subtitle">C++ ARENA</div>
+      <div class="modal-tabs" id="modalTabs">
+        <button class="modal-tab active" data-tab="login">Вход</button>
+        <button class="modal-tab" data-tab="register">Регистрация</button>
+      </div>
+      <form class="auth-form" id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" required autocomplete="email" />
+        <input type="password" id="loginPassword" placeholder="Пароль" required autocomplete="current-password" />
+        <button type="submit" class="btn btn-primary">Войти</button>
+      </form>
+      <form class="auth-form hidden" id="registerForm">
+        <input type="text" id="regName" placeholder="Никнейм" required minlength="2" maxlength="30" autocomplete="nickname" />
+        <input type="email" id="regEmail" placeholder="Email" required autocomplete="email" />
+        <input type="password" id="regPassword" placeholder="Пароль (мин. 4 символа)" required minlength="4" autocomplete="new-password" />
+        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+      </form>
+      <div class="demo-login">
+        <button class="btn btn-ai" id="demoLogin" type="button">Демо-вход в 1 клик</button>
+      </div>
+      <div class="auth-error hidden" id="authError"></div>
+      <div class="auth-success hidden" id="authSuccess"></div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ============================================================
+       1. 20 ЗАДАЧ ПО ХРОНОЛОГИИ ОБУЧЕНИЯ
+       ============================================================ */
+    const TASKS = [
+      { id: 1, title: 'Привет, мир!', difficulty: 'easy', lesson: 1, topic: 'Ввод/вывод',
+        description: 'Выведите строку "Hello, World!".',
+        fullDescription: 'Напишите программу, которая выводит на экран строку "Hello, World!" (без кавычек).',
+        inputFormat: 'Входные данные отсутствуют.',
+        outputFormat: 'Одна строка: Hello, World!',
+        samples: [{ input: '', output: 'Hello, World!' }], xp: 50 },
+      { id: 2, title: 'Сумма и произведение двух чисел', difficulty: 'easy', lesson: 1, topic: 'Арифметика',
+        description: 'Вычислите сумму и произведение двух целых чисел.',
+        fullDescription: 'Считайте два целых числа a и b. Выведите на первой строке их сумму, на второй — произведение.',
+        inputFormat: 'Два целых числа a и b. |a|, |b| ≤ 10^6.',
+        outputFormat: 'Две строки: a+b, затем a·b.',
+        samples: [{ input: '2 3', output: '5\n6' }, { input: '-4 5', output: '1\n-20' }], xp: 50 },
+      { id: 3, title: 'Последняя цифра числа', difficulty: 'easy', lesson: 3, topic: 'Остаток от деления',
+        description: 'Выведите последнюю цифру натурального числа.',
+        fullDescription: 'Считайте натуральное число n и выведите его последнюю цифру с помощью %.',
+        inputFormat: 'Одно натуральное число n (1 ≤ n ≤ 10^9).',
+        outputFormat: 'Одно целое число — последняя цифра.',
+        samples: [{ input: '1234', output: '4' }, { input: '7', output: '7' }, { input: '100', output: '0' }], xp: 50 },
+      { id: 4, title: 'Перевод минут в часы и минуты', difficulty: 'easy', lesson: 3, topic: 'Арифметика',
+        description: 'Переведите минуты в часы и минуты.',
+        fullDescription: 'Считайте m минут. Выведите количество часов и оставшихся минут через пробел.',
+        inputFormat: 'Одно целое число m (0 ≤ m ≤ 10^6).',
+        outputFormat: 'Два числа: часы и минуты.',
+        samples: [{ input: '125', output: '2 5' }, { input: '59', output: '0 59' }, { input: '60', output: '1 0' }], xp: 50 },
+      { id: 5, title: 'Чётное или нечётное', difficulty: 'easy', lesson: 4, topic: 'Условия',
+        description: 'Определите чётность числа.',
+        fullDescription: 'Считайте целое n. Выведите "Even" или "Odd".',
+        inputFormat: 'Одно целое число n (−10^9 ≤ n ≤ 10^9).',
+        outputFormat: '"Even" или "Odd".',
+        samples: [{ input: '4', output: 'Even' }, { input: '7', output: 'Odd' }, { input: '0', output: 'Even' }], xp: 75 },
+      { id: 6, title: 'Максимум из трёх чисел', difficulty: 'easy', lesson: 4, topic: 'Условия',
+        description: 'Найдите наибольшее из трёх чисел.',
+        fullDescription: 'Считайте a, b, c и выведите максимальное.',
+        inputFormat: 'Три целых числа (−10^9 ≤ a, b, c ≤ 10^9).',
+        outputFormat: 'Одно целое число — максимум.',
+        samples: [{ input: '1 5 3', output: '5' }, { input: '-10 -2 -8', output: '-2' }, { input: '7 7 7', output: '7' }], xp: 75 },
+      { id: 7, title: 'Високосный год', difficulty: 'medium', lesson: 4, topic: 'Условия',
+        description: 'Проверьте, високосный ли год.',
+        fullDescription: 'Год високосный, если делится на 4, но не на 100, или делится на 400. Выведите "YES" или "NO".',
+        inputFormat: 'Одно целое year (1 ≤ year ≤ 10^9).',
+        outputFormat: '"YES" или "NO".',
+        samples: [{ input: '2024', output: 'YES' }, { input: '1900', output: 'NO' }, { input: '2000', output: 'YES' }], xp: 75 },
+      { id: 8, title: 'Существует ли треугольник', difficulty: 'medium', lesson: 4, topic: 'Условия',
+        description: 'Проверьте, можно ли построить треугольник.',
+        fullDescription: 'Треугольник существует, если сумма любых двух сторон больше третьей.',
+        inputFormat: 'Три натуральных числа a, b, c (1 ≤ a, b, c ≤ 10^9).',
+        outputFormat: '"YES" или "NO".',
+        samples: [{ input: '3 4 5', output: 'YES' }, { input: '1 2 5', output: 'NO' }, { input: '5 5 5', output: 'YES' }], xp: 75 },
+      { id: 9, title: 'Сумма чисел от 1 до N', difficulty: 'medium', lesson: 5, topic: 'Циклы',
+        description: 'Вычислите сумму 1 + 2 + ... + N.',
+        fullDescription: 'Считайте N и вычислите сумму от 1 до N.',
+        inputFormat: 'Одно натуральное N (1 ≤ N ≤ 10^6).',
+        outputFormat: 'Одно целое — сумма.',
+        samples: [{ input: '10', output: '55' }, { input: '1', output: '1' }, { input: '100', output: '5050' }], xp: 100 },
+      { id: 10, title: 'Факториал числа', difficulty: 'medium', lesson: 5, topic: 'Циклы',
+        description: 'Вычислите n!.',
+        fullDescription: 'Вычислите n! = 1·2·...·n. Для n=0 результат 1.',
+        inputFormat: 'Одно целое n (0 ≤ n ≤ 12).',
+        outputFormat: 'Одно целое — n!.',
+        samples: [{ input: '5', output: '120' }, { input: '0', output: '1' }, { input: '10', output: '3628800' }], xp: 100 },
+      { id: 11, title: 'Количество цифр в числе', difficulty: 'medium', lesson: 5, topic: 'Циклы',
+        description: 'Посчитайте цифры в числе.',
+        fullDescription: 'Считайте n и выведите количество цифр в его десятичной записи.',
+        inputFormat: 'Одно натуральное n (1 ≤ n ≤ 10^18).',
+        outputFormat: 'Одно целое — количество цифр.',
+        samples: [{ input: '12345', output: '5' }, { input: '7', output: '1' }, { input: '1000000', output: '7' }], xp: 100 },
+      { id: 12, title: 'Проверка числа на простоту', difficulty: 'hard', lesson: 5, topic: 'Циклы',
+        description: 'Определите, простое ли число.',
+        fullDescription: 'Простое — натуральное >1, делится только на 1 и на себя. Выведите "YES" или "NO".',
+        inputFormat: 'Одно натуральное n (2 ≤ n ≤ 10^12).',
+        outputFormat: '"YES" или "NO".',
+        samples: [{ input: '7', output: 'YES' }, { input: '12', output: 'NO' }, { input: '2', output: 'YES' }], xp: 125 },
+      { id: 13, title: 'Сумма чётных элементов массива', difficulty: 'medium', lesson: 6, topic: 'Массивы',
+        description: 'Сумма всех чётных элементов массива.',
+        fullDescription: 'Считайте массив и выведите сумму всех его чётных элементов.',
+        inputFormat: 'n (1 ≤ n ≤ 10^5). Далее n целых чисел через пробел.',
+        outputFormat: 'Одно целое — сумма чётных.',
+        samples: [{ input: '5\n1 2 3 4 5', output: '6' }, { input: '4\n2 4 6 8', output: '20' }, { input: '3\n1 3 5', output: '0' }], xp: 100 },
+      { id: 14, title: 'Поиск минимума и максимума', difficulty: 'medium', lesson: 6, topic: 'Массивы',
+        description: 'Минимум и максимум в массиве.',
+        fullDescription: 'Считайте массив и выведите min и max через пробел.',
+        inputFormat: 'n (1 ≤ n ≤ 10^5). Затем n целых (|aᵢ| ≤ 10^9).',
+        outputFormat: 'Два числа: min и max.',
+        samples: [{ input: '5\n3 1 4 1 5', output: '1 5' }, { input: '3\n-10 0 10', output: '-10 10' }, { input: '1\n42', output: '42 42' }], xp: 100 },
+      { id: 15, title: 'Разворот массива', difficulty: 'medium', lesson: 6, topic: 'Массивы',
+        description: 'Выведите массив в обратном порядке.',
+        fullDescription: 'Считайте массив и выведите его в обратном порядке через пробел.',
+        inputFormat: 'n (1 ≤ n ≤ 10^5). Затем n целых через пробел.',
+        outputFormat: 'n чисел в обратном порядке.',
+        samples: [{ input: '5\n1 2 3 4 5', output: '5 4 3 2 1' }, { input: '3\n10 20 30', output: '30 20 10' }], xp: 100 },
+      { id: 16, title: 'Элементы больше соседей', difficulty: 'hard', lesson: 6, topic: 'Массивы',
+        description: 'Элементы, строго большие обоих соседей.',
+        fullDescription: 'Посчитайте, сколько элементов строго больше обоих соседей. Первый и последний не считаются.',
+        inputFormat: 'n (1 ≤ n ≤ 10^5). Затем n целых через пробел.',
+        outputFormat: 'Одно целое — количество локальных максимумов.',
+        samples: [{ input: '5\n1 3 2 5 4', output: '2' }, { input: '6\n1 2 3 4 5 6', output: '0' }, { input: '3\n1 5 2', output: '1' }], xp: 125 },
+      { id: 17, title: 'Подсчёт гласных букв', difficulty: 'medium', lesson: 7, topic: 'Строки',
+        description: 'Посчитайте гласные в строке.',
+        fullDescription: 'Считайте строку и посчитайте количество гласных (a, e, i, o, u, y).',
+        inputFormat: 'Строка s из строчных латинских букв (1 ≤ |s| ≤ 10^5).',
+        outputFormat: 'Одно целое — количество гласных.',
+        samples: [{ input: 'hello', output: '2' }, { input: 'programming', output: '3' }, { input: 'xyz', output: '1' }], xp: 100 },
+      { id: 18, title: 'Проверка на палиндром', difficulty: 'medium', lesson: 7, topic: 'Строки',
+        description: 'Является ли строка палиндромом.',
+        fullDescription: 'Палиндром читается одинаково слева направо и справа налево. Выведите "YES" или "NO".',
+        inputFormat: 'Строка s из строчных латинских букв (1 ≤ |s| ≤ 10^5).',
+        outputFormat: '"YES" или "NO".',
+        samples: [{ input: 'level', output: 'YES' }, { input: 'hello', output: 'NO' }, { input: 'a', output: 'YES' }], xp: 100 },
+      { id: 19, title: 'Максимальная прибыль от акций', difficulty: 'hard', lesson: 8, topic: 'Жадный алгоритм',
+        description: 'Максимальная прибыль за одну сделку.',
+        fullDescription: 'Даны цены по дням. Можно купить в один день, продать в более поздний. Найдите максимальную прибыль (0, если её нет).',
+        inputFormat: 'n (1 ≤ n ≤ 10^5). Затем n цен (0 ≤ pᵢ ≤ 10^9).',
+        outputFormat: 'Одно целое — максимальная прибыль.',
+        samples: [{ input: '6\n7 1 5 3 6 4', output: '5' }, { input: '5\n7 6 4 3 1', output: '0' }, { input: '3\n1 2 3', output: '2' }], xp: 150 },
+      { id: 20, title: 'Правильная скобочная последовательность', difficulty: 'hard', lesson: 8, topic: 'Стек',
+        description: 'Проверьте правильность скобочной последовательности.',
+        fullDescription: 'Дана строка из скобок "()[]{}". Проверьте, является ли она правильной. Выведите "YES" или "NO".',
+        inputFormat: 'Строка s из скобок (1 ≤ |s| ≤ 10^5).',
+        outputFormat: '"YES" или "NO".',
+        samples: [{ input: '()[]{}', output: 'YES' }, { input: '(]', output: 'NO' }, { input: '([{}])', output: 'YES' }, { input: '((()))', output: 'YES' }], xp: 150 }
+    ];
+
+    /* ============================================================
+       2. 8 УРОКОВ ТЕОРИИ
+       ============================================================ */
+    const THEORY_LESSONS = [
+      { id: 1, title: 'Структура программы на C++', subtitle: 'Урок 1 · #include, main, cin, cout', practiceTaskId: 1,
+        explanation: `<p>Каждая программа на C++ начинается с подключения <strong>библиотек</strong>. Самая важная — <strong>&lt;iostream&gt;</strong>: она даёт ввод и вывод.</p>
+          <p><strong>#include &lt;iostream&gt;</strong> — директива препроцессора. <strong>using namespace std;</strong> позволяет писать <code>cout</code> вместо <code>std::cout</code>.</p>
+          <p>Точка входа — функция <strong>main()</strong>. <code>int</code> перед main — тип возвращаемого значения. <code>return 0;</code> — успешное завершение.</p>
+          <p><strong>cin &gt;&gt; a</strong> — ввод. <strong>cout &lt;&lt; a</strong> — вывод. <strong>endl</strong> — перенос строки.</p>`,
+        exampleCode: `#include <iostream>      // Библиотека ввода-вывода
+using namespace std;     // cout вместо std::cout
+
+int main() {             // Точка входа
+    int a;
+    cin >> a;            // Читаем число
+    cout << a << endl;   // Выводим
+    return 0;
+}` },
+      { id: 2, title: 'Переменные и типы данных', subtitle: 'Урок 2 · int, long long, double, char, bool, string', practiceTaskId: 2,
+        explanation: `<p><strong>Переменная</strong> — «коробочка» с именем. У каждой есть <strong>тип</strong>.</p>
+          <ul><li><strong>int</strong> — целое, ±2·10⁹</li><li><strong>long long</strong> — 64 бита, ±9·10¹⁸</li>
+          <li><strong>double</strong> — дробное</li><li><strong>char</strong> — символ: 'A', '7'</li>
+          <li><strong>bool</strong> — true/false</li><li><strong>string</strong> — строка</li></ul>
+          <p>Объявление: <code>int x;</code>. Инициализация: <code>int x = 5;</code>. Всегда инициализируйте.</p>`,
+        exampleCode: `#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    int age = 25;
+    long long big = 1000000000000LL;
+    double pi = 3.14159;
+    char grade = 'A';
+    bool ok = true;
+    string name = "Alice";
+    cout << name << " " << age << endl;
+    return 0;
+}` },
+      { id: 3, title: 'Арифметика и остаток от деления', subtitle: 'Урок 3 · +, -, *, /, %', practiceTaskId: 3,
+        explanation: `<p>Операторы: <strong>+ - * / %</strong>.</p>
+          <p>При делении двух <code>int</code> результат — <code>int</code>. <code>5 / 2 == 2</code>. Для дробного нужен <code>double</code>.</p>
+          <p><strong>%</strong> (остаток) — для проверки чётности (<code>n % 2 == 0</code>) и последней цифры (<code>n % 10</code>).</p>`,
+        exampleCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 17, b = 5;
+    cout << a + b << endl;         // 22
+    cout << a / b << endl;         // 3
+    cout << a % b << endl;         // 2
+    cout << (double)a / b << endl; // 3.4
+    return 0;
+}` },
+      { id: 4, title: 'Условные операторы', subtitle: 'Урок 4 · if, else if, else, &&, ||', practiceTaskId: 5,
+        explanation: `<p><strong>if</strong> — если условие истинно, выполняется блок. <strong>else if</strong> — следующее условие. <strong>else</strong> — иначе.</p>
+          <p>Логика: <code>&&</code> (И), <code>||</code> (ИЛИ), <code>!</code> (НЕ).</p>
+          <p>Сравнения: <code>== != &lt; &gt; &lt;= &gt;=</code>. Не путайте <code>=</code> (присваивание) и <code>==</code> (сравнение).</p>`,
+        exampleCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int score;
+    cin >> score;
+    if (score >= 90) cout << "Отлично" << endl;
+    else if (score >= 70) cout << "Хорошо" << endl;
+    else cout << "Удовлетворительно" << endl;
+    return 0;
+}` },
+      { id: 5, title: 'Циклы', subtitle: 'Урок 5 · for, while, break, continue', practiceTaskId: 10,
+        explanation: `<p><strong>for</strong> — известно число повторений: <code>for (int i = 0; i &lt; n; i++)</code>.</p>
+          <p><strong>while</strong> — пока условие истинно.</p>
+          <p><strong>break</strong> — выход из цикла. <strong>continue</strong> — пропустить остаток итерации.</p>`,
+        exampleCode: `#include <iostream>
+using namespace std;
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i <= 10; i++) sum += i;
+    cout << "Сумма: " << sum << endl;  // 55
+
+    int n = 32, steps = 0;
+    while (n > 1) { n /= 2; steps++; }
+    cout << "Шагов: " << steps << endl; // 5
+    return 0;
+}` },
+      { id: 6, title: 'Массивы и векторы', subtitle: 'Урок 6 · std::vector, push_back, sort', practiceTaskId: 13,
+        explanation: `<p><strong>Массив</strong> — набор элементов одного типа, индексы с нуля.</p>
+          <p><strong>std::vector</strong> — динамический массив. <code>push_back(x)</code>, <code>size()</code>.</p>
+          <p>Сортировка: <code>sort(v.begin(), v.end())</code> за O(n log n).</p>`,
+        exampleCode: `#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    vector<int> v;
+    for (int i = 0; i < n; i++) {
+        int x;
+        cin >> x;
+        v.push_back(x);
+    }
+    sort(v.begin(), v.end());
+    for (int x : v) cout << x << " ";
+    cout << endl;
+    return 0;
+}` },
+      { id: 7, title: 'Работа со строками', subtitle: 'Урок 7 · std::string, length(), substr()', practiceTaskId: 18,
+        explanation: `<p><strong>std::string</strong> — класс для текста. <code>#include &lt;string&gt;</code>.</p>
+          <p><code>length()</code>, <code>size()</code> — длина. <code>s[i]</code> — i-й символ. <code>substr(pos, len)</code> — подстрока.</p>
+          <p><code>cin &gt;&gt; s</code> — до пробела. <code>getline(cin, s)</code> — вся строка.</p>`,
+        exampleCode: `#include <iostream>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+int main() {
+    string s = "Hello";
+    cout << s.length() << endl;   // 5
+    cout << s[0] << endl;         // H
+
+    string r = s;
+    reverse(r.begin(), r.end());
+    cout << r << endl;            // olleH
+    return 0;
+}` },
+      { id: 8, title: 'Как решать олимпиадные задачи', subtitle: 'Урок 8 · Алгоритм мышления', practiceTaskId: 19,
+        explanation: `<p>Чек-лист:</p>
+          <ol><li>Прочитайте условие дважды.</li><li>Разберите формат ввода.</li>
+          <li>Разберите формат вывода.</li><li>Подумайте о граничных случаях.</li>
+          <li>Оцените сложность.</li><li>Напишите решение.</li><li>Протестируйте на примерах.</li></ol>
+          <p><strong>Сложность по n:</strong> n≤10 — O(n!), n≤20 — O(2ⁿ), n≤5000 — O(n²), n≤10⁶ — O(n log n), n≤10⁸ — O(n), n≤10¹⁸ — O(log n).</p>`,
+        exampleCode: `#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+// Максимальная прибыль от акций — жадный алгоритм
+int main() {
+    int n;
+    cin >> n;
+    vector<int> p(n);
+    for (int i = 0; i < n; i++) cin >> p[i];
+    int minP = p[0], best = 0;
+    for (int i = 1; i < n; i++) {
+        best = max(best, p[i] - minP);
+        minP = min(minP, p[i]);
+    }
+    cout << best << endl;
+    return 0;
+}` }
+    ];
+
+    /* ============================================================
+       3. КЛЮЧИ, СОСТОЯНИЕ
+       ============================================================ */
+    const KEY_USERS = 'cpp_arena_users';
+    const KEY_SESSION = 'cpp_arena_session';
+    const KEY_GUEST_PROGRESS = 'cpp_arena_progress';
+    const KEY_XMAS = 'cpp_arena_xmas';
+    const KEY_THEME = 'cpp_arena_theme';
+    const KEY_THEORY = 'cpp_arena_theory';
+
+    const state = {
+      currentPage: 'catalog',
+      currentTaskId: null,
+      currentLessonId: 1,
+      filter: 'all',
+      isRunning: false,
+      isSolving: false,
+      christmas: false,
+      theme: 'dark',
+      currentUser: null,
+      theoryCompleted: []
+    };
+
+    let progress = { xp: 0, solved: [] };
+
+    /* ============================================================
+       4. ПОЛЬЗОВАТЕЛИ
+       ============================================================ */
+    function loadUsers() {
+      try { const raw = localStorage.getItem(KEY_USERS); return raw ? JSON.parse(raw) : []; }
+      catch { return []; }
+    }
+    function saveUsers(users) {
+      try { localStorage.setItem(KEY_USERS, JSON.stringify(users)); } catch {}
+    }
+    function hashPassword(pwd) {
+      let h = 0;
+      for (let i = 0; i < pwd.length; i++) { h = ((h << 5) - h) + pwd.charCodeAt(i); h |= 0; }
+      return 'h' + Math.abs(h).toString(36) + '_' + pwd.length;
+    }
+    function loadProgress() {
+      if (state.currentUser) {
+        return { xp: state.currentUser.xp || 0, solved: Array.isArray(state.currentUser.solved) ? [...state.currentUser.solved] : [] };
+      }
+      try { const raw = localStorage.getItem(KEY_GUEST_PROGRESS); return raw ? JSON.parse(raw) : { xp: 0, solved: [] }; }
+      catch { return { xp: 0, solved: [] }; }
+    }
+    function saveProgress() {
+      if (state.currentUser) {
+        const users = loadUsers();
+        const u = users.find(x => x.id === state.currentUser.id);
+        if (u) { u.xp = progress.xp; u.solved = [...progress.solved]; saveUsers(users); }
+      } else {
+        try { localStorage.setItem(KEY_GUEST_PROGRESS, JSON.stringify(progress)); } catch {}
+      }
+    }
+    function loadTheoryProgress() {
+      try { const raw = localStorage.getItem(KEY_THEORY); return raw ? JSON.parse(raw) : []; }
+      catch { return []; }
+    }
+    function saveTheoryProgress() {
+      try { localStorage.setItem(KEY_THEORY, JSON.stringify(state.theoryCompleted)); } catch {}
+    }
+    function setCurrentUser(user) {
+      const wasGuest = !state.currentUser;
+      state.currentUser = user;
+      if (user) {
+        if (wasGuest && (user.xp === 0 || user.xp == null) && (!user.solved || user.solved.length === 0)) {
+          try {
+            const raw = localStorage.getItem(KEY_GUEST_PROGRESS);
+            if (raw) {
+              const guest = JSON.parse(raw);
+              if ((guest.xp > 0) || (guest.solved && guest.solved.length > 0)) {
+                user.xp = guest.xp;
+                user.solved = guest.solved || [];
+                const users = loadUsers();
+                const u = users.find(x => x.id === user.id);
+                if (u) { u.xp = user.xp; u.solved = [...user.solved]; saveUsers(users); }
+                localStorage.removeItem(KEY_GUEST_PROGRESS);
+              }
+            }
+          } catch {}
+        }
+        try { localStorage.setItem(KEY_SESSION, user.id); } catch {}
+      } else {
+        try { localStorage.removeItem(KEY_SESSION); } catch {}
+      }
+      progress = loadProgress();
+      updateHeaderAuth();
+      updateHeaderStats();
+      updateProfilePage();
+      updateCatalogStats();
+      renderCatalog();
+    }
+    function restoreSession() {
+      try {
+        const userId = localStorage.getItem(KEY_SESSION);
+        if (!userId) return;
+        const users = loadUsers();
+        const user = users.find(u => u.id === userId);
+        if (user) { state.currentUser = user; progress = loadProgress(); }
+      } catch {}
+    }
+    function getInitials(name) {
+      if (!name) return '?';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    function updateHeaderAuth() {
+      const authBtn = document.getElementById('authBtn');
+      const userBadge = document.getElementById('userBadge');
+      const btnLogout = document.getElementById('btnLogout');
+      if (state.currentUser) {
+        authBtn.classList.add('hidden');
+        userBadge.classList.remove('hidden');
+        document.getElementById('userAvatar').textContent = getInitials(state.currentUser.name);
+        document.getElementById('userName').textContent = state.currentUser.name;
+        userBadge.title = `${state.currentUser.name} (${state.currentUser.email})`;
+        if (btnLogout) btnLogout.classList.remove('hidden');
+      } else {
+        authBtn.classList.remove('hidden');
+        userBadge.classList.add('hidden');
+        if (btnLogout) btnLogout.classList.add('hidden');
+      }
+    }
+
+    /* ============================================================
+       5. XP, УРОВНИ
+       ============================================================ */
+    const XP_PER_LEVEL = 100;
+    function getLevel(xp) { return Math.floor(xp / XP_PER_LEVEL) + 1; }
+    function getXPProgress(xp) { return xp % XP_PER_LEVEL; }
+    function addXP(amount) {
+      progress.xp += amount;
+      saveProgress();
+      updateHeaderStats();
+      updateProfilePage();
+      updateCatalogStats();
+    }
+    function updateHeaderStats() {
+      const level = getLevel(progress.xp);
+      const xpEl = document.getElementById('xpDisplay');
+      const levelEl = document.getElementById('levelDisplay');
+      if (xpEl) xpEl.textContent = `${progress.xp} XP`;
+      if (levelEl) levelEl.textContent = `Ур. ${level}`;
+    }
+    function updateCatalogStats() {
+      const solvedEl = document.getElementById('catalogSolved');
+      const xpEl = document.getElementById('catalogXP');
+      const totalEl = document.getElementById('catalogTotal');
+      if (solvedEl) solvedEl.textContent = progress.solved.length;
+      if (xpEl) xpEl.textContent = progress.xp;
+      if (totalEl) totalEl.textContent = TASKS.length;
+    }
+    function updateProfilePage() {
+      const level = getLevel(progress.xp);
+      const xpInLevel = getXPProgress(progress.xp);
+      const levelEl = document.getElementById('profileLevel');
+      const xpEl = document.getElementById('profileXP');
+      const solvedEl = document.getElementById('profileSolved');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      if (levelEl) levelEl.textContent = level;
+      if (xpEl) xpEl.textContent = progress.xp;
+      if (solvedEl) solvedEl.textContent = progress.solved.length;
+      if (progressText) progressText.textContent = `${xpInLevel} / ${XP_PER_LEVEL} XP`;
+      if (progressFill) progressFill.style.width = `${(xpInLevel / XP_PER_LEVEL) * 100}%`;
+
+      const solvedList = document.getElementById('solvedList');
+      if (!solvedList) return;
+      if (progress.solved.length === 0) {
+        solvedList.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">Пока нет решённых задач. Начните с каталога.</p>';
+        return;
+      }
+      solvedList.innerHTML = progress.solved.map(taskId => {
+        const task = TASKS.find(t => t.id === taskId);
+        if (!task) return '';
+        return `<div class="solved-item"><span class="check">✓</span><span class="name">${task.title}</span><span class="xp">+${task.xp} XP</span></div>`;
+      }).join('');
+    }
+
+    /* ============================================================
+       6. НАВИГАЦИЯ
+       ============================================================ */
+    function switchPage(pageName) {
+      state.currentPage = pageName;
+      document.querySelectorAll('.header-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.page === pageName);
+      });
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.toggle('active', page.id === `page-${pageName}`);
+      });
+      if (pageName === 'profile') updateProfilePage();
+      if (pageName === 'theory') renderTheory();
+      if (pageName === 'solve') {
+        requestAnimationFrame(() => {
+          if (typeof syncEditorScroll === 'function') syncEditorScroll();
+        });
+      }
+    }
+
+    document.getElementById('headerTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.header-tab');
+      if (!tab) return;
+      switchPage(tab.dataset.page);
+    });
+
+    /* ============================================================
+       7. УТИЛИТЫ
+       ============================================================ */
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function renderHighlightedCode(code, lang = 'cpp') {
+      const lines = code.split('\n');
+      let highlightedHtml;
+      try {
+        if (window.hljs && typeof hljs.highlight === 'function') {
+          highlightedHtml = hljs.highlight(code, { language: lang, ignoreIllegals: true }).value;
+        } else highlightedHtml = escapeHtml(code);
+      } catch { highlightedHtml = escapeHtml(code); }
+
+      const highlightedLines = highlightedHtml.split('\n');
+      let hasCrossLine = false;
+      for (const line of highlightedLines) {
+        const opens = (line.match(/<span\b[^>]*>/g) || []).length;
+        const closes = (line.match(/<\/span>/g) || []).length;
+        if (opens !== closes) { hasCrossLine = true; break; }
+      }
+      let lineEntries;
+      if (hasCrossLine) {
+        lineEntries = lines.map((line, i) => {
+          let h;
+          if (line === '') h = '&nbsp;';
+          else {
+            try {
+              h = window.hljs ? hljs.highlight(line, { language: lang, ignoreIllegals: true }).value : escapeHtml(line);
+            } catch { h = escapeHtml(line); }
+          }
+          return { num: i + 1, html: h };
+        });
+      } else {
+        lineEntries = highlightedLines.map((h, i) => ({ num: i + 1, html: h === '' ? '&nbsp;' : h }));
+      }
+      return lineEntries.map(o => `<div class="theory-example-line"><span class="theory-line-num">${o.num}</span>${o.html}</div>`).join('');
+    }
+
+    /* ============================================================
+       8. КАТАЛОГ
+       ============================================================ */
+    function renderCatalog() {
+      const grid = document.getElementById('taskGrid');
+      if (!grid) return;
+      let filtered = TASKS;
+      if (state.filter !== 'all') filtered = TASKS.filter(t => t.difficulty === state.filter);
+
+      grid.innerHTML = filtered.map(task => {
+        const solved = progress.solved.includes(task.id);
+        const diffLabel = { easy: 'Легко', medium: 'Средне', hard: 'Сложно' }[task.difficulty];
+        const taskNum = String(task.id).padStart(2, '0');
+        return `
+          <div class="task-row ${solved ? 'solved' : ''}" data-task-id="${task.id}">
+            <div class="task-status-icon">
+              ${solved
+                ? '<svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>'
+                : '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></svg>'}
+            </div>
+            <div class="task-id">${taskNum}</div>
+            <div class="task-title-cell"><span class="title-text">${task.title}</span></div>
+            <div><span class="task-topic-tag">${task.topic}</span></div>
+            <div class="task-diff-cell diff-${task.difficulty}">${diffLabel}</div>
+            <div class="task-xp-cell">+${task.xp}</div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('.task-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const taskId = parseInt(row.dataset.taskId, 10);
+          openTask(taskId);
+        });
+      });
+      updateCatalogStats();
+    }
+
+    document.getElementById('catalogFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.filter = btn.dataset.filter;
+      renderCatalog();
+    });
+
+    /* ============================================================
+       9. ТЕОРИЯ
+       ============================================================ */
+    function renderTheory() {
+      renderTheorySidebar();
+      renderTheoryContent();
+    }
+    function renderTheorySidebar() {
+      const sidebar = document.getElementById('theorySidebar');
+      if (!sidebar) return;
+      sidebar.innerHTML = THEORY_LESSONS.map(lesson => {
+        const done = state.theoryCompleted.includes(lesson.id);
+        const active = state.currentLessonId === lesson.id;
+        return `<button class="theory-lesson-nav ${active ? 'active' : ''} ${done ? 'done' : ''}" data-lesson-id="${lesson.id}">
+          <span class="nav-num">${String(lesson.id).padStart(2, '0')}</span><span>${lesson.title}</span>
+        </button>`;
+      }).join('');
+      sidebar.querySelectorAll('.theory-lesson-nav').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.currentLessonId = parseInt(btn.dataset.lessonId, 10);
+          renderTheory();
+        });
+      });
+    }
+    function renderTheoryContent() {
+      const content = document.getElementById('theoryContent');
+      if (!content) return;
+      const lesson = THEORY_LESSONS.find(l => l.id === state.currentLessonId) || THEORY_LESSONS[0];
+      const highlighted = renderHighlightedCode(lesson.exampleCode, 'cpp');
+      const isDone = state.theoryCompleted.includes(lesson.id);
+
+      content.innerHTML = `
+        <h2 class="theory-lesson-title">${lesson.title}</h2>
+        <div class="theory-lesson-subtitle">${lesson.subtitle}</div>
+        <div class="theory-explanation">${lesson.explanation}</div>
+        <div class="theory-example">
+          <div class="theory-example-header">
+            <span class="tech-label accent">ПРИМЕР</span>
+            <span class="tech-label cyan">Разобранный код</span>
+          </div>
+          <div class="theory-example-body hacker-code">${highlighted}</div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-success" id="theoryPracticeBtn" data-task-id="${lesson.practiceTaskId}">Закрепить на практике →</button>
+          ${!isDone
+            ? `<button class="btn btn-outline" id="theoryMarkDone">Отметить как пройденный</button>`
+            : `<span style="color:var(--green);font-size:13px;font-weight:500;">✓ Урок пройден</span>`}
+        </div>
+        <div class="theory-actions">
+          <div class="theory-progress">Прогресс: ${state.theoryCompleted.length} / ${THEORY_LESSONS.length} уроков</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline" id="theoryPrevBtn" ${state.currentLessonId <= 1 ? 'disabled' : ''}>← Назад</button>
+            <button class="btn btn-outline" id="theoryNextBtn" ${state.currentLessonId >= THEORY_LESSONS.length ? 'disabled' : ''}>Далее →</button>
+          </div>
+        </div>`;
+
+      document.getElementById('theoryPracticeBtn').addEventListener('click', (e) => {
+        const taskId = parseInt(e.currentTarget.dataset.taskId, 10);
+        openTask(taskId);
+      });
+      const markBtn = document.getElementById('theoryMarkDone');
+      if (markBtn) markBtn.addEventListener('click', () => {
+        if (!state.theoryCompleted.includes(lesson.id)) {
+          state.theoryCompleted.push(lesson.id);
+          saveTheoryProgress();
+          addXP(50);
+          renderTheory();
+        }
+      });
+      document.getElementById('theoryPrevBtn').addEventListener('click', () => {
+        if (state.currentLessonId > 1) { state.currentLessonId--; renderTheory(); }
+      });
+      document.getElementById('theoryNextBtn').addEventListener('click', () => {
+        if (state.currentLessonId < THEORY_LESSONS.length) { state.currentLessonId++; renderTheory(); }
+      });
+    }
+
+    /* ============================================================
+       10. РЕДАКТОР
+       ============================================================ */
+    function getStarterTemplate() {
+      return '#include <iostream>\nusing namespace std;\n\nint main() {\n    // Напишите ваш код здесь\n    \n    return 0;\n}';
+    }
+    const codeEditorEl = document.getElementById('codeEditor');
+    const highlightCodeEl = document.getElementById('highlightCode');
+    const highlightLayerEl = document.querySelector('.highlight-layer');
+    const lineNumbersEl = document.getElementById('lineNumbers');
+    const stdinInputEl = document.getElementById('stdinInput');
+
+    function updateHighlight() {
+      if (!codeEditorEl || !highlightCodeEl || !lineNumbersEl) return;
+      const code = codeEditorEl.value || '';
+      if (window.hljs && typeof hljs.highlight === 'function') {
+        try { highlightCodeEl.innerHTML = hljs.highlight(code, { language: 'cpp', ignoreIllegals: true }).value; }
+        catch { highlightCodeEl.textContent = code; }
+      } else highlightCodeEl.textContent = code;
+
+      const linesCount = code.split('\n').length;
+      const nums = [];
+      for (let i = 1; i <= linesCount; i++) nums.push(i);
+      lineNumbersEl.textContent = nums.join('\n');
+      syncEditorScroll();
+    }
+    function syncEditorScroll() {
+      if (!codeEditorEl || !highlightLayerEl || !lineNumbersEl) return;
+      const top = codeEditorEl.scrollTop;
+      const left = codeEditorEl.scrollLeft;
+      highlightLayerEl.scrollTop = top;
+      highlightLayerEl.scrollLeft = left;
+      lineNumbersEl.style.transform = `translateY(${-top}px)`;
+    }
+    function onEditorKeydown(e) {
+      if (!codeEditorEl) return;
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = codeEditorEl.selectionStart;
+        const end = codeEditorEl.selectionEnd;
+        const value = codeEditorEl.value;
+        const INDENT = '    ';
+        if (start === end) {
+          codeEditorEl.value = value.substring(0, start) + INDENT + value.substring(end);
+          codeEditorEl.selectionStart = codeEditorEl.selectionEnd = start + INDENT.length;
+        } else {
+          const before = value.substring(0, start);
+          const selected = value.substring(start, end);
+          const after = value.substring(end);
+          const indented = selected.split('\n').map(line => INDENT + line).join('\n');
+          codeEditorEl.value = before + indented + after;
+          codeEditorEl.selectionStart = start + INDENT.length;
+          codeEditorEl.selectionEnd = end + indented.length - selected.length;
+        }
+        updateHighlight();
+        return;
+      }
+      if (e.key === 'Enter') {
+        const start = codeEditorEl.selectionStart;
+        const end = codeEditorEl.selectionEnd;
+        if (start !== end) return;
+        const value = codeEditorEl.value;
+        const before = value.substring(0, start);
+        const after = value.substring(end);
+        const lastNl = before.lastIndexOf('\n');
+        const currentLine = before.substring(lastNl + 1);
+        const indentMatch = currentLine.match(/^[ \t]*/);
+        let indent = indentMatch ? indentMatch[0] : '';
+        if (currentLine.trimEnd().endsWith('{')) indent += '    ';
+        e.preventDefault();
+        codeEditorEl.value = before + '\n' + indent + after;
+        codeEditorEl.selectionStart = codeEditorEl.selectionEnd = start + 1 + indent.length;
+        updateHighlight();
+      }
+    }
+    if (codeEditorEl) {
+      codeEditorEl.addEventListener('input', updateHighlight);
+      codeEditorEl.addEventListener('scroll', syncEditorScroll, { passive: true });
+      codeEditorEl.addEventListener('keydown', onEditorKeydown);
+      codeEditorEl.addEventListener('click', syncEditorScroll);
+      codeEditorEl.addEventListener('keyup', syncEditorScroll);
+    }
+
+    /* ============================================================
+       11. ОТКРЫТИЕ ЗАДАЧИ
+       ============================================================ */
+    function openTask(taskId) {
+      const task = TASKS.find(t => t.id === taskId);
+      if (!task) return;
+      state.currentTaskId = taskId;
+      const conditionEl = document.getElementById('conditionContent');
+      const diffLabel = { easy: 'Легко', medium: 'Средне', hard: 'Сложно' }[task.difficulty];
+      const diffColor = task.difficulty === 'easy' ? 'green' : task.difficulty === 'medium' ? 'yellow' : 'red';
+      document.getElementById('solveHeaderLabel').textContent = `Задача #${String(task.id).padStart(2, '0')}`;
+
+      conditionEl.innerHTML = `
+        <h1 class="condition-title">${task.title}</h1>
+        <div class="condition-meta">
+          <span class="badge" style="color:var(--${diffColor})">${diffLabel}</span>
+          <span class="badge">${task.topic}</span>
+          <span class="badge">+${task.xp} XP</span>
+          <span class="badge">Урок ${task.lesson}</span>
+          ${progress.solved.includes(task.id) ? '<span class="badge" style="color:var(--green)">✓ Решено</span>' : ''}
+        </div>
+        <div class="condition-text">${task.fullDescription}</div>
+        <div class="io-block"><h3>Входные данные</h3><p>${task.inputFormat}</p></div>
+        <div class="io-block"><h3>Выходные данные</h3><p>${task.outputFormat}</p></div>
+        ${task.samples.map((s, i) => `
+          <div class="sample-block">
+            <div class="sample-block-header">Пример ${i + 1} — Вход</div>
+            <pre>${escapeHtml(s.input || '(пусто)')}</pre>
+            <div class="sample-block-header">Пример ${i + 1} — Выход</div>
+            <pre>${escapeHtml(s.output)}</pre>
+          </div>`).join('')}`;
+
+      if (codeEditorEl) {
+        codeEditorEl.value = getStarterTemplate();
+        codeEditorEl.scrollTop = 0;
+        codeEditorEl.scrollLeft = 0;
+        updateHighlight();
+      }
+      if (stdinInputEl) stdinInputEl.value = task.samples[0] ? task.samples[0].input : '';
+      clearOutput();
+      switchPage('solve');
+    }
+    document.getElementById('backToCatalog').addEventListener('click', () => {
+      switchPage('catalog');
+      renderCatalog();
+    });
+
+    /* ============================================================
+       12. КОМПИЛЯТОР
+       ============================================================ */
+    const WANDBOX_URL = 'https://wandbox.org/api/compile.json';
+    async function runCodeWandbox(code, stdin = '') {
+      const payload = { compiler: 'gcc-head', code, stdin, options: 'warning,c++17', 'compiler-option-raw': '-O2', save: false };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      try {
+        const response = await fetch(WANDBOX_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!response.ok) throw new Error(`Wandbox HTTP ${response.status}`);
+        const data = await response.json();
+        return {
+          compiler_error: data.compiler_error || '',
+          program_output: data.program_output || '',
+          program_error: data.program_error || ''
+        };
+      } catch (e) { clearTimeout(timer); throw e; }
+    }
+    async function runCodeVirtual(code, stdin = '') {
+      const prompt = `Ты — виртуальный компилятор C++. Выполни следующий код и верни ТОЛЬКО stdout.\n\nКОД:\n\`\`\`cpp\n${code}\n\`\`\`\n\nSTDIN:\n${stdin || '(пусто)'}`;
+      const result = await callAI(prompt, 'Ты — точный виртуальный компилятор C++.', '');
+      return { program_output: result.trim(), compiler_error: '', program_error: '' };
+    }
+
+    /* ============================================================
+       13. ИИ
+       ============================================================ */
+    const AI_POST_URL = 'https://text.pollinations.ai/openai';
+    const AI_GET_URL = 'https://text.pollinations.ai/';
+    const AI_TIMEOUT_MS = 12000;
+
+    async function tryPostAI(url, userPrompt, systemPrompt) {
+      const body = { model: 'openai', messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt }
+      ], temperature: 0.7, max_tokens: 4096 };
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.choices && data.choices[0]?.message?.content) return data.choices[0].message.content;
+        if (typeof data === 'string') return data;
+        if (data.text) return data.text;
+        if (data.content) return data.content;
+        throw new Error('Unexpected response');
+      } catch (e) { clearTimeout(timer); throw e; }
+    }
+    async function tryGetAI(baseUrl, userPrompt) {
+      const url = baseUrl + encodeURIComponent(userPrompt);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+      try {
+        const res = await fetch(url, { method: 'GET', signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        if (!text || text.length < 3) throw new Error('Empty');
+        const probe = userPrompt.slice(0, 80);
+        if (text.trim().startsWith(probe)) throw new Error('Echo');
+        return text;
+      } catch (e) { clearTimeout(timer); throw e; }
+    }
+    async function callAI(userPrompt, systemPrompt = 'Ты — полезный ассистент.', fallback = '') {
+      try { const r = await tryPostAI(AI_POST_URL, userPrompt, systemPrompt); if (r) return r; }
+      catch (e) { console.warn('[AI] POST failed:', e.message); }
+      try { const r = await tryGetAI(AI_GET_URL, userPrompt); if (r) return r; }
+      catch (e) { console.warn('[AI] GET failed:', e.message); }
+      if (typeof fallback === 'function') return fallback();
+      return offlineAnalyze(fallback || userPrompt);
+    }
+
+    /* ============================================================
+       14. ОФЛАЙН-АНАЛИЗАТОР
+       ============================================================ */
+    function detectAbsurdity(text) {
+      const lower = String(text || '').toLowerCase();
+      const rules = [
+        { re: /квадратн\w*\s+круг|кругл\w*\s+квадрат/, msg: '«квадратный круг» — геометрически невозможно' },
+        { re: /делит\w*\s+на\s+ноль|деление\s+на\s+ноль/, msg: 'деление на ноль не определено' },
+        { re: /отрицательн\w*\s+факториал|факториал\s+отрицательн/, msg: 'факториал отрицательного не существует' },
+        { re: /корень\s+из\s+отрицательн|sqrt\s*\(\s*-/, msg: 'корень из отрицательного не определён' }
+      ];
+      for (const r of rules) if (r.re.test(lower)) return r.msg;
+      return null;
+    }
+    const OFFLINE_ALGORITHMS = [
+      { match: /остров|island|dfs|компонент|\bgrid\b|лабиринт/i, title: 'Подсчёт островов (DFS)',
+        code: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid dfs(vector<vector<int>>& g, int i, int j) {\n    int n = g.size(), m = g[0].size();\n    if (i < 0 || i >= n || j < 0 || j >= m || g[i][j] != 1) return;\n    g[i][j] = 0;\n    dfs(g, i+1, j); dfs(g, i-1, j);\n    dfs(g, i, j+1); dfs(g, i, j-1);\n}\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    vector<vector<int>> g(n, vector<int>(m));\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++) cin >> g[i][j];\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < m; j++)\n            if (g[i][j] == 1) { dfs(g, i, j); count++; }\n    cout << count << endl;\n    return 0;\n}`,
+        analysis: 'DFS для компонент связности в матрице. O(n·m).' },
+      { match: /акци|stock|прибыл|profit|купля|продаж/i, title: 'Максимальная прибыль от акций',
+        code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> p(n);\n    for (int i = 0; i < n; i++) cin >> p[i];\n    int minP = p[0], best = 0;\n    for (int i = 1; i < n; i++) {\n        best = max(best, p[i] - minP);\n        minP = min(minP, p[i]);\n    }\n    cout << best << endl;\n    return 0;\n}`,
+        analysis: 'Жадный алгоритм за O(n).' },
+      { match: /скобк|bracket|валидн\w*\s+скоб/i, title: 'Проверка скобок (стек)',
+        code: `#include <iostream>\n#include <string>\n#include <stack>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    stack<char> st;\n    for (char c : s) {\n        if (c == '(' || c == '[' || c == '{') st.push(c);\n        else {\n            if (st.empty()) { cout << "NO" << endl; return 0; }\n            char t = st.top(); st.pop();\n            if (c == ')' && t != '(') { cout << "NO" << endl; return 0; }\n            if (c == ']' && t != '[') { cout << "NO" << endl; return 0; }\n            if (c == '}' && t != '{') { cout << "NO" << endl; return 0; }\n        }\n    }\n    cout << (st.empty() ? "YES" : "NO") << endl;\n    return 0;\n}`,
+        analysis: 'Стек для проверки скобок. O(n).' },
+      { match: /палиндром|palindrome/i, title: 'Палиндром',
+        code: `#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    bool ok = true;\n    int n = s.size();\n    for (int i = 0; i < n / 2; i++)\n        if (s[i] != s[n - 1 - i]) { ok = false; break; }\n    cout << (ok ? "YES" : "NO") << endl;\n    return 0;\n}`,
+        analysis: 'Два указателя. O(|s|).' },
+      { match: /факториал|factorial/i, title: 'Факториал',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long f = 1;\n    for (int i = 2; i <= n; i++) f *= i;\n    cout << f << endl;\n    return 0;\n}`,
+        analysis: 'Итеративное n!. O(n).' },
+      { match: /фибоначчи|fibonacci/i, title: 'Числа Фибоначчи',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long a = 0, b = 1;\n    for (int i = 0; i < n; i++) { long long t = a + b; a = b; b = t; }\n    cout << a << endl;\n    return 0;\n}`,
+        analysis: 'Итеративно F(n). O(n).' },
+      { match: /чётн|нечётн|\beven\b|\bodd\b/i, title: 'Чётное/нечётное',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n % 2 == 0) cout << "Even" << endl;\n    else cout << "Odd" << endl;\n    return 0;\n}`,
+        analysis: 'Проверка `% 2`. O(1).' },
+      { match: /максимум|наибольш|\bmax\b/i, title: 'Максимум',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    int m = a;\n    if (b > m) m = b;\n    if (c > m) m = c;\n    cout << m << endl;\n    return 0;\n}`,
+        analysis: 'Линейный поиск максимума. O(1).' },
+      { match: /сортиров|sort|упорядоч/i, title: 'Сортировка',
+        code: `#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    sort(a.begin(), a.end());\n    for (int i = 0; i < n; i++) {\n        if (i > 0) cout << " ";\n        cout << a[i];\n    }\n    cout << endl;\n    return 0;\n}`,
+        analysis: 'std::sort. O(n log n).' },
+      { match: /нод|gcd|делител/i, title: 'НОД (Евклид)',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    while (b != 0) { long long t = a % b; a = b; b = t; }\n    cout << a << endl;\n    return 0;\n}`,
+        analysis: 'Алгоритм Евклида. O(log min(a,b)).' },
+      { match: /прост\w*\s+числ|\bprime\b/i, title: 'Проверка на простоту',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    if (n < 2) { cout << "NO" << endl; return 0; }\n    for (long long i = 2; i * i <= n; i++)\n        if (n % i == 0) { cout << "NO" << endl; return 0; }\n    cout << "YES" << endl;\n    return 0;\n}`,
+        analysis: 'Перебор до √n. O(√n).' },
+      { match: /сумм|слож|\bплюс\b|\bsum\b/i, title: 'Сумма двух чисел',
+        code: `#include <iostream>\nusing namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    cout << a + b << endl;\n    return 0;\n}`,
+        analysis: 'Классическое сложение. O(1).' }
+    ];
+    function pickOfflineAlgorithm(rawTask) {
+      const lower = String(rawTask || '').toLowerCase();
+      for (const algo of OFFLINE_ALGORITHMS) if (algo.match.test(lower)) return algo;
+      return null;
+    }
+    function offlineAnalyze(rawTask) {
+      const task = String(rawTask || '').trim();
+      const sandboxNote = '\n\n---\n\n*[Режим песочницы: для полного облачного ИИ откройте index.html в обычном браузере Chrome/Safari]*';
+      const absurdity = detectAbsurdity(task);
+      if (absurdity) {
+        return `## ⚠️ Проверка условия\n\n**Обнаружена логическая ошибка:** ${absurdity}.\n\n## 📋 Структурированное условие\n\n### Условие\n${task}\n\n## 💻 Решение на C++\n\`\`\`cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    // Задача некорректна: ${absurdity}\n    return 0;\n}\n\`\`\`\n\n## 🧠 Разбор решения\n\nПока условие содержит логическое противоречие, готового решения не существует.${sandboxNote}`;
+      }
+      const algo = pickOfflineAlgorithm(task);
+      if (!algo) {
+        return `## ⚠️ Проверка условия\n\nУсловие корректно, логических ошибок не обнаружено.\n\n## 📋 Структурированное условие\n\n### Условие\n${task}\n\n## 💻 Решение на C++\n\`\`\`cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    // TODO: реализуйте решение согласно условию.\n    return 0;\n}\n\`\`\`\n\n## 🧠 Разбор решения\n\nОпределите формат входных данных, подберите алгоритм и реализуйте его.${sandboxNote}`;
+      }
+      return `## ⚠️ Проверка условия\n\nУсловие корректно, логических ошибок не обнаружено.\n\n## 📋 Структурированное условие\n\n### Условие\n${task}\n\n### Тип задачи\n${algo.title}\n\n## 💻 Решение на C++\n\`\`\`cpp\n${algo.code}\n\`\`\`\n\n## 🧠 Разбор решения\n\n${algo.analysis}${sandboxNote}`;
+    }
+    function offlineHint(task) {
+      const text = ((task && task.fullDescription) || (task && task.description) || String(task || '')).toLowerCase();
+      if (/остров|dfs|grid|компонент|лабиринт/i.test(text)) return 'DFS/BFS: при встрече «1» запускай обход, помечай посещённые клетки.';
+      if (/акци|stock|profit|купля|продаж/i.test(text)) return 'Жадный алгоритм: поддерживай минимальную цену слева и считай разницу.';
+      if (/скобк|bracket|валидн/i.test(text)) return 'Стек: открывающие в стек, при закрывающей проверяем соответствие.';
+      if (/two\s*sum|пара\s+чисел|target/i.test(text)) return 'Two Sum: unordered_map хранит встреченные числа. O(n).';
+      if (/сортиров|sort|упорядоч/i.test(text)) return 'std::sort из <algorithm> — O(n log n).';
+      if (/палиндром/i.test(text)) return 'Два указателя: сравнивай s[i] с s[n-1-i] до n/2.';
+      if (/прост\w*\s+числ|prime/i.test(text)) return 'Перебор делителей от 2 до √n. i*i <= n защищает от переполнения.';
+      if (/факториал/i.test(text)) return 'Цикл от 1 до n, long long хватает до n=20.';
+      if (/фибоначчи/i.test(text)) return 'Два указателя a, b, обновляй в цикле. O(n), O(1).';
+      if (/нод|gcd/i.test(text)) return 'Алгоритм Евклида: (a, b) = (b, a % b) пока b != 0.';
+      return 'Разбей задачу: определи формат входа/выхода, выбери алгоритм — сортировка, два указателя, хеш-таблица, бинарный поиск или DP.';
+    }
+
+    /* ============================================================
+       15. ВЫВОД
+       ============================================================ */
+    function clearOutput() {
+      const body = document.getElementById('outputBody');
+      const status = document.getElementById('outputStatus');
+      if (body) { body.textContent = 'Здесь появится результат...'; body.className = 'output-body'; }
+      if (status) status.textContent = '';
+    }
+    function showOutput(text, type = 'info', statusText = '') {
+      const body = document.getElementById('outputBody');
+      const status = document.getElementById('outputStatus');
+      if (body) { body.textContent = text || '(пусто)'; body.className = `output-body ${type}`; }
+      if (status) status.textContent = statusText;
+    }
+
+    /* ============================================================
+       16. КНОПКИ РЕДАКТОРА
+       ============================================================ */
+    document.getElementById('btnRun').addEventListener('click', async () => {
+      if (state.isRunning) return;
+      const code = codeEditorEl.value.trim();
+      if (!code) { showOutput('Введите код перед запуском.', 'error'); return; }
+      state.isRunning = true;
+      const btn = document.getElementById('btnRun');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Запуск...';
+      showOutput('Компиляция и выполнение...', 'info');
+      const stdin = stdinInputEl ? stdinInputEl.value : '';
+      try {
+        const result = await runCodeWandbox(code, stdin);
+        if (result.compiler_error) showOutput(result.compiler_error, 'error', 'Ошибка компиляции');
+        else if (result.program_error) showOutput(result.program_error, 'error', 'Ошибка выполнения');
+        else showOutput(result.program_output || '(программа ничего не вывела)', 'success', 'Выполнено');
+      } catch (err) {
+        showOutput('Wandbox недоступен. Пробую виртуальный компилятор...', 'info');
+        try {
+          const result = await runCodeVirtual(code, stdin);
+          showOutput(result.program_output, 'success', 'Выполнено (ИИ-компилятор)');
+        } catch (aiErr) { showOutput(`Ошибка: ${err.message}\nИИ: ${aiErr.message}`, 'error'); }
+      } finally {
+        state.isRunning = false;
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg> Запустить';
+      }
+    });
+
+    document.getElementById('btnSubmit').addEventListener('click', async () => {
+      const task = TASKS.find(t => t.id === state.currentTaskId);
+      if (!task) return;
+      if (progress.solved.includes(task.id)) { showOutput('Эта задача уже решена. XP начисляется один раз.', 'info'); return; }
+      const code = codeEditorEl.value.trim();
+      if (!code) { showOutput('Введите код перед сдачей.', 'error'); return; }
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Проверка...';
+      try {
+        const sample = task.samples[0];
+        let passed = false, output = '';
+        try {
+          const result = await runCodeWandbox(code, sample.input);
+          output = (result.program_output || '').trim();
+          passed = output === sample.output.trim();
+        } catch {
+          const result = await runCodeVirtual(code, sample.input);
+          output = (result.program_output || '').trim();
+          passed = output === sample.output.trim();
+        }
+        if (passed) {
+          progress.solved.push(task.id);
+          addXP(task.xp);
+          showOutput(`✓ Задача решена! +${task.xp} XP\n\nВывод: ${output}`, 'success', 'Принято');
+          updateProfilePage();
+          renderCatalog();
+        } else {
+          showOutput(`✗ Неверный ответ.\n\nВаш вывод: ${output || '(пусто)'}\nОжидалось: ${sample.output}`, 'error', 'Не принято');
+        }
+      } catch (err) { showOutput(`Ошибка при проверке: ${err.message}`, 'error'); }
+      finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> Сдать';
+      }
+    });
+
+    document.getElementById('btnHint').addEventListener('click', async () => {
+      const task = TASKS.find(t => t.id === state.currentTaskId);
+      if (!task) return;
+      const btn = document.getElementById('btnHint');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>...';
+      const prompt = `Дай краткую подсказку (2–4 предложения), НЕ давая готовый код.\n\nЗАДАЧА: ${task.fullDescription}\nВХОД: ${task.inputFormat}\nВЫХОД: ${task.outputFormat}`;
+      try {
+        const hint = await callAI(prompt, 'Ты — опытный преподаватель C++. Давай краткие подсказки без готового кода.', () => offlineHint(task));
+        showOutput(`💡 Подсказка:\n\n${hint}`, 'info', 'Подсказка');
+      } catch (err) { showOutput(offlineHint(task), 'info', 'Подсказка (офлайн)'); }
+      finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Подсказка';
+      }
+    });
+
+    /* ============================================================
+       17. ИИ-РЕШАТЕЛЬ
+       ============================================================ */
+    document.getElementById('btnClearSolver').addEventListener('click', () => {
+      document.getElementById('solverInput').value = '';
+      document.getElementById('solverResultContainer').innerHTML = '';
+    });
+
+    document.getElementById('btnSolveAI').addEventListener('click', async () => {
+      if (state.isSolving) return;
+      const rawInput = document.getElementById('solverInput').value.trim();
+      if (!rawInput) {
+        document.getElementById('solverResultContainer').innerHTML = '<div class="error-box">Пожалуйста, введите условие задачи.</div>';
+        return;
+      }
+      state.isSolving = true;
+      const btn = document.getElementById('btnSolveAI');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Анализ...';
+      const container = document.getElementById('solverResultContainer');
+      container.innerHTML = `<div class="solver-result fade-in"><div class="solver-result-header">Анализ задачи</div><div class="solver-result-body"><p style="color:var(--text-dim);">ИИ обрабатывает условие...</p></div></div>`;
+      const fullPrompt = buildSolverPrompt(rawInput);
+      try {
+        const aiResponse = await callAI(fullPrompt, 'Ты — эксперт по C++ и алгоритмам. Отвечай строго в формате, указанном пользователем.', rawInput);
+        renderSolverResult(aiResponse);
+      } catch (err) {
+        try { renderSolverResult(offlineAnalyze(rawInput)); }
+        catch (e2) { container.innerHTML = `<div class="error-box">Не удалось обработать: ${escapeHtml(err.message)}</div>`; }
+      } finally {
+        state.isSolving = false;
+        btn.disabled = false;
+        btn.innerHTML = '<svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg> Решить через ИИ';
+      }
+    });
+
+    function buildSolverPrompt(rawInput) {
+      return `Ты — ИИ-решатель задач по программированию.\n\n1. Проверь условие на логические ошибки и абсурдность.\n2. Структурируй условие.\n3. Предложи готовое решение на C++.\n4. Дай разбор.\n\nФормат ответа (Markdown):\n\n## ⚠️ Проверка условия\n(Если ошибок нет — "Условие корректно.")\n\n## 📋 Структурированное условие\n\n### Название\n...\n\n### Условие\n...\n\n### Входные данные\n...\n\n### Выходные данные\n...\n\n### Примеры\n**Sample Input 1:**\n\`\`\`\n...\n\`\`\`\n**Sample Output 1:**\n\`\`\`\n...\n\`\`\`\n\n## 💻 Решение на C++\n\`\`\`cpp\n// полный код\n\`\`\`\n\n## 🧠 Разбор решения\n(Объяснение алгоритма, сложность.)\n\n---\nУСЛОВИЕ:\n"""\n${rawInput}\n"""`;
+    }
+    function transformAICodeBlock(codeText, lang = 'cpp') {
+      const lines = codeText.split('\n');
+      const langLabel = (lang || 'cpp').toUpperCase();
+      let highlightedHtml;
+      try {
+        if (window.hljs && typeof hljs.highlight === 'function') {
+          highlightedHtml = hljs.highlight(codeText, { language: lang || 'cpp', ignoreIllegals: true }).value;
+        } else highlightedHtml = escapeHtml(codeText);
+      } catch { highlightedHtml = escapeHtml(codeText); }
+      const highlightedLines = highlightedHtml.split('\n');
+      let hasCrossLine = false;
+      for (const line of highlightedLines) {
+        const opens = (line.match(/<span\b[^>]*>/g) || []).length;
+        const closes = (line.match(/<\/span>/g) || []).length;
+        if (opens !== closes) { hasCrossLine = true; break; }
+      }
+      let lineEntries;
+      if (hasCrossLine) {
+        lineEntries = lines.map((line, i) => {
+          let h;
+          if (line === '') h = '&nbsp;';
+          else { try { h = window.hljs ? hljs.highlight(line, { language: lang || 'cpp', ignoreIllegals: true }).value : escapeHtml(line); } catch { h = escapeHtml(line); } }
+          return { num: i + 1, html: h };
+        });
+      } else {
+        lineEntries = highlightedLines.map((h, i) => ({ num: i + 1, html: h === '' ? '&nbsp;' : h }));
+      }
+      const linesHtml = lineEntries.map(o => `<div class="ai-code-line"><span class="ai-line-num">${o.num}</span><span class="ai-line-code">${o.html}</span></div>`).join('');
+      return `<div class="ai-code-block hacker-code"><div class="ai-code-block-header"><span class="tech-label accent">CODE</span><span class="tech-label cyan">${escapeHtml(langLabel)}</span></div><div class="ai-code-block-body">${linesHtml}</div></div>`;
+    }
+    function renderSolverResult(markdown) {
+      const container = document.getElementById('solverResultContainer');
+      let raw = String(markdown || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+      const mainCodeMatch = raw.match(/```(?:cpp|c\+\+|c)?\n([\s\S]*?)```/);
+      const mainCode = mainCodeMatch ? mainCodeMatch[1].trim() : null;
+      const codeBlocks = [];
+      raw = raw.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (match, lang, code) => {
+        const idx = codeBlocks.length;
+        const safeCode = code.replace(/^\n+|\n+$/g, '');
+        codeBlocks.push(transformAICodeBlock(safeCode, lang || 'cpp'));
+        return `%%__CODEBLOCK_${idx}__%%`;
+      });
+      let html = escapeHtml(raw);
+      html = html.replace(/^###### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^##### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^#### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+      html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+      html = html.replace(/^# (.+)$/gm, '<h2>$1</h2>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+      html = html.replace(/^[-*] (.+)$/gm, '<li>$1</li>');
+      html = html.replace(/(<li>[^<]*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
+      html = html.replace(/^---$/gm, '<hr>');
+      html = html.replace(/\n/g, '<br>');
+      html = html.replace(/<\/(h[1-6]|ul|ol|li|pre|hr|div)><br>/g, '</$1>');
+      html = html.replace(/<br><(h[1-6]|ul|ol|li|pre|hr|div)/g, '<$1');
+      html = html.replace(/<br>\s*<br>/g, '<br>');
+      html = html.replace(/%%__CODEBLOCK_(\d+)__%%/g, (m, idx) => codeBlocks[Number(idx)]);
+      container.innerHTML = `<div class="solver-result fade-in"><div class="solver-result-header">Результат от ИИ</div><div class="solver-result-body">${html}</div></div>`;
+      if (mainCode && mainCode.length > 20) attachAIRunner(container, mainCode);
+    }
+    function attachAIRunner(container, code) {
+      const body = container.querySelector('.solver-result-body');
+      if (!body) return;
+      const runnerId = 'aiRunner_' + Date.now();
+      const stdinId = 'aiStdin_' + Date.now();
+      const stdoutId = 'aiStdout_' + Date.now();
+      const btnId = 'aiRunBtn_' + Date.now();
+      body.insertAdjacentHTML('beforeend', `<div class="ai-runner" id="${runnerId}"><div class="ai-runner-header"><span class="tech-label accent">RUNNER</span><span class="tech-label cyan">stdin / stdout</span></div><div class="ai-runner-body"><div class="ai-runner-col"><div class="ai-runner-label">Входные данные (stdin)</div><textarea id="${stdinId}" class="ai-stdin" spellcheck="false" placeholder="Введите входные данные..."></textarea></div><div class="ai-runner-col"><div class="ai-runner-label">Результат (stdout)</div><pre id="${stdoutId}" class="ai-stdout">Здесь появится результат...</pre></div></div><div class="ai-runner-actions"><button class="btn btn-primary" id="${btnId}">▶ Запустить</button></div></div>`);
+      const runBtn = document.getElementById(btnId);
+      const stdinEl = document.getElementById(stdinId);
+      const stdoutEl = document.getElementById(stdoutId);
+      runBtn.addEventListener('click', async () => {
+        runBtn.disabled = true;
+        runBtn.innerHTML = '<span class="spinner"></span> Выполнение...';
+        stdoutEl.textContent = 'Компиляция...';
+        stdoutEl.className = 'ai-stdout';
+        const stdin = stdinEl.value;
+        try {
+          const result = await runCodeWandbox(code, stdin);
+          if (result.compiler_error) { stdoutEl.textContent = result.compiler_error; stdoutEl.classList.add('error'); }
+          else if (result.program_error) { stdoutEl.textContent = result.program_error; stdoutEl.classList.add('error'); }
+          else { stdoutEl.textContent = result.program_output || '(программа ничего не вывела)'; stdoutEl.classList.add('success'); }
+        } catch (err) {
+          stdoutEl.textContent = 'Wandbox недоступен. Пробую ИИ-компилятор...';
+          try {
+            const result = await runCodeVirtual(code, stdin);
+            stdoutEl.textContent = result.program_output || '(пусто)';
+            stdoutEl.classList.add('success');
+          } catch (aiErr) {
+            stdoutEl.textContent = `Ошибка: ${err.message}\nИИ: ${aiErr.message}`;
+            stdoutEl.classList.add('error');
+          }
+        } finally {
+          runBtn.disabled = false;
+          runBtn.innerHTML = '▶ Запустить';
+        }
+      });
+    }
+
+    /* ============================================================
+       18. АВТОРИЗАЦИЯ
+       ============================================================ */
+    const authModal = document.getElementById('authModal');
+    const authError = document.getElementById('authError');
+    const authSuccess = document.getElementById('authSuccess');
+
+    function showAuthError(msg) { authError.textContent = msg; authError.classList.remove('hidden'); authSuccess.classList.add('hidden'); setTimeout(() => authError.classList.add('hidden'), 5000); }
+    function showAuthSuccess(msg) { authSuccess.textContent = msg; authSuccess.classList.remove('hidden'); authError.classList.add('hidden'); setTimeout(() => authSuccess.classList.add('hidden'), 3000); }
+    function openAuthModal(tab = 'login') { authModal.classList.remove('hidden'); switchAuthTab(tab); }
+    function closeAuthModal() { authModal.classList.add('hidden'); authError.classList.add('hidden'); authSuccess.classList.add('hidden'); }
+    function switchAuthTab(tab) {
+      document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+      authError.classList.add('hidden');
+    }
+
+    document.getElementById('authBtn').addEventListener('click', () => openAuthModal('login'));
+    document.getElementById('userBadge').addEventListener('click', () => switchPage('profile'));
+    document.getElementById('modalClose').addEventListener('click', closeAuthModal);
+    authModal.addEventListener('click', (e) => { if (e.target === authModal) closeAuthModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !authModal.classList.contains('hidden')) closeAuthModal(); });
+    document.getElementById('modalTabs').addEventListener('click', (e) => {
+      const tab = e.target.closest('.modal-tab');
+      if (!tab) return;
+      switchAuthTab(tab.dataset.tab);
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) { showAuthError('Заполните все поля.'); return; }
+      const users = loadUsers();
+      const user = users.find(u => u.email.toLowerCase() === email);
+      if (!user) { showAuthError('Пользователь не найден.'); return; }
+      if (user.passwordHash !== hashPassword(password)) { showAuthError('Неверный пароль.'); return; }
+      setCurrentUser(user);
+      document.getElementById('loginEmail').value = '';
+      document.getElementById('loginPassword').value = '';
+      showAuthSuccess(`Добро пожаловать, ${user.name}!`);
+      setTimeout(closeAuthModal, 800);
+    });
+
+    document.getElementById('registerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+      if (!name || !email || !password) { showAuthError('Заполните все поля.'); return; }
+      if (name.length < 2) { showAuthError('Никнейм минимум 2 символа.'); return; }
+      if (password.length < 4) { showAuthError('Пароль минимум 4 символа.'); return; }
+      const users = loadUsers();
+      if (users.some(u => u.email.toLowerCase() === email)) { showAuthError('Пользователь с таким email уже существует.'); return; }
+      const newUser = { id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8), name, email, passwordHash: hashPassword(password), xp: 0, solved: [], createdAt: new Date().toISOString() };
+      users.push(newUser);
+      saveUsers(users);
+      setCurrentUser(newUser);
+      document.getElementById('regName').value = '';
+      document.getElementById('regEmail').value = '';
+      document.getElementById('regPassword').value = '';
+      showAuthSuccess(`Аккаунт создан. Привет, ${name}!`);
+      setTimeout(closeAuthModal, 800);
+    });
+
+    document.getElementById('demoLogin').addEventListener('click', () => {
+      const users = loadUsers();
+      let demo = users.find(u => u.email === 'demo@cpparena.local');
+      if (!demo) {
+        demo = { id: 'demo_' + Date.now(), name: 'Demo User', email: 'demo@cpparena.local', passwordHash: hashPassword('demo123'), xp: 300, solved: [1, 2, 3, 5, 6], createdAt: new Date().toISOString() };
+        users.push(demo);
+        saveUsers(users);
+      }
+      setCurrentUser(demo);
+      showAuthSuccess(`Демо-вход выполнен. Привет, ${demo.name}!`);
+      setTimeout(closeAuthModal, 700);
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => {
+      if (!confirm('Выйти из аккаунта? Ваш прогресс сохранён.')) return;
+      setCurrentUser(null);
+      switchPage('catalog');
+    });
+
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      if (!confirm('Сбросить весь прогресс? Необратимо.')) return;
+      progress = { xp: 0, solved: [] };
+      state.theoryCompleted = [];
+      saveProgress();
+      saveTheoryProgress();
+      updateHeaderStats();
+      updateProfilePage();
+      updateCatalogStats();
+      renderCatalog();
+      renderTheory();
+      alert('Прогресс сброшен.');
+    });
+
+    /* ============================================================
+       19. ТЕМЫ
+       ============================================================ */
+    function loadTheme() {
+      try { const saved = localStorage.getItem(KEY_THEME); if (saved === 'dark' || saved === 'light' || saved === 'coquette' || saved === 'gothic') return saved; }
+      catch {}
+      return 'dark';
+    }
+    function setTheme(theme) {
+      document.body.classList.remove('theme-light', 'theme-coquette', 'theme-gothic');
+      if (theme === 'light') document.body.classList.add('theme-light');
+      else if (theme === 'coquette') document.body.classList.add('theme-coquette');
+      else if (theme === 'gothic') document.body.classList.add('theme-gothic');
+      state.theme = theme;
+      try { localStorage.setItem(KEY_THEME, theme); } catch {}
+      updateThemeSwitcherUI();
+    }
+    function updateThemeSwitcherUI() {
+      document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.theme === state.theme));
+    }
+    document.getElementById('themeSwitcher').addEventListener('click', (e) => {
+      const btn = e.target.closest('.theme-btn');
+      if (!btn) return;
+      setTheme(btn.dataset.theme);
+    });
+
+    /* ============================================================
+       20. НОВОГОДНИЙ РЕЖИМ
+       ============================================================ */
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
+    let snowAnimationId = null;
+
+    function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function createFlakes(count = 140) {
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        flakes.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 2.8 + 1.2, speed: Math.random() * 0.7 + 0.35, drift: Math.random() * 0.5 - 0.25, opacity: Math.random() * 0.6 + 0.3, angle: Math.random() * Math.PI * 2 });
+      }
+    }
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const flake of flakes) {
+        flake.y += flake.speed;
+        flake.x += flake.drift + Math.sin(flake.angle) * 0.35;
+        flake.angle += 0.015;
+        if (flake.y > canvas.height + 6) { flake.y = -6; flake.x = Math.random() * canvas.width; }
+        if (flake.x > canvas.width + 6) flake.x = -6;
+        if (flake.x < -6) flake.x = canvas.width + 6;
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = 'rgba(255, 255, 255, 0.85)';
+        ctx.fill();
+      }
+      snowAnimationId = requestAnimationFrame(drawSnow);
+    }
+    function startSnow() {
+      canvas.style.display = 'block';
+      resizeCanvas();
+      createFlakes(140);
+      if (!snowAnimationId) drawSnow();
+    }
+    function stopSnow() {
+      canvas.style.display = 'none';
+      if (snowAnimationId) { cancelAnimationFrame(snowAnimationId); snowAnimationId = null; }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', () => { if (canvas.style.display === 'block') { resizeCanvas(); createFlakes(140); } });
+    function enableChristmas() {
+      state.christmas = true;
+      document.body.classList.add('christmas');
+      document.getElementById('santaHat').classList.remove('hidden');
+      document.getElementById('xmasToggle').classList.add('active');
+      startSnow();
+      try { localStorage.setItem(KEY_XMAS, '1'); } catch {}
+    }
+    function disableChristmas() {
+      state.christmas = false;
+      document.body.classList.remove('christmas');
+      document.getElementById('santaHat').classList.add('hidden');
+      document.getElementById('xmasToggle').classList.remove('active');
+      stopSnow();
+      try { localStorage.setItem(KEY_XMAS, '0'); } catch {}
+    }
+    document.getElementById('xmasToggle').addEventListener('click', () => { if (state.christmas) disableChristmas(); else enableChristmas(); });
+
+    /* ============================================================
+       21. ИНИЦИАЛИЗАЦИЯ
+       ============================================================ */
+    function init() {
+      const savedTheme = loadTheme();
+      setTheme(savedTheme);
+      restoreSession();
+      progress = loadProgress();
+      state.theoryCompleted = loadTheoryProgress();
+      try { if (localStorage.getItem(KEY_XMAS) === '1') enableChristmas(); } catch {}
+      updateHeaderAuth();
+      updateHeaderStats();
+      updateProfilePage();
+      updateCatalogStats();
+      renderCatalog();
+      if (codeEditorEl) {
+        codeEditorEl.value = getStarterTemplate();
+        updateHighlight();
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
