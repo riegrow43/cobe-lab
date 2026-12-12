@@ -3801,8 +3801,9 @@ int main() {
     function renderSolverResult(markdown) {
       const container = document.getElementById('solverResultContainer');
       let raw = String(markdown || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-      const mainCodeMatch = raw.match(/```(?:cpp|c\+\+|c)?\n([\s\S]*?)```/);
-      const mainCode = mainCodeMatch ? mainCodeMatch[1].trim() : null;
+      const allMatches = Array.from(raw.matchAll(/[a-zA-Z0-9_+-]*\s*([\s\(\S\)]*?)/g));
+      const cppMatch = allMatches.find(m => m[1].includes('#include')) || allMatches[allMatches.length - 1];
+      const mainCode = cppMatch ? cppMatch[1].trim() : null;
       const codeBlocks = [];
       raw = raw.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (match, lang, code) => {
         const idx = codeBlocks.length;
