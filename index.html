@@ -4408,10 +4408,11 @@ int main() {
 
     function renderProProfile() {
       // Ищем вкладку/секцию профиля
-      const profileSec = document.getElementById("sec-profile")
-        || document.getElementById("profileSection")
-        || document.querySelector('[data-section="profile"]');
+           const h2 = Array.from(document.querySelectorAll("h1, h2")).find(el => el.textContent.includes("Профиль"));
+      const profileSec = h2 ? h2.parentElement : null;
       if (!profileSec) return;
+      if (proData.avatar) document.querySelectorAll(".user-avatar, .avatar-circle").forEach(a => a.innerHTML = `<img src="${proData.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`);
+
 
       let wrap = document.getElementById("pro-profile-card");
       if (!wrap) {
