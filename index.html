@@ -4634,7 +4634,7 @@ int main() {
     }, 1000);
   })();
 </script>
-  <!-- === ТЕМА SCENE (2000s MAXIMALISM / NEON PINK & LIME) === -->
+  <!-- === ТЕМА SCENE MAXIMALISM (ЛЕОПАРД + РАДУГА + РАМКА АВАТАРКИ) === -->
 <style>
   @keyframes sceneRainbow {
     0% { background-position: 0% 50%; }
@@ -4642,37 +4642,33 @@ int main() {
     100% { background-position: 0% 50%; }
   }
   @keyframes sceneBorderPulse {
-    0%, 100% {
-      border-color: #ff1493;
-      box-shadow: 0 0 12px rgba(255, 20, 147, 0.45), inset 0 0 8px rgba(57, 255, 20, 0.12);
-    }
-    50% {
-      border-color: #39ff14;
-      box-shadow: 0 0 16px rgba(57, 255, 20, 0.45), inset 0 0 8px rgba(255, 20, 147, 0.15);
-    }
+    0%, 100% { border-color: #ff1493; box-shadow: 0 0 16px rgba(255, 20, 147, 0.55); }
+    33% { border-color: #39ff14; box-shadow: 0 0 16px rgba(57, 255, 20, 0.55); }
+    66% { border-color: #00f0ff; box-shadow: 0 0 16px rgba(0, 240, 255, 0.55); }
   }
   @keyframes sceneStarTwinkle {
-    0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
-    50% { opacity: 0.95; transform: scale(1.2) rotate(18deg); }
+    0%, 100% { opacity: 0.4; transform: scale(0.9) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
   }
 
-  /* Основной фон в стиле Scene с шашечками по бокам и комфортной тёмной серединой */
+  /* Яркий, но мягкий для глаз леопардовый + горошковый Scene-фон в стиле 2007 */
   body.theme-scene {
-    background-color: #07050c !important;
+    background-color: #2a0826 !important;
     background-image:
-      linear-gradient(90deg, rgba(7, 5, 12, 0.92) 0%, rgba(7, 5, 12, 0.96) 15%, rgba(7, 5, 12, 0.96) 85%, rgba(7, 5, 12, 0.92) 100%),
-      repeating-conic-gradient(#ff1493 0% 25%, #09070e 0% 50%) !important;
-    background-size: 100% 100%, 24px 24px !important;
+      linear-gradient(180deg, rgba(24, 6, 30, 0.62) 0%, rgba(36, 8, 42, 0.58) 50%, rgba(20, 5, 28, 0.68) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='120' height='120' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='lg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff1493'/%3E%3Cstop offset='50%25' stop-color='%239333ea'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23lg)'/%3E%3Cpath d='M22 18c6-4 14 1 13 8-1 7-10 9-15 4-4-4-3-9 2-12z' fill='%2339ff14' stroke='%2309050f' stroke-width='3.5'/%3E%3Cpath d='M78 24c7-3 15 3 12 10-3 6-12 7-16 1-3-4-2-9 4-11z' fill='%23ff69b4' stroke='%2309050f' stroke-width='3.5'/%3E%3Cpath d='M48 62c8-4 16 2 14 10-2 7-12 9-17 3-4-4-3-10 3-13z' fill='%2300f0ff' stroke='%2309050f' stroke-width='3.5'/%3E%3Cpath d='M16 84c6-3 13 2 11 8-2 6-10 7-14 2-3-4-2-8 3-10z' fill='%23facc15' stroke='%2309050f' stroke-width='3.5'/%3E%3Cpath d='M88 82c7-4 15 1 13 9-2 6-11 8-16 2-3-4-2-9 3-11z' fill='%2339ff14' stroke='%2309050f' stroke-width='3.5'/%3E%3Ccircle cx='58' cy='22' r='3' fill='%2309050f'/%3E%3Ccircle cx='18' cy='54' r='3.5' fill='%2309050f'/%3E%3Ccircle cx='102' cy='56' r='3' fill='%2309050f'/%3E%3Ccircle cx='54' cy='104' r='3.5' fill='%2309050f'/%3E%3C/svg%3E") !important;
+    background-size: 100% 100%, 140px 140px !important;
+    background-attachment: fixed !important;
     color: #fdf2f8 !important;
   }
 
-  /* Шапка с неоновой шашечной полоской снизу */
+  /* Шапка с неоновой шашечной полоской */
   body.theme-scene header,
   body.theme-scene .header {
-    background: rgba(11, 7, 19, 0.94) !important;
+    background: rgba(28, 8, 38, 0.92) !important;
+    backdrop-filter: blur(10px) !important;
     border-bottom: 3px dashed #39ff14 !important;
-    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.35) !important;
-    position: relative;
+    box-shadow: 0 4px 24px rgba(255, 20, 147, 0.45) !important;
   }
   body.theme-scene header::after,
   body.theme-scene .header::after {
@@ -4680,22 +4676,10 @@ int main() {
     display: block;
     height: 6px;
     width: 100%;
-    background-image: repeating-linear-gradient(90deg, #ff1493 0 12px, #39ff14 12px 24px, #00f0ff 24px 36px, #09070e 36px 48px);
+    background-image: repeating-linear-gradient(90deg, #ff1493 0 12px, #39ff14 12px 24px, #00f0ff 24px 36px, #12061c 36px 48px);
   }
 
-  /* Переливающийся заголовок логотипа */
-  body.theme-scene .logo-title,
-  body.theme-scene h1,
-  body.theme-scene h2 {
-    background: linear-gradient(90deg, #ff1493, #39ff14, #00f0ff, #ff1493);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: sceneRainbow 4s linear infinite;
-    text-shadow: 0 0 18px rgba(255, 20, 147, 0.35);
-  }
-
-  /* Карточки: тёмные внутри для глаз, но с пульсирующей розово-лаймовой рамкой */
+  /* Карточки цвета глубокой сливы (не чёрные, но комфортные для чтения) */
   body.theme-scene .bento-card,
   body.theme-scene .card,
   body.theme-scene .pro-profile-wrap,
@@ -4703,32 +4687,38 @@ int main() {
   body.theme-scene .spec-box,
   body.theme-scene .pro-panel,
   body.theme-scene .pro-xp-box {
-    background: rgba(12, 9, 20, 0.94) !important;
-    border: 2px solid #ff1493 !important;
+    background: rgba(29, 9, 41, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 2.5px solid #ff1493 !important;
     animation: sceneBorderPulse 3.5s infinite ease-in-out;
   }
 
-  /* Яркие переливающиеся кнопки */
+  /* Переливающиеся кнопки */
   body.theme-scene .btn-primary,
   body.theme-scene .nav-btn.active,
   body.theme-scene .tab-btn.active {
-    background: linear-gradient(120deg, #ff1493, #9333ea, #39ff14) !important;
-    background-size: 200% 200% !important;
+    background: linear-gradient(120deg, #ff1493, #9333ea, #00f0ff, #39ff14) !important;
+    background-size: 250% 250% !important;
     animation: sceneRainbow 3s ease infinite !important;
     color: #ffffff !important;
     border: 1.5px solid #ffffff !important;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85) !important;
     font-weight: 800 !important;
   }
 
-  /* Баннер профиля в стиле Scene */
-  body.theme-scene .pro-banner {
-    background:
-      repeating-conic-gradient(rgba(57, 255, 20, 0.22) 0% 25%, transparent 0% 50%) 0 0 / 20px 20px,
-      linear-gradient(120deg, #ff1493, #7e22ce, #39ff14) !important;
+  /* Новая радужно-леопардовая рамка для аватарки профиля */
+  .pro-avatar-box.frame-scene,
+  .pro-avatar.frame-scene {
+    border: 3.5px solid transparent !important;
+    background-image: linear-gradient(#1e1b4b, #1e1b4b), linear-gradient(120deg, #ff1493, #39ff14, #00f0ff, #facc15, #ff1493) !important;
+    background-origin: border-box !important;
+    background-clip: content-box, border-box !important;
+    background-size: 100% 100%, 250% 250% !important;
+    animation: sceneRainbow 2.5s linear infinite !important;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.7), 0 0 10px rgba(57, 255, 20, 0.6) !important;
   }
 
-  /* Декоративные мерцающие звёздочки и надпись RAWR по углам (не мешают кликам) */
+  /* Декоративные мерцающие звёздочки и черепушки по краям */
   #scene-deco-layer {
     position: fixed;
     inset: 0;
@@ -4738,24 +4728,22 @@ int main() {
     overflow: hidden;
   }
   body.theme-scene #scene-deco-layer { display: block; }
-
   .scene-spark {
     position: absolute;
     font-weight: 900;
     user-select: none;
-    animation: sceneStarTwinkle 2.4s infinite ease-in-out;
+    animation: sceneStarTwinkle 2.2s infinite ease-in-out;
   }
   .scene-rawr-tag {
     position: fixed;
     bottom: 12px;
     right: 14px;
     font-family: "Comic Sans MS", "JetBrains Mono", cursive, sans-serif;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: 1px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #09070e;
+    background: #23072e;
     color: #39ff14;
     border: 2px dashed #ff1493;
     box-shadow: 0 0 12px rgba(255, 20, 147, 0.6);
@@ -4767,61 +4755,101 @@ int main() {
 </style>
 
 <div id="scene-deco-layer">
-  <span class="scene-spark" style="top:14%; left:2%; color:#ff1493; font-size:18px;">★</span>
-  <span class="scene-spark" style="top:32%; right:2%; color:#39ff14; font-size:20px; animation-delay:0.6s;">✦</span>
-  <span class="scene-spark" style="top:58%; left:1.5%; color:#00f0ff; font-size:16px; animation-delay:1.1s;">★</span>
-  <span class="scene-spark" style="top:76%; right:2.5%; color:#ff1493; font-size:19px; animation-delay:1.7s;">💀</span>
-  <span class="scene-spark" style="top:88%; left:3%; color:#39ff14; font-size:17px; animation-delay:0.3s;">★</span>
+  <span class="scene-spark" style="top:15%; left:2%; color:#ff1493; font-size:19px;">★</span>
+  <span class="scene-spark" style="top:34%; right:2%; color:#39ff14; font-size:21px; animation-delay:0.5s;">✦</span>
+  <span class="scene-spark" style="top:58%; left:1.5%; color:#00f0ff; font-size:18px; animation-delay:1s;">💀</span>
+  <span class="scene-spark" style="top:78%; right:2%; color:#ff69b4; font-size:19px; animation-delay:1.5s;">★</span>
 </div>
-<div class="scene-rawr-tag">RAWR xD // SCENE MODE ★</div>
+<div class="scene-rawr-tag">RAWR xD // SCENE ★</div>
 
 <script>
   (function () {
-    function injectSceneButton() {
-      // Ищем панель переключения тем в шапке
+    function injectSceneFeatures() {
+      // 1. Кнопка темы Scene в шапке
       const themeBtns = Array.from(document.querySelectorAll("button")).filter(b =>
         b.title?.toLowerCase().includes("тема") ||
         b.getAttribute("onclick")?.includes("Theme") ||
         b.dataset.theme
       );
       const switcher = themeBtns.length > 0 ? themeBtns[0].parentElement : null;
-      if (!switcher || document.getElementById("btn-theme-scene")) return;
+      if (switcher && !document.getElementById("btn-theme-scene")) {
+        const btn = document.createElement("button");
+        btn.id = "btn-theme-scene";
+        btn.type = "button";
+        btn.className = themeBtns[0].className.replace("active", "").trim();
+        btn.title = "Тема Scene (2000s Leopard & Neon)";
+        btn.innerHTML = "🦖";
+        btn.style.cssText = "font-size:15px; cursor:pointer;";
 
-      const btn = document.createElement("button");
-      btn.id = "btn-theme-scene";
-      btn.type = "button";
-      btn.className = themeBtns[0].className.replace("active", "").trim();
-      btn.title = "Тема Scene (2000s Neon)";
-      btn.innerHTML = "🦖";
-      btn.style.cssText = "font-size:15px; cursor:pointer;";
+        btn.onclick = () => {
+          document.body.classList.remove("theme-light", "theme-dark", "theme-coquette", "theme-gothic");
+          document.body.classList.add("theme-scene");
+          switcher.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+          btn.classList.add("active");
+          localStorage.setItem("riegrow_custom_theme", "theme-scene");
+          applySceneAvatarFrame();
+        };
 
-      btn.onclick = () => {
-        document.body.classList.remove("theme-light", "theme-dark", "theme-coquette", "theme-gothic");
-        document.body.classList.add("theme-scene");
-        switcher.querySelectorAll("button").forEach(x => x.classList.remove("active"));
-        btn.classList.add("active");
-        localStorage.setItem("riegrow_custom_theme", "theme-scene");
-      };
-
-      // Снимаем класс theme-scene при клике на любую другую тему
-      switcher.querySelectorAll("button").forEach(other => {
-        other.addEventListener("click", () => {
-          document.body.classList.remove("theme-scene");
-          btn.classList.remove("active");
-          localStorage.removeItem("riegrow_custom_theme");
+        switcher.querySelectorAll("button").forEach(other => {
+          other.addEventListener("click", () => {
+            document.body.classList.remove("theme-scene");
+            btn.classList.remove("active");
+            localStorage.removeItem("riegrow_custom_theme");
+          });
         });
-      });
 
-      switcher.appendChild(btn);
+        switcher.appendChild(btn);
+        if (localStorage.getItem("riegrow_custom_theme") === "theme-scene") btn.click();
+      }
 
-      // Восстанавливаем тему Scene при перезагрузке, если она была выбрана
-      if (localStorage.getItem("riegrow_custom_theme") === "theme-scene") {
-        btn.click();
+      // 2. Добавляем кнопку рамки «🦖 Scene» в профиль
+      const pillsRow = document.querySelector(".pro-frame-pills, .pro-controls-row");
+      if (pillsRow && !document.getElementById("btn-frame-scene")) {
+        const fBtn = document.createElement("button");
+        fBtn.id = "btn-frame-scene";
+        fBtn.type = "button";
+        fBtn.className = pillsRow.querySelector("button")?.className.replace("active", "").trim() || "pro-pill-btn";
+        fBtn.innerHTML = "🦖 Scene";
+        fBtn.onclick = () => {
+          localStorage.setItem("riegrow_scene_frame", "1");
+          pillsRow.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+          fBtn.classList.add("active");
+          applySceneAvatarFrame();
+        };
+        pillsRow.querySelectorAll("button").forEach(b => {
+          b.addEventListener("click", () => {
+            localStorage.removeItem("riegrow_scene_frame");
+            fBtn.classList.remove("active");
+            const av = document.querySelector(".pro-avatar-box, .pro-avatar");
+            if (av) av.classList.remove("frame-scene");
+          });
+        });
+        pillsRow.appendChild(fBtn);
+      }
+
+      if (localStorage.getItem("riegrow_scene_frame") === "1" || document.body.classList.contains("theme-scene")) {
+        applySceneAvatarFrame();
       }
     }
 
-    window.addEventListener("load", injectSceneButton);
-    setTimeout(injectSceneButton, 400);
+    function applySceneAvatarFrame() {
+      const av = document.querySelector(".pro-avatar-box, .pro-avatar");
+      if (av) {
+        av.classList.remove("frame-gold", "frame-pink", "frame-neon");
+        av.classList.add("frame-scene");
+        const badge = av.querySelector(".pro-frame-badge, .pro-frame-icon");
+        if (badge) badge.textContent = "🦖";
+      }
+      const fBtn = document.getElementById("btn-frame-scene");
+      if (fBtn) {
+        fBtn.parentElement?.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+        fBtn.classList.add("active");
+      }
+    }
+
+    window.addEventListener("load", injectSceneFeatures);
+    document.addEventListener("click", () => setTimeout(injectSceneFeatures, 100));
+    setTimeout(injectSceneFeatures, 400);
   })();
 </script>
 
