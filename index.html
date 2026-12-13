@@ -3834,29 +3834,73 @@ int main() {
     function attachAIRunner(container, code) {
       const body = container.querySelector('.solver-result-body');
       if (!body) return;
+
+      // Делаем сам блок кода редактируемым, чтобы пользователь мог править код перед запуском
+      const codeBlocks = body.querySelectorAll('.ai-code-block.hacker-code');
+      const cppBlock = codeBlocks[codeBlocks.length - 1];
+      if (cppBlock) {
+        const codeBody = cppBlock.querySelector('.ai-code-block-body');
+        if (codeBody) {
+          codeBody.setAttribute('contenteditable', 'true');
+          codeBody.setAttribute('spellcheck', 'false');
+          codeBody.style.outline = 'none';
+          codeBody.title = 'Нажмите, чтобы отредактировать код перед запуском';
+        }
+        const header = cppBlock.querySelector('.ai-code-block-header');
+        if (header && !header.querySelector('.edit-hint')) {
+          header.insertAdjacentHTML('beforeend', '<span class="edit-hint" style="margin-left:auto;font-size:11px;color:#94a3b8;">✏️ Можно редактировать</span>');
+        }
+      }
+
+      // Автоматически вытаскиваем первый Sample Input из примеров
+      let defaultStdin = '';
+      if (codeBlocks.length >= 3) {
+        defaultStdin = Array.from(codeBlocks[0].querySelectorAll('.ai-line-code'))
+          .map(el => el.textContent.replace(/\u00a0/g, ''))
+          .join('\n').trim();
+      }
+
       const runnerId = 'aiRunner_' + Date.now();
       const stdinId = 'aiStdin_' + Date.now();
       const stdoutId = 'aiStdout_' + Date.now();
       const btnId = 'aiRunBtn_' + Date.now();
-      body.insertAdjacentHTML('beforeend', `<div class="ai-runner" id="${runnerId}"><div class="ai-runner-header"><span class="tech-label accent">RUNNER</span><span class="tech-label cyan">stdin / stdout</span></div><div class="ai-runner-body"><div class="ai-runner-col"><div class="ai-runner-label">Входные данные (stdin)</div><textarea id="${stdinId}" class="ai-stdin" spellcheck="false" placeholder="Введите входные данные..."></textarea></div><div class="ai-runner-col"><div class="ai-runner-label">Результат (stdout)</div><pre id="${stdoutId}" class="ai-stdout">Здесь появится результат...</pre></div></div><div class="ai-runner-actions"><button class="btn btn-primary" id="${btnId}">▶ Запустить</button></div></div>`);
+
+      const runnerHtml = `<div class="ai-runner" id="${runnerId}"><div class="ai-runner-header"><span class="tech-label accent">RUNNER</span><span class="tech-label cyan">stdin / stdout</span></div><div class="ai-runner-body"><div class="ai-runner-col"><div class="ai-runner-label">Входные данные (stdin)</div><textarea id="${stdinId}" class="ai-stdin" spellcheck="false" placeholder="Введите входные данные..."></textarea></div><div class="ai-runner-col"><div class="ai-runner-label">Результат (stdout)</div><pre id="${stdoutId}" class="ai-stdout">Здесь появится результат...</pre></div></div><div class="ai-runner-actions"><button type="button" class="btn btn-primary" id="${btnId}">▶ Запустить код</button></div></div>`;
+
+      // Вставляем компилятор сразу под блок кода (а не в самый конец страницы)
+      if (cppBlock) cppBlock.insertAdjacentHTML('afterend', runnerHtml);
+      else body.insertAdjacentHTML('beforeend', runnerHtml);
+
       const runBtn = document.getElementById(btnId);
       const stdinEl = document.getElementById(stdinId);
       const stdoutEl = document.getElementById(stdoutId);
+      stdinEl.value = defaultStdin;
+
       runBtn.addEventListener('click', async () => {
         runBtn.disabled = true;
         runBtn.innerHTML = '<span class="spinner"></span> Выполнение...';
-        stdoutEl.textContent = 'Компиляция...';
+        stdoutEl.textContent = 'Компиляция и запуск...';
         stdoutEl.className = 'ai-stdout';
+
+        // Читаем актуальный (возможно отредактированный пользователем) код из блока
+        let currentCode = code;
+        if (cppBlock) {
+          const lineEls = cppBlock.querySelectorAll('.ai-line-code');
+          if (lineEls.length > 0) {
+            currentCode = Array.from(lineEls).map(el => el.textContent.replace(/\u00a0/g, '')).join('\n');
+          }
+        }
         const stdin = stdinEl.value;
+
         try {
-          const result = await runCodeWandbox(code, stdin);
+          const result = await runCodeWandbox(currentCode, stdin);
           if (result.compiler_error) { stdoutEl.textContent = result.compiler_error; stdoutEl.classList.add('error'); }
           else if (result.program_error) { stdoutEl.textContent = result.program_error; stdoutEl.classList.add('error'); }
           else { stdoutEl.textContent = result.program_output || '(программа ничего не вывела)'; stdoutEl.classList.add('success'); }
         } catch (err) {
-          stdoutEl.textContent = 'Wandbox недоступен. Пробую ИИ-компилятор...';
+          stdoutEl.textContent = 'Сервер компиляции недоступен, запускаю через ИИ...';
           try {
-            const result = await runCodeVirtual(code, stdin);
+            const result = await runCodeVirtual(currentCode, stdin);
             stdoutEl.textContent = result.program_output || '(пусто)';
             stdoutEl.classList.add('success');
           } catch (aiErr) {
@@ -3865,7 +3909,7 @@ int main() {
           }
         } finally {
           runBtn.disabled = false;
-          runBtn.innerHTML = '▶ Запустить';
+          runBtn.innerHTML = '▶ Запустить код';
         }
       });
     }
