@@ -2319,11 +2319,36 @@
   <header class="header">
     <a class="header-logo" href="#" onclick="switchPage('catalog'); return false;">
       <div class="logo-icon-wrap">
-                <svg class="brand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
-            <polygon points="32,2 60,16 60,48 32,62 4,48 4,16" fill="#18181b" stroke="#d4d4d8" stroke-width="2.5"/>
-            <polygon points="32,6 56,18 56,46 32,58 8,46 8,18" fill="none" stroke="#881337" stroke-width="1.5"/>
-            <path d="M32 10 L35 20 L45 23 L35 26 L32 36 L29 26 L19 23 L29 20 Z" fill="#e4e4e7"/>
-            <text x="32" y="50" font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="15" fill="#f43f5e" text-anchor="middle">C++</text>
+                          <svg class="brand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+            <defs>
+              <radialGradient id="velvetBg" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#27131d"/>
+                <stop offset="55%" stop-color="#110c14"/>
+                <stop offset="100%" stop-color="#050507"/>
+              </radialGradient>
+              <linearGradient id="royalGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="40%" stop-color="#eab308"/>
+                <stop offset="75%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#ca8a04"/>
+              </linearGradient>
+              <linearGradient id="rubyGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fb7185"/>
+                <stop offset="100%" stop-color="#881337"/>
+              </linearGradient>
+            </defs>
+            <!-- Внешний готический ромб-щит с двойной золотой огранкой -->
+            <path d="M32 2 L58 18 L58 46 L32 62 L6 46 L6 18 Z" fill="url(#velvetBg)" stroke="url(#royalGold)" stroke-width="2.2"/>
+            <path d="M32 6 L54 20 L54 44 L32 58 L10 44 L10 20 Z" fill="none" stroke="url(#rubyGlow)" stroke-width="1.2" stroke-dasharray="3 1.5"/>
+            <!-- Готическая арка и острые шпили по углам -->
+            <path d="M32 6 V13 M32 51 V58 M10 32 H16 M48 32 H54" stroke="url(#royalGold)" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="15" cy="17" r="1.2" fill="#fef08a"/>
+            <circle cx="49" cy="17" r="1.2" fill="#fef08a"/>
+            <circle cx="15" cy="47" r="1.2" fill="#fef08a"/>
+            <circle cx="49" cy="47" r="1.2" fill="#fef08a"/>
+            <!-- Центральная королевская звезда-крест и монограмма R -->
+            <path d="M32 12 L34.2 19.5 L42 21.5 L34.2 23.5 L32 31 L29.8 23.5 L22 21.5 L29.8 19.5 Z" fill="url(#royalGold)"/>
+            <text x="32" y="47" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="18" fill="url(#royalGold)" text-anchor="middle">R</text>
           </svg>
 
         <svg class="santa-hat hidden" id="santaHat" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
