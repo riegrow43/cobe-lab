@@ -4144,5 +4144,425 @@ int main() {
     }
     init();
   </script>
+  <!-- === ПРОКАЧАННЫЙ ПРОФИЛЬ, АВАТАРКА, ШКАЛА XP И GOOGLE-ВХОД === -->
+<style>
+  .pro-profile-wrap {
+    max-width: 920px;
+    margin: 0 auto 28px auto;
+    border-radius: 18px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(14, 18, 28, 0.85);
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    font-family: inherit;
+  }
+  body.theme-light .pro-profile-wrap { background: #ffffff; border-color: #e2e8f0; color: #0f172a; }
+  body.theme-coquette .pro-profile-wrap { background: #fff8fa; border-color: #fbcfe8; color: #4c0519; }
+  body.theme-gothic .pro-profile-wrap { background: #0c0c10; border-color: #3f3f46; color: #e4e4e7; }
+
+  .pro-banner {
+    height: 130px;
+    position: relative;
+    background: linear-gradient(120deg, #3b0764, #1e1b4b, #881337);
+    transition: background 0.4s ease;
+  }
+  .pro-banner.b-gothic { background: linear-gradient(120deg, #09090b, #4c0519, #18181b); }
+  .pro-banner.b-coquette { background: linear-gradient(120deg, #fbcfe8, #f472b6, #ffe4e6); }
+  .pro-banner.b-cyber { background: linear-gradient(120deg, #0f172a, #6d28d9, #0891b2); }
+  .pro-banner.b-ny { background: linear-gradient(120deg, #064e3b, #991b1b, #b45309); }
+
+  .pro-banner-controls {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    display: flex;
+    gap: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    padding: 5px 8px;
+    border-radius: 999px;
+  }
+  .pro-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .pro-dot:hover { transform: scale(1.18); }
+
+  .pro-header-body {
+    padding: 0 24px 24px 24px;
+    position: relative;
+  }
+  .pro-avatar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: -48px;
+    margin-bottom: 18px;
+  }
+  .pro-avatar-box {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+  .pro-avatar-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  /* Декоративные рамки аватарки */
+  .pro-avatar-box.frame-gold { border: 3px solid #eab308; box-shadow: 0 0 18px rgba(234, 179, 8, 0.55); }
+  .pro-avatar-box.frame-pink { border: 3px solid #f472b6; box-shadow: 0 0 18px rgba(244, 114, 182, 0.55); }
+  .pro-avatar-box.frame-neon { border: 3px solid #22d3ee; box-shadow: 0 0 18px rgba(34, 211, 238, 0.55); }
+
+  .pro-frame-badge {
+    position: absolute;
+    top: -10px;
+    right: -6px;
+    font-size: 22px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+    pointer-events: none;
+  }
+  .pro-cam-hint {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #7c3aed;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    border: 2px solid #0f172a;
+  }
+
+  .pro-frame-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .pro-pill-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(255,255,255,0.05);
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .pro-pill-btn.active { border-color: #eab308; background: rgba(234, 179, 8, 0.15); font-weight: 700; }
+
+  /* Роскошная шкала XP */
+  .pro-xp-card {
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    margin-bottom: 20px;
+  }
+  .pro-xp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .pro-xp-track {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.7);
+    overflow: hidden;
+    position: relative;
+  }
+  .pro-xp-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #8b5cf6, #ec4899, #eab308);
+    background-size: 200% 100%;
+    animation: xpShimmer 3s linear infinite;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes xpShimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  /* Карта навыков и ачивки */
+  .pro-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 720px) { .pro-grid-2 { grid-template-columns: 1fr; } }
+
+  .pro-box {
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  .pro-box h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.75;
+    margin-bottom: 12px;
+  }
+  .skill-row { margin-bottom: 10px; }
+  .skill-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+  .skill-bar { height: 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.18); overflow: hidden; }
+  .skill-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #06b6d4, #8b5cf6); transition: width 0.5s; }
+
+  .ach-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .ach-item {
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.4;
+    filter: grayscale(1);
+    transition: all 0.25s;
+  }
+  .ach-item.unlocked {
+    opacity: 1;
+    filter: none;
+    border-color: rgba(234, 179, 8, 0.5);
+    background: rgba(234, 179, 8, 0.08);
+  }
+  .ach-icon { font-size: 20px; margin-bottom: 4px; display: block; }
+
+  /* Кнопка Google в модальном окне входа */
+  .google-auth-btn {
+    width: 100%;
+    padding: 11px 16px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .google-auth-btn:hover { background: #f8fafc; transform: translateY(-1px); }
+</style>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "riegrow_pro_profile_v1";
+    let proData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      avatar: "",
+      banner: "b-gothic",
+      frame: "frame-gold",
+      bio: "Изучаю алгоритмы и C++ с нуля"
+    };
+
+    function savePro() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(proData));
+    }
+
+    function getStatsFromPage() {
+      const xpText = document.body.innerText.match(/(\d+)\s*XP/i);
+      const xp = xpText ? parseInt(xpText[1], 10) : 0;
+      const solvedText = document.body.innerText.match(/Решено:\s*(\d+)/i);
+      const solved = solvedText ? parseInt(solvedText[1], 10) : 0;
+      const nameEl = document.querySelector(".header-user-name, #header-username, #prof-name-display");
+      const name = (nameEl && nameEl.textContent.trim() && nameEl.textContent.trim() !== "Войти")
+        ? nameEl.textContent.trim()
+        : (localStorage.getItem("riegrow_google_name") || "riegrow");
+      return { xp, solved, name };
+    }
+
+    function renderProProfile() {
+      // Ищем вкладку/секцию профиля
+      const profileSec = document.getElementById("sec-profile")
+        || document.getElementById("profileSection")
+        || document.querySelector('[data-section="profile"]');
+      if (!profileSec) return;
+
+      let wrap = document.getElementById("pro-profile-card");
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.id = "pro-profile-card";
+        wrap.className = "pro-profile-wrap";
+        profileSec.prepend(wrap);
+      }
+
+      const { xp, solved, name } = getStatsFromPage();
+      const level = Math.floor(xp / 200) + 1;
+      const currentLevelXp = xp % 200;
+      const percent = Math.min(100, Math.round((currentLevelXp / 200) * 100));
+
+      let rankTitle = "Новичок C++";
+      if (level >= 2) rankTitle = "Адепт алгоритмов";
+      if (level >= 4) rankTitle = "Архитектор кода";
+      if (level >= 6) rankTitle = "Гранд-мастер C++";
+
+      const frameEmoji = proData.frame === "frame-gold" ? "⚜️" : (proData.frame === "frame-pink" ? "🎀" : "⚡");
+      const avatarHtml = proData.avatar
+        ? `<img src="${proData.avatar}" alt="Avatar">`
+        : `<span>${name.slice(0, 2).toUpperCase()}</span>`;
+
+      // Расчёт прогресса по навыкам
+      const sBasics = Math.min(100, solved * 25);
+      const sCond = Math.min(100, Math.max(0, (solved - 4) * 25));
+      const sLoops = Math.min(100, Math.max(0, (solved - 8) * 25));
+      const sArrays = Math.min(100, Math.max(0, (solved - 12) * 25));
+      const sAlgo = Math.min(100, Math.max(0, (solved - 16) * 25));
+
+      wrap.innerHTML = `
+        <div class="pro-banner ${proData.banner}">
+          <div class="pro-banner-controls" title="Сменить цвет обложки">
+            <span class="pro-dot" style="background:#4c0519" data-b="b-gothic"></span>
+            <span class="pro-dot" style="background:#f472b6" data-b="b-coquette"></span>
+            <span class="pro-dot" style="background:#6d28d9" data-b="b-cyber"></span>
+            <span class="pro-dot" style="background:#065f46" data-b="b-ny"></span>
+          </div>
+        </div>
+        <div class="pro-header-body">
+          <div class="pro-avatar-row">
+            <div style="display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap;">
+              <label class="pro-avatar-box ${proData.frame}" title="Нажмите, чтобы загрузить своё фото">
+                ${avatarHtml}
+                <span class="pro-frame-badge">${frameEmoji}</span>
+                <span class="pro-cam-hint">📷</span>
+                <input type="file" id="pro-avatar-input" accept="image/*" style="display:none;">
+              </label>
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <h3 style="font-size:22px; margin:0;">${name}</h3>
+                  <span style="padding:2px 8px; border-radius:6px; background:rgba(139,92,246,0.2); border:1px solid #8b5cf6; font-size:11px; font-weight:700;">LVL ${level}</span>
+                </div>
+                <p style="font-size:13px; opacity:0.75; margin:4px 0 8px 0;">${rankTitle} • ${proData.bio}</p>
+                <div class="pro-frame-pills">
+                  <button type="button" class="pro-pill-btn ${proData.frame==='frame-gold'?'active':''}" data-f="frame-gold">⚜️ Готика</button>
+                  <button type="button" class="pro-pill-btn ${proData.frame==='frame-pink'?'active':''}" data-f="frame-pink">🎀 Coquette</button>
+                  <button type="button" class="pro-pill-btn ${proData.frame==='frame-neon'?'active':''}" data-f="frame-neon">⚡ Неон</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pro-xp-card">
+            <div class="pro-xp-top">
+              <span>Шкала опыта: Уровень ${level} → Уровень ${level + 1}</span>
+              <span style="color:#eab308;">${currentLevelXp} / 200 XP (${percent}%)</span>
+            </div>
+            <div class="pro-xp-track">
+              <div class="pro-xp-fill" style="width:${percent}%;"></div>
+            </div>
+          </div>
+
+          <div class="pro-grid-2">
+            <div class="pro-box">
+              <h4>Карта навыков C++</h4>
+              <div class="skill-row"><div class="skill-label"><span>1. Азы и ввод/вывод</span><span>${sBasics}%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${sBasics}%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>2. Условия (if / else)</span><span>${sCond}%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${sCond}%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>3. Циклы (for / while)</span><span>${sLoops}%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${sLoops}%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>4. Массивы (vector)</span><span>${sArrays}%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${sArrays}%"></div></div></div>
+              <div class="skill-row"><div class="skill-label"><span>5. Строки и алгоритмы</span><span>${sAlgo}%</span></div><div class="skill-bar"><div class="skill-bar-fill" style="width:${sAlgo}%"></div></div></div>
+            </div>
+
+            <div class="pro-box">
+              <h4>Достижения (${solved > 0 ? Math.min(6, Math.ceil(solved / 3) + 1) : 1} / 6)</h4>
+              <div class="ach-grid">
+                <div class="ach-item unlocked"><span class="ach-icon">🕯️</span>Первый вход</div>
+                <div class="ach-item ${solved >= 1 ? 'unlocked' : ''}"><span class="ach-icon">⚔️</span>Первая задача</div>
+                <div class="ach-item ${solved >= 5 ? 'unlocked' : ''}"><span class="ach-icon">🔥</span>5 решений</div>
+                <div class="ach-item ${solved >= 10 ? 'unlocked' : ''}"><span class="ach-icon">👑</span>Половина пути</div>
+                <div class="ach-item ${xp >= 300 ? 'unlocked' : ''}"><span class="ach-icon">💎</span>300+ XP</div>
+                <div class="ach-item ${solved >= 20 ? 'unlocked' : ''}"><span class="ach-icon">🏆</span>Мастер C++</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      wrap.querySelectorAll(".pro-dot").forEach(dot => {
+        dot.onclick = () => { proData.banner = dot.dataset.b; savePro(); renderProProfile(); };
+      });
+      wrap.querySelectorAll(".pro-pill-btn").forEach(btn => {
+        btn.onclick = () => { proData.frame = btn.dataset.f; savePro(); renderProProfile(); };
+      });
+      const fileInp = wrap.querySelector("#pro-avatar-input");
+      if (fileInp) {
+        fileInp.onchange = (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            proData.avatar = reader.result;
+            savePro();
+            renderProProfile();
+          };
+          reader.readAsDataURL(file);
+        };
+      }
+    }
+
+    function enhanceAuthModal() {
+      const modals = document.querySelectorAll(".modal-content, .modal-box, #authModal .modal-body, #authModal");
+      modals.forEach(m => {
+        if (!m || m.querySelector(".google-auth-btn")) return;
+        const submitBtn = m.querySelector('button[type="submit"], #authSubmitBtn, .btn-primary');
+        if (submitBtn && m.innerText.match(/Войти|Регистрация|Вход/i)) {
+          const gBtn = document.createElement("button");
+          gBtn.type = "button";
+          gBtn.className = "google-auth-btn";
+          gBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg> Продолжить с Google`;
+          gBtn.onclick = () => {
+            const gName = prompt("Введите ваше имя или Google-ник для профиля:", "riegrow") || "riegrow";
+            localStorage.setItem("riegrow_google_name", gName);
+            const nameInput = m.querySelector('input[type="text"]');
+            const emailInput = m.querySelector('input[type="email"]');
+            if (nameInput) nameInput.value = gName;
+            if (emailInput) emailInput.value = gName.toLowerCase().replace(/\s+/g, '') + "@gmail.com";
+            submitBtn.click();
+            setTimeout(renderProProfile, 200);
+          };
+          submitBtn.insertAdjacentElement("afterend", gBtn);
+        }
+      });
+    }
+
+    setInterval(() => {
+      renderProProfile();
+      enhanceAuthModal();
+    }, 1000);
+  })();
+</script>
 </body>
 </html>
