@@ -4634,5 +4634,196 @@ int main() {
     }, 1000);
   })();
 </script>
+  <!-- === ТЕМА SCENE (2000s MAXIMALISM / NEON PINK & LIME) === -->
+<style>
+  @keyframes sceneRainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes sceneBorderPulse {
+    0%, 100% {
+      border-color: #ff1493;
+      box-shadow: 0 0 12px rgba(255, 20, 147, 0.45), inset 0 0 8px rgba(57, 255, 20, 0.12);
+    }
+    50% {
+      border-color: #39ff14;
+      box-shadow: 0 0 16px rgba(57, 255, 20, 0.45), inset 0 0 8px rgba(255, 20, 147, 0.15);
+    }
+  }
+  @keyframes sceneStarTwinkle {
+    0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+    50% { opacity: 0.95; transform: scale(1.2) rotate(18deg); }
+  }
+
+  /* Основной фон в стиле Scene с шашечками по бокам и комфортной тёмной серединой */
+  body.theme-scene {
+    background-color: #07050c !important;
+    background-image:
+      linear-gradient(90deg, rgba(7, 5, 12, 0.92) 0%, rgba(7, 5, 12, 0.96) 15%, rgba(7, 5, 12, 0.96) 85%, rgba(7, 5, 12, 0.92) 100%),
+      repeating-conic-gradient(#ff1493 0% 25%, #09070e 0% 50%) !important;
+    background-size: 100% 100%, 24px 24px !important;
+    color: #fdf2f8 !important;
+  }
+
+  /* Шапка с неоновой шашечной полоской снизу */
+  body.theme-scene header,
+  body.theme-scene .header {
+    background: rgba(11, 7, 19, 0.94) !important;
+    border-bottom: 3px dashed #39ff14 !important;
+    box-shadow: 0 4px 20px rgba(255, 20, 147, 0.35) !important;
+    position: relative;
+  }
+  body.theme-scene header::after,
+  body.theme-scene .header::after {
+    content: "";
+    display: block;
+    height: 6px;
+    width: 100%;
+    background-image: repeating-linear-gradient(90deg, #ff1493 0 12px, #39ff14 12px 24px, #00f0ff 24px 36px, #09070e 36px 48px);
+  }
+
+  /* Переливающийся заголовок логотипа */
+  body.theme-scene .logo-title,
+  body.theme-scene h1,
+  body.theme-scene h2 {
+    background: linear-gradient(90deg, #ff1493, #39ff14, #00f0ff, #ff1493);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: sceneRainbow 4s linear infinite;
+    text-shadow: 0 0 18px rgba(255, 20, 147, 0.35);
+  }
+
+  /* Карточки: тёмные внутри для глаз, но с пульсирующей розово-лаймовой рамкой */
+  body.theme-scene .bento-card,
+  body.theme-scene .card,
+  body.theme-scene .pro-profile-wrap,
+  body.theme-scene .solver-result,
+  body.theme-scene .spec-box,
+  body.theme-scene .pro-panel,
+  body.theme-scene .pro-xp-box {
+    background: rgba(12, 9, 20, 0.94) !important;
+    border: 2px solid #ff1493 !important;
+    animation: sceneBorderPulse 3.5s infinite ease-in-out;
+  }
+
+  /* Яркие переливающиеся кнопки */
+  body.theme-scene .btn-primary,
+  body.theme-scene .nav-btn.active,
+  body.theme-scene .tab-btn.active {
+    background: linear-gradient(120deg, #ff1493, #9333ea, #39ff14) !important;
+    background-size: 200% 200% !important;
+    animation: sceneRainbow 3s ease infinite !important;
+    color: #ffffff !important;
+    border: 1.5px solid #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8) !important;
+    font-weight: 800 !important;
+  }
+
+  /* Баннер профиля в стиле Scene */
+  body.theme-scene .pro-banner {
+    background:
+      repeating-conic-gradient(rgba(57, 255, 20, 0.22) 0% 25%, transparent 0% 50%) 0 0 / 20px 20px,
+      linear-gradient(120deg, #ff1493, #7e22ce, #39ff14) !important;
+  }
+
+  /* Декоративные мерцающие звёздочки и надпись RAWR по углам (не мешают кликам) */
+  #scene-deco-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9990;
+    display: none;
+    overflow: hidden;
+  }
+  body.theme-scene #scene-deco-layer { display: block; }
+
+  .scene-spark {
+    position: absolute;
+    font-weight: 900;
+    user-select: none;
+    animation: sceneStarTwinkle 2.4s infinite ease-in-out;
+  }
+  .scene-rawr-tag {
+    position: fixed;
+    bottom: 12px;
+    right: 14px;
+    font-family: "Comic Sans MS", "JetBrains Mono", cursive, sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #09070e;
+    color: #39ff14;
+    border: 2px dashed #ff1493;
+    box-shadow: 0 0 12px rgba(255, 20, 147, 0.6);
+    pointer-events: none;
+    z-index: 9991;
+    display: none;
+  }
+  body.theme-scene .scene-rawr-tag { display: block; }
+</style>
+
+<div id="scene-deco-layer">
+  <span class="scene-spark" style="top:14%; left:2%; color:#ff1493; font-size:18px;">★</span>
+  <span class="scene-spark" style="top:32%; right:2%; color:#39ff14; font-size:20px; animation-delay:0.6s;">✦</span>
+  <span class="scene-spark" style="top:58%; left:1.5%; color:#00f0ff; font-size:16px; animation-delay:1.1s;">★</span>
+  <span class="scene-spark" style="top:76%; right:2.5%; color:#ff1493; font-size:19px; animation-delay:1.7s;">💀</span>
+  <span class="scene-spark" style="top:88%; left:3%; color:#39ff14; font-size:17px; animation-delay:0.3s;">★</span>
+</div>
+<div class="scene-rawr-tag">RAWR xD // SCENE MODE ★</div>
+
+<script>
+  (function () {
+    function injectSceneButton() {
+      // Ищем панель переключения тем в шапке
+      const themeBtns = Array.from(document.querySelectorAll("button")).filter(b =>
+        b.title?.toLowerCase().includes("тема") ||
+        b.getAttribute("onclick")?.includes("Theme") ||
+        b.dataset.theme
+      );
+      const switcher = themeBtns.length > 0 ? themeBtns[0].parentElement : null;
+      if (!switcher || document.getElementById("btn-theme-scene")) return;
+
+      const btn = document.createElement("button");
+      btn.id = "btn-theme-scene";
+      btn.type = "button";
+      btn.className = themeBtns[0].className.replace("active", "").trim();
+      btn.title = "Тема Scene (2000s Neon)";
+      btn.innerHTML = "🦖";
+      btn.style.cssText = "font-size:15px; cursor:pointer;";
+
+      btn.onclick = () => {
+        document.body.classList.remove("theme-light", "theme-dark", "theme-coquette", "theme-gothic");
+        document.body.classList.add("theme-scene");
+        switcher.querySelectorAll("button").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        localStorage.setItem("riegrow_custom_theme", "theme-scene");
+      };
+
+      // Снимаем класс theme-scene при клике на любую другую тему
+      switcher.querySelectorAll("button").forEach(other => {
+        other.addEventListener("click", () => {
+          document.body.classList.remove("theme-scene");
+          btn.classList.remove("active");
+          localStorage.removeItem("riegrow_custom_theme");
+        });
+      });
+
+      switcher.appendChild(btn);
+
+      // Восстанавливаем тему Scene при перезагрузке, если она была выбрана
+      if (localStorage.getItem("riegrow_custom_theme") === "theme-scene") {
+        btn.click();
+      }
+    }
+
+    window.addEventListener("load", injectSceneButton);
+    setTimeout(injectSceneButton, 400);
+  })();
+</script>
+
 </body>
 </html>
