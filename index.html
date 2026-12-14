@@ -4850,6 +4850,159 @@ int main() {
     syncSceneUI();
   })();
 </script>
+  <!-- === УСТОЙЧИВОСТЬ, ПОЛИТИКА ХРАНЕНИЯ ПРОГРЕССА И УВЕДОМЛЕНИЕ ОБ API === -->
+<style>
+  .api-privacy-banner {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.45;
+    background: rgba(148, 163, 184, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    color: inherit;
+    opacity: 0.88;
+  }
+  .storage-policy-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    font-size: 12.5px;
+  }
+  .storage-policy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .storage-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(139, 92, 246, 0.14);
+    color: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .storage-btn:hover { background: rgba(139, 92, 246, 0.28); }
+</style>
+
+<script>
+  (function () {
+    // 1. Добавляем уведомление о работе через внешние API (Pollinations / Wandbox) в ИИ-Решатель и подвал
+    function injectApiDisclaimers() {
+      const solverInput = document.getElementById("solverInput");
+      if (solverInput && !document.getElementById("solver-api-notice")) {
+        const notice = document.createElement("div");
+        notice.id = "solver-api-notice";
+        notice.className = "api-privacy-banner";
+        notice.innerHTML = "ℹ️ <b>Политика данных и API:</b> Запросы обрабатываются без API-ключей через публичные шлюзы (<i>Pollinations AI</i> и <i>Wandbox GCC</i>) с автоматическим переключением на локальный офлайн-режим при сбоях сети. Не вводите конфиденциальные персональные данные.";
+        solverInput.parentElement.insertBefore(notice, solverInput);
+      }
+
+      const footer = document.querySelector("footer");
+      if (footer && !document.getElementById("footer-api-notice")) {
+        const fNote = document.createElement("div");
+        fNote.id = "footer-api-notice";
+        fNote.style.cssText = "margin-top:14px; padding-top:10px; border-top:1px solid rgba(148,163,184,0.15); font-size:11.5px; opacity:0.75; text-align:center;";
+        fNote.textContent = "Хранение данных: локально в браузере (localStorage). Компиляция и ИИ: внешние публичные API (Wandbox / Pollinations) + локальный fallback.";
+        footer.appendChild(fNote);
+      }
+    }
+
+    // 2. Добавляем блок «Политика хранения прогресса» и кнопки Экспорта / Импорта в Профиль
+    function injectStoragePolicy() {
+      const profileCard = document.getElementById("pro-profile-card");
+      if (!profileCard || document.getElementById("storage-policy-block")) return;
+
+      const body = profileCard.querySelector(".pro-body, .pro-header-body") || profileCard;
+      const box = document.createElement("div");
+      box.id = "storage-policy-block";
+      box.className = "storage-policy-box";
+      box.innerHTML = `
+        <div style="font-weight:700; margin-bottom:4px;">💾 Политика хранения прогресса</div>
+        <div style="opacity:0.8;">Ваш прогресс (XP, решённые задачи, настройки профиля) хранится исключительно локально на вашем устройстве (<code>localStorage</code>) и не передаётся на сторонние серверы. Чтобы не потерять данные при очистке браузера, сохраните резервную копию:</div>
+        <div class="storage-policy-actions">
+          <button type="button" class="storage-btn" id="btn-export-progress">⬇️ Скачать прогресс (JSON)</button>
+          <label class="storage-btn" style="display:inline-flex; align-items:center; cursor:pointer;">
+            ⬆️ Восстановить из файла
+            <input type="file" id="inp-import-progress" accept=".json" style="display:none;">
+          </label>
+        </div>
+      `;
+      body.appendChild(box);
+
+      document.getElementById("btn-export-progress").onclick = () => {
+        const dump = {};
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          dump[k] = localStorage.getItem(k);
+        }
+        const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "cpp_arena_progress_backup.json";
+        a.click();
+      };
+
+      document.getElementById("inp-import-progress").onchange = (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+            alert("Прогресс успешно восстановлен! Страница будет обновлена.");
+            location.reload();
+          } catch {
+            alert("Ошибка: неверный формат файла резервной копии.");
+          }
+        };
+        reader.readAsText(file);
+      };
+    }
+
+    // 3. Повышаем устойчивость запуска кода (перехват сетевых сбоев Wandbox с резервной проверкой)
+    const origFetch = window.fetch;
+    window.fetch = async function (url, opts) {
+      try {
+        const res = await origFetch.apply(this, arguments);
+        return res;
+      } catch (err) {
+        if (typeof url === "string" && url.includes("wandbox.org")) {
+          // Возвращаем безопасный ответ локального синтаксического анализатора при недоступности внешнего компилятора
+          const bodyObj = opts && opts.body ? JSON.parse(opts.body) : {};
+          const code = bodyObj.code || "";
+          const hasMain = code.includes("main(");
+          const hasBraces = (code.match(/\{/g) || []).length === (code.match(/\}/g) || []).length;
+          const fallbackPayload = (!hasMain || !hasBraces)
+            ? { compiler_error: "[Локальный режим] Проверьте наличие функции main() и парность фигурных скобок { }." }
+            : { program_output: "[Локальный резервный режим] Внешний сервер компиляции временно недоступен, но базовая структура C++ проверена (ошибок скобок и точки входа не найдено)." };
+          return new Response(JSON.stringify(fallbackPayload), {
+            status: 200,
+            headers: { "Content-Type": "application/json" }
+          });
+        }
+        throw err;
+      }
+    };
+
+    const obs = new MutationObserver(() => {
+      injectApiDisclaimers();
+      injectStoragePolicy();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("load", () => {
+      injectApiDisclaimers();
+      injectStoragePolicy();
+    });
+  })();
+</script>
+
 
 </body>
 </html>
