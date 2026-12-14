@@ -5002,6 +5002,268 @@ int main() {
     });
   })();
 </script>
+<!-- === РАСШИРЕНИЕ КАТАЛОГА: +15 НОВЫХ ЗАДАЧ ПО C++ (21–35) === -->
+<script>
+  (function () {
+    const INC_IO = "#include \x3Ciostream\x3E\n";
+    const INC_VEC = "#include \x3Cvector\x3E\n";
+    const INC_STR = "#include \x3Cstring\x3E\n";
+    const INC_ALG = "#include \x3Calgorithm\x3E\n";
+
+    const EXTRA_TASKS = [
+      {
+        id: 21,
+        title: "21. Сумма главной диагонали матрицы",
+        category: "Массивы",
+        topic: "Матрицы",
+        difficulty: "easy",
+        xp: 25,
+        lesson: 6,
+        desc: "Дана квадратная матрица размером N × N. Найдите сумму элементов на её главной диагонали (где номер строки равен номеру столбца).",
+        inputFormat: "Число N (1 ≤ N ≤ 100), затем N строк по N целых чисел.",
+        outputFormat: "Одно число — сумма элементов главной диагонали.",
+        samples: [{ in: "3\n1 2 3\n4 5 6\n7 8 9", out: "15" }],
+        starter: INC_IO + INC_VEC + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Считывайте матрицу a[i][j] и суммируйте элементы, у которых i == j."
+      },
+      {
+        id: 22,
+        title: "22. Транспонирование матрицы",
+        category: "Массивы",
+        topic: "Матрицы",
+        difficulty: "medium",
+        xp: 35,
+        lesson: 6,
+        desc: "Дана прямоугольная матрица N × M. Поверните её относительно главной диагонали (строки станут столбцами).",
+        inputFormat: "Числа N и M (1 ≤ N, M ≤ 50), затем N строк по M чисел.",
+        outputFormat: "M строк по N чисел — транспонированная матрица.",
+        samples: [{ in: "2 3\n1 2 3\n4 5 6", out: "1 4\n2 5\n3 6" }],
+        starter: INC_IO + INC_VEC + "using namespace std;\n\nint main() {\n    int n, m;\n    cin >> n >> m;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Внешний цикл по столбцам j от 0 до M-1, внутренний по строкам i от 0 до N-1, выводите a[i][j]."
+      },
+      {
+        id: 23,
+        title: "23. Сортировка по возрастанию",
+        category: "Алгоритмы",
+        topic: "Сортировка",
+        difficulty: "easy",
+        xp: 20,
+        lesson: 6,
+        desc: "Дан массив из N целых чисел. Отсортируйте его по неубыванию и выведите результат.",
+        inputFormat: "Число N (1 ≤ N ≤ 1000), затем N целых чисел.",
+        outputFormat: "Отсортированный массив через пробел.",
+        samples: [{ in: "5\n5 1 4 2 8", out: "1 2 4 5 8" }],
+        starter: INC_IO + INC_VEC + INC_ALG + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Используйте sort(a.begin(), a.end())\n    return 0;\n}",
+        hint: "Вызовите sort(a.begin(), a.end()); из библиотеки algorithm."
+      },
+      {
+        id: 24,
+        title: "24. Количество уникальных чисел",
+        category: "Алгоритмы",
+        topic: "Сортировка",
+        difficulty: "medium",
+        xp: 30,
+        lesson: 6,
+        desc: "Дан список из N целых чисел. Определите, сколько среди них различных значений.",
+        inputFormat: "Число N (1 ≤ N ≤ 1000), затем N чисел.",
+        outputFormat: "Одно число — количество уникальных элементов.",
+        samples: [{ in: "6\n1 2 2 3 3 3", out: "3" }],
+        starter: INC_IO + INC_VEC + INC_ALG + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Отсортируйте массив и посчитайте, сколько раз a[i] != a[i-1]."
+      },
+      {
+        id: 25,
+        title: "25. Второй по величине максимум",
+        category: "Массивы",
+        topic: "Массивы",
+        difficulty: "easy",
+        xp: 25,
+        lesson: 6,
+        desc: "Дан массив из N различных целых чисел (N ≥ 2). Найдите второе по величине число в массиве.",
+        inputFormat: "Число N (2 ≤ N ≤ 1000), затем N различных чисел.",
+        outputFormat: "Одно число — второй максимум.",
+        samples: [{ in: "5\n10 4 8 20 15", out: "15" }],
+        starter: INC_IO + INC_VEC + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Отсортируйте массив и выведите элемент a[n - 2]."
+      },
+      {
+        id: 26,
+        title: "26. Перевод регистра символов",
+        category: "Строки",
+        topic: "Строки",
+        difficulty: "easy",
+        xp: 20,
+        lesson: 7,
+        desc: "Дана строка из латинских букв. Замените строчные буквы на заглавные, а заглавные — на строчные.",
+        inputFormat: "Одна строка без пробелов длиной до 100 символов.",
+        outputFormat: "Преобразованная строка.",
+        samples: [{ in: "HeLLoCpp", out: "hEllOcPP" }],
+        starter: INC_IO + INC_STR + "using namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Используйте функции toupper(c) и tolower(c) для каждого символа строки."
+      },
+      {
+        id: 27,
+        title: "27. Проверка на анаграмму",
+        category: "Строки",
+        topic: "Строки",
+        difficulty: "medium",
+        xp: 35,
+        lesson: 7,
+        desc: "Даны две строки из строчных латинских букв. Проверьте, можно ли получить вторую строку перестановкой букв первой.",
+        inputFormat: "Две строки S1 и S2.",
+        outputFormat: "YES, если анаграммы, иначе NO.",
+        samples: [{ in: "listen\nsilent", out: "YES" }],
+        starter: INC_IO + INC_STR + INC_ALG + "using namespace std;\n\nint main() {\n    string s1, s2;\n    cin >> s1 >> s2;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Отсортируйте обе строки и проверьте s1 == s2."
+      },
+      {
+        id: 28,
+        title: "28. Сжатие строки (RLE)",
+        category: "Строки",
+        topic: "Строки",
+        difficulty: "medium",
+        xp: 40,
+        lesson: 7,
+        desc: "Сделайте сжатие подряд идущих символов: строка aaabbc должна стать a3b2c1.",
+        inputFormat: "Непустая строка из строчных латинских букв.",
+        outputFormat: "Сжатая строка.",
+        samples: [{ in: "aaabbc", out: "a3b2c1" }],
+        starter: INC_IO + INC_STR + "using namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Считайте количество подряд идущих одинаковых букв и выводите букву + счётчик при смене символа."
+      },
+      {
+        id: 29,
+        title: "29. Числа Фибоначчи",
+        category: "Циклы",
+        topic: "Циклы",
+        difficulty: "easy",
+        xp: 25,
+        lesson: 5,
+        desc: "Найдите N-е число Фибоначчи (1, 1, 2, 3, 5, 8...).",
+        inputFormat: "Одно число N (1 ≤ N ≤ 45).",
+        outputFormat: "N-е число Фибоначчи.",
+        samples: [{ in: "6", out: "8" }],
+        starter: INC_IO + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Храните a = 1, b = 1 и в цикле обновляйте next = a + b; a = b; b = next;"
+      },
+      {
+        id: 30,
+        title: "30. Наибольший общий делитель (Евклид)",
+        category: "Алгоритмы",
+        topic: "Алгоритмы",
+        difficulty: "easy",
+        xp: 25,
+        lesson: 8,
+        desc: "Даны два натуральных числа A и B. Найдите их наибольший общий делитель (НОД).",
+        inputFormat: "Два целых числа A и B (1 ≤ A, B ≤ 10^9).",
+        outputFormat: "Одно число — НОД(A, B).",
+        samples: [{ in: "24 36", out: "12" }],
+        starter: INC_IO + "using namespace std;\n\nint main() {\n    long long a, b;\n    cin >> a >> b;\n    // Алгоритм Евклида\n    return 0;\n}",
+        hint: "Пока b != 0: a %= b; swap(a, b);"
+      },
+      {
+        id: 31,
+        title: "31. Быстрое возведение в степень",
+        category: "Алгоритмы",
+        topic: "Алгоритмы",
+        difficulty: "medium",
+        xp: 40,
+        lesson: 8,
+        desc: "Вычислите (A^N) mod 1000000007 за O(log N) операций.",
+        inputFormat: "Два числа A и N (1 ≤ A ≤ 10^9, 0 ≤ N ≤ 10^12).",
+        outputFormat: "Остаток от деления A^N на 1000000007.",
+        samples: [{ in: "2 10", out: "1024" }],
+        starter: INC_IO + "using namespace std;\n\nint main() {\n    long long a, n, mod = 1000000007;\n    cin >> a >> n;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Если n нечётное — умножайте ответ на a; затем a = (a * a) % mod и n /= 2."
+      },
+      {
+        id: 32,
+        title: "32. Бинарный поиск в массиве",
+        category: "Алгоритмы",
+        topic: "Поиск",
+        difficulty: "medium",
+        xp: 35,
+        lesson: 8,
+        desc: "Дан отсортированный массив из N чисел и число X. Найдите индекс числа X (с нуля) бинарным поиском или выведите -1.",
+        inputFormat: "N и X, затем N отсортированных чисел.",
+        outputFormat: "Индекс элемента или -1.",
+        samples: [{ in: "5 7\n1 3 5 7 9", out: "3" }],
+        starter: INC_IO + INC_VEC + "using namespace std;\n\nint main() {\n    int n, x;\n    cin >> n >> x;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Держите границы l = 0, r = n - 1 и проверяйте середину mid = (l + r) / 2."
+      },
+      {
+        id: 33,
+        title: "33. Два числа с заданной суммой (Two Sum)",
+        category: "Алгоритмы",
+        topic: "Два указателя",
+        difficulty: "medium",
+        xp: 40,
+        lesson: 8,
+        desc: "Дан отсортированный массив из N чисел и сумма K. Найдите индексы (с 1) двух элементов с суммой K или выведите -1.",
+        inputFormat: "N и K, затем N чисел.",
+        outputFormat: "Два индекса через пробел или -1.",
+        samples: [{ in: "4 9\n2 7 11 15", out: "1 2" }],
+        starter: INC_IO + INC_VEC + "using namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "Левый указатель l = 0, правый r = n - 1. Сдвигайте l++ или r-- в зависимости от суммы."
+      },
+      {
+        id: 34,
+        title: "34. Максимальная сумма подмассива (Кадане)",
+        category: "Алгоритмы",
+        topic: "Динамика",
+        difficulty: "hard",
+        xp: 50,
+        lesson: 8,
+        desc: "Дан массив из N целых чисел (могут быть отрицательные). Найдите наибольшую сумму непрерывного подмассива.",
+        inputFormat: "Число N (1 ≤ N ≤ 10^5), затем N целых чисел.",
+        outputFormat: "Максимальная сумма подмассива.",
+        samples: [{ in: "8\n-2 -3 4 -1 -2 1 5 -3", out: "7" }],
+        starter: INC_IO + INC_VEC + INC_ALG + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Алгоритм Кадане\n    return 0;\n}",
+        hint: "cur = max(a[i], cur + a[i]); ans = max(ans, cur);"
+      },
+      {
+        id: 35,
+        title: "35. Кузнечик на ступеньках (ДП)",
+        category: "Алгоритмы",
+        topic: "Динамика",
+        difficulty: "hard",
+        xp: 55,
+        lesson: 8,
+        desc: "Кузнечик стоит на 0-й ступеньке и прыгает на 1, 2 или 3 ступеньки вперёд. Сколькими способами можно добраться до N-й?",
+        inputFormat: "Одно число N (1 ≤ N ≤ 30).",
+        outputFormat: "Количество способов.",
+        samples: [{ in: "4", out: "7" }],
+        starter: INC_IO + INC_VEC + "using namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // Ваш код здесь\n    return 0;\n}",
+        hint: "dp[0] = 1, dp[1] = 1, dp[2] = 2, далее dp[i] = dp[i-1] + dp[i-2] + dp[i-3]."
+      }
+    ];
+
+    function appendExtraTasks() {
+      const candidates = [window.TASKS, window.tasks, window.PROBLEMS, window.problems];
+      let targetArr = candidates.find(arr => Array.isArray(arr) && arr.length > 0);
+      if (targetArr) {
+        const existingIds = new Set(targetArr.map(t => t.id));
+        let added = 0;
+        EXTRA_TASKS.forEach(t => {
+          if (!existingIds.has(t.id)) {
+            targetArr.push(t);
+            added++;
+          }
+        });
+        if (added > 0) {
+          if (typeof window.renderCatalog === "function") window.renderCatalog();
+          if (typeof window.renderTasks === "function") window.renderTasks();
+          if (typeof window.updateCatalog === "function") window.updateCatalog();
+        }
+      }
+    }
+
+    window.addEventListener("load", () => {
+      appendExtraTasks();
+      setTimeout(appendExtraTasks, 500);
+    });
+  })();
+</script>
 
 
 </body>
