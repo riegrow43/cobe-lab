@@ -5595,6 +5595,67 @@ int main() {
       injectAIGeneratorBar();
       injectSmartHintButton();
     });
+        // Принудительный запуск новых функций тренажёра
+    function bootTrainerExtras() {
+      // 1. Кнопка генерации задач над каталогом
+      const catH = Array.from(document.querySelectorAll("h1, h2")).find(el => el.textContent.includes("Каталог задач"));
+      if (catH && !document.getElementById("ai-task-gen-bar")) {
+        const bar = document.createElement("div");
+        bar.id = "ai-task-gen-bar";
+        bar.className = "ai-gen-bar";
+        bar.innerHTML = `
+          <div><div style="font-weight:800;font-size:14px;">✨ Бесконечный тренажёр от ИИ</div><div style="font-size:12px;opacity:0.75;">Создать новую задачу с тестами по выбранной теме</div></div>
+          <div class="ai-gen-controls">
+            <select id="ai-gen-topic" class="ai-gen-select"><option value="Циклы">Циклы</option><option value="Массивы">Массивы</option><option value="Строки">Строки</option><option value="Алгоритмы">Алгоритмы</option></select>
+            <select id="ai-gen-diff" class="ai-gen-select"><option value="easy">Лёгкая</option><option value="medium">Средняя</option><option value="hard">Сложная</option></select>
+            <button type="button" class="btn btn-primary" id="btn-gen-now">⚡ Создать задачу</button>
+          </div>`;
+        catH.insertAdjacentElement("afterend", bar);
+        document.getElementById("btn-gen-now").onclick = async () => {
+          const btn = document.getElementById("btn-gen-now");
+          const topic = document.getElementById("ai-gen-topic").value;
+          const diff = document.getElementById("ai-gen-diff").value;
+          btn.disabled = true; btn.textContent = "⏳ Придумываю...";
+          try {
+            const p = `Придумай одну задачу по C++ на тему "${topic}" сложности "${diff}". Верни ТОЛЬКО чистый JSON: {"title":"Название","description":"Кратко","fullDescription":"Полное условие","inputFormat":"Ввод","outputFormat":"Вывод","samples":[{"input":"1","output":"1"}]}`;
+            const r = await fetch("https://pollinations.ai", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai", messages: [{ role: "user", content: p }] }) });
+            const d = await r.json();
+            const parsed = JSON.parse((d.choices?.[0]?.message?.content || "").replace(/```json|```/g, "").trim());
+            if (typeof TASKS !== "undefined") {
+              TASKS.push({ id: TASKS.length + 1, title: parsed.title, difficulty: diff, lesson: 6, topic: topic, description: parsed.description, fullDescription: parsed.fullDescription, inputFormat: parsed.inputFormat, outputFormat: parsed.outputFormat, samples: parsed.samples || [{ input: "1", output: "1" }], xp: 70 });
+              if (typeof renderCatalog === "function") renderCatalog();
+              alert("Задача «" + parsed.title + "» добавлена в конец каталога!");
+            }
+          } catch (e) { alert("Ошибка сети, попробуйте ещё раз."); }
+          finally { btn.disabled = false; btn.textContent = "⚡ Создать задачу"; }
+        };
+      }
+
+      // 2. Мини-тесты в теории
+      const urokH = Array.from(document.querySelectorAll("h1, h2, h3")).find(el => /Урок\s*[1-8]\b/i.test(el.textContent));
+      if (urokH && !document.querySelector(".lesson-quiz-box")) {
+        const host = urokH.closest(".bento-card, .card, div") || urokH.parentElement;
+        const num = Number((urokH.textContent.match(/Урок\s*([1-8])/i) || [0, 1])[1]);
+        const qz = LESSON_QUIZZES[num] || LESSON_QUIZZES[1];
+        const b = document.createElement("div");
+        b.className = "lesson-quiz-box";
+        b.innerHTML = `<div class="lesson-quiz-title">🧠 Мини-тест по уроку (+15 XP)</div><div style="font-weight:600;margin-bottom:10px;">${qz.q}</div>` +
+          qz.opts.map((o, i) => `<button type="button" class="quiz-opt-btn" data-i="${i}">${o}</button>`).join("") +
+          `<div class="q-fb" style="margin-top:6px;font-weight:600;font-size:12.5px;"></div>`;
+        b.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+          btn.onclick = () => {
+            const ok = Number(btn.dataset.i) === qz.ans;
+            b.querySelectorAll(".quiz-opt-btn").forEach(x => x.classList.remove("correct", "wrong"));
+            btn.classList.add(ok ? "correct" : "wrong");
+            b.querySelector(".q-fb").textContent = ok ? "✅ Верно! Отличная работа!" : "❌ Неверно, попробуй другой вариант.";
+            b.querySelector(".q-fb").style.color = ok ? "#22c55e" : "#ef4444";
+          };
+        });
+        host.appendChild(b);
+      }
+    }
+    setInterval(bootTrainerExtras, 800);
+
   })();
 </script>
 
