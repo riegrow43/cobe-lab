@@ -5325,6 +5325,279 @@ int main() {
     });
   })();
 </script>
+<!-- === ИНТЕРАКТИВНЫЕ КВИЗЫ В ТЕОРИИ + ИИ-ГЕНЕРАТОР ЗАДАЧ + ПОДСКАЗКИ === -->
+<style>
+  .lesson-quiz-box {
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+  }
+  .lesson-quiz-title {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quiz-opt-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-opt-btn:hover { border-color: #a855f7; background: rgba(168, 85, 247, 0.12); }
+  .quiz-opt-btn.correct { border-color: #22c55e !important; background: rgba(34, 197, 94, 0.18) !important; font-weight: 700; }
+  .quiz-opt-btn.wrong { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.18) !important; }
+
+  .ai-gen-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.09);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+  }
+  .ai-gen-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ai-gen-select {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.3);
+    background: rgba(15, 23, 42, 0.8);
+    color: #fff;
+    font-size: 13px;
+  }
+  .hint-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(234, 179, 8, 0.1);
+    border: 1px solid rgba(234, 179, 8, 0.35);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  (function () {
+    const LESSON_QUIZZES = {
+      1: { q: "Какая директива подключает стандартный ввод и вывод (cin / cout) в C++?", opts: ["#include <math>", "#include <iostream>", "#import <stdio>"], ans: 1 },
+      2: { q: "Какой тип данных лучше всего подходит для хранения дробного числа с высокой точностью?", opts: ["int", "char", "double"], ans: 2 },
+      3: { q: "Что вернёт выражение 17 % 5 в C++?", opts: ["3", "2", "3.4"], ans: 1 },
+      4: { q: "Какой оператор проверяет равенство двух значений в условии if?", opts: ["=", "==", "!="], ans: 1 },
+      5: { q: "Сколько раз выполнится цикл: for (int i = 0; i < 4; i++)?", opts: ["3 раза", "4 раза", "5 раз"], ans: 1 },
+      6: { q: "С какого индекса начинается нумерация элементов в vector<int> a?", opts: ["С 1", "С 0", "С -1"], ans: 1 },
+      7: { q: "Какой метод возвращает длину строки string s?", opts: ["s.size()", "s.count()", "len(s)"], ans: 0 },
+      8: { q: "Какая временная сложность у бинарного поиска в отсортированном массиве?", opts: ["O(n)", "O(n²)", "O(log n)"], ans: 2 }
+    };
+
+    // 1. Встраиваем интерактивный тест в открытый урок теории
+    function injectLessonQuiz() {
+      const lessonContainer = document.querySelector(".lesson-content, #lessonBody, .theory-detail");
+      if (!lessonContainer || lessonContainer.querySelector(".lesson-quiz-box")) return;
+
+      const text = lessonContainer.innerText || "";
+      let lessonNum = 1;
+      for (let i = 8; i >= 1; i--) {
+        if (text.includes("Урок " + i) || document.body.innerText.includes("Урок " + i + " ·")) {
+          lessonNum = i;
+          break;
+        }
+      }
+      const quiz = LESSON_QUIZZES[lessonNum] || LESSON_QUIZZES[1];
+      const box = document.createElement("div");
+      box.className = "lesson-quiz-box";
+      box.innerHTML = `
+        <div class="lesson-quiz-title">🧠 Мини-тест для закрепления (+15 XP)</div>
+        <div style="font-size:13.5px; margin-bottom:12px; font-weight:600;">${quiz.q}</div>
+        <div class="quiz-opts">
+          ${quiz.opts.map((o, idx) => `<button type="button" class="quiz-opt-btn" data-idx="${idx}">${o}</button>`).join("")}
+        </div>
+        <div class="quiz-feedback" style="font-size:12.5px; margin-top:6px; font-weight:600;"></div>
+      `;
+
+      box.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.idx);
+          const fb = box.querySelector(".quiz-feedback");
+          box.querySelectorAll(".quiz-opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+          if (idx === quiz.ans) {
+            btn.classList.add("correct");
+            fb.style.color = "#22c55e";
+            fb.textContent = "✅ Верно! Отличное усвоение материала (+15 XP начислено в профиль).";
+            if (!localStorage.getItem("quiz_done_" + lessonNum)) {
+              localStorage.setItem("quiz_done_" + lessonNum, "1");
+              const curXp = parseInt(localStorage.getItem("cpp_arena_xp") || "0", 10);
+              localStorage.setItem("cpp_arena_xp", String(curXp + 15));
+            }
+          } else {
+            btn.classList.add("wrong");
+            fb.style.color = "#ef4444";
+            fb.textContent = "❌ Почти! Попробуй выбрать другой вариант.";
+          }
+        };
+      });
+
+      lessonContainer.appendChild(box);
+    }
+
+    // 2. Добавляем панель ИИ-генератора новых задач в каталог
+    function injectAIGeneratorBar() {
+      const catSection = document.getElementById("sec-catalog") || document.querySelector(".catalog-header")?.parentElement;
+      if (!catSection || document.getElementById("ai-task-gen-bar")) return;
+
+      const bar = document.createElement("div");
+      bar.id = "ai-task-gen-bar";
+      bar.className = "ai-gen-bar";
+      bar.innerHTML = `
+        <div>
+          <div style="font-weight:800; font-size:14px;">✨ Бесконечный тренажёр от ИИ</div>
+          <div style="font-size:12px; opacity:0.75;">Сгенерируйте персональную задачу по нужной теме с тестами</div>
+        </div>
+        <div class="ai-gen-controls">
+          <select id="ai-gen-topic" class="ai-gen-select">
+            <option value="Циклы">Тема: Циклы</option>
+            <option value="Массивы">Тема: Массивы</option>
+            <option value="Строки">Тема: Строки</option>
+            <option value="Алгоритмы">Тема: Алгоритмы</option>
+          </select>
+          <select id="ai-gen-diff" class="ai-gen-select">
+            <option value="easy">Лёгкая (50 XP)</option>
+            <option value="medium">Средняя (80 XP)</option>
+            <option value="hard">Сложная (120 XP)</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btn-generate-task">⚡ Создать задачу</button>
+        </div>
+      `;
+
+      const table = catSection.querySelector("table, .tasks-table, .catalog-list");
+      if (table) table.parentElement.insertBefore(bar, table);
+      else catSection.prepend(bar);
+
+      document.getElementById("btn-generate-task").onclick = async () => {
+        const btn = document.getElementById("btn-generate-task");
+        const topic = document.getElementById("ai-gen-topic").value;
+        const diff = document.getElementById("ai-gen-diff").value;
+        btn.disabled = true;
+        btn.textContent = "⏳ Придумываю...";
+
+        try {
+          const prompt = `Придумай одну новую задачу по C++ на тему "${topic}" уровня сложности "${diff}". Верни СТРОГО валидный JSON без markdown-обёртки и лишнего текста: {"title":"Название задачи","description":"Короткое описание в 1 предложение","fullDescription":"Подробное условие","inputFormat":"Формат ввода","outputFormat":"Формат вывода","samples":[{"input":"пример ввода","output":"пример вывода"}]}`;
+          const res = await fetch("https://pollinations.ai", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: "openai", messages: [{ role: "user", content: prompt }] })
+          });
+          const data = await res.json();
+          const raw = (data.choices?.[0]?.message?.content || "").replace(/```json|```/g, "").trim();
+          const parsed = JSON.parse(raw);
+
+          if (typeof TASKS !== "undefined" && Array.isArray(TASKS)) {
+            const nextId = TASKS.length + 1;
+            const xpMap = { easy: 50, medium: 80, hard: 120 };
+            TASKS.push({
+              id: nextId,
+              title: parsed.title || `Задача #${nextId} (${topic})`,
+              difficulty: diff,
+              lesson: 6,
+              topic: topic,
+              description: parsed.description || "Новая задача от ИИ.",
+              fullDescription: parsed.fullDescription || parsed.description,
+              inputFormat: parsed.inputFormat || "Стандартный ввод",
+              outputFormat: parsed.outputFormat || "Стандартный вывод",
+              samples: Array.isArray(parsed.samples) && parsed.samples.length ? parsed.samples : [{ input: "1", output: "1" }],
+              xp: xpMap[diff] || 60
+            });
+            if (typeof renderCatalog === "function") renderCatalog();
+            alert(`Новая задача «${parsed.title}» добавлена в конец каталога (#${nextId})!`);
+          }
+        } catch (e) {
+          alert("Не удалось сгенерировать задачу (проверьте сеть). Попробуйте ещё раз!");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "⚡ Создать задачу";
+        }
+      };
+    }
+
+    // 3. Добавляем кнопку «💡 Пошаговая подсказка» на экран решения задачи
+    function injectSmartHintButton() {
+      const solveLeft = document.querySelector(".solve-left");
+      if (!solveLeft || document.getElementById("btn-smart-hint")) return;
+
+      const btn = document.createElement("button");
+      btn.id = "btn-smart-hint";
+      btn.type = "button";
+      btn.className = "btn";
+      btn.style.cssText = "margin-top:14px; border:1px solid rgba(234,179,8,0.45); color:#eab308; background:rgba(234,179,8,0.08);";
+      btn.innerHTML = "💡 Подсказка по алгоритму (без спойлера кода)";
+      const hintBox = document.createElement("div");
+      hintBox.className = "hint-box";
+      hintBox.style.display = "none";
+
+      btn.onclick = async () => {
+        btn.disabled = true;
+        btn.textContent = "⏳ Анализирую условие...";
+        hintBox.style.display = "block";
+        hintBox.textContent = "Готовлю наводящую подсказку...";
+        const cond = solveLeft.innerText.slice(0, 700);
+        try {
+          const res = await fetch("https://pollinations.ai", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              model: "openai",
+              messages: [{ role: "user", content: "Дай короткую наводящую подсказку (2–3 предложения) по идее решения этой задачи на C++. НЕ пиши готовый код!\n\n" + cond }]
+            })
+          });
+          const d = await res.json();
+          const txt = d.choices && d.choices[0] && d.choices[0].message ? d.choices[0].message.content : "";
+          hintBox.innerHTML = "<b>💡 Идея решения:</b> " + (txt || "Разбейте задачу на ввод данных, обработку в цикле или условии и вывод результата.");
+        } catch (e) {
+          hintBox.innerHTML = "<b>💡 Идея решения:</b> Внимательно проверьте типы данных (используйте long long для больших чисел) и граничные случаи из примеров.";
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = "💡 Обновить подсказку";
+        }
+      };
+
+      solveLeft.appendChild(btn);
+      solveLeft.appendChild(hintBox);
+    }
+
+    const obs = new MutationObserver(() => {
+      injectLessonQuiz();
+      injectAIGeneratorBar();
+      injectSmartHintButton();
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener("load", () => {
+      injectLessonQuiz();
+      injectAIGeneratorBar();
+      injectSmartHintButton();
+    });
+  })();
+</script>
+
 
 
 </body>
