@@ -5920,12 +5920,12 @@ int main() {
             opts = Object.assign({}, opts, { body: JSON.stringify(parsed) });
           } catch (e) {}
         }
-        if (typeof url === "string" && url.includes("pollinations.ai") && opts.body.includes("Решение на C++")) {
+                if (typeof url === "string" && url.includes("pollinations.ai") && opts.body.includes("Решение на C++")) {
           opts = Object.assign({}, opts, {
-            body: opts.body.replace(/на C\+\+/g, "на Python 3").replace(/\x60\x60\x60cpp/g, "\x60\x60\x60python")
+            body: opts.body.split("на C++").join("на Python 3").split("```cpp").join("```python")
           });
         }
-      }
+
       return origFetch.call(this, url, opts);
     };
 
