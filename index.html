@@ -5670,13 +5670,18 @@ int main() {
 
 
       // 2. Мини-тесты в теории
-      const urokH = Array.from(document.querySelectorAll("h1, h2, h3")).find(el => /Урок\s*[1-8]\b/i.test(el.textContent));
-      if (urokH && !document.querySelector(".lesson-quiz-box")) {
-        const host = urokH.closest(".bento-card, .card, div") || urokH.parentElement;
-        const num = Number((urokH.textContent.match(/Урок\s*([1-8])/i) || [0, 1])[1]);
+      const doneBtn = Array.from(document.querySelectorAll("button")).find(el => el.textContent.includes("Отметить как пройденный") || el.textContent.includes("Урок пройден"));
+      const m = document.body.innerText.match(/Урок\s*([1-8])\s*·/);
+      const num = m ? Number(m[1]) : 1;
+      const oldBox = document.querySelector(".lesson-quiz-box");
+      if (doneBtn && (!oldBox || oldBox.dataset.lesson !== String(num))) {
+        if (oldBox) oldBox.remove();
+        const host = doneBtn.parentElement;
         const qz = LESSON_QUIZZES[num] || LESSON_QUIZZES[1];
         const b = document.createElement("div");
         b.className = "lesson-quiz-box";
+        b.dataset.lesson = String(num);
+
         b.innerHTML = `<div class="lesson-quiz-title">🧠 Мини-тест по уроку (+15 XP)</div><div style="font-weight:600;margin-bottom:10px;">${qz.q}</div>` +
           qz.opts.map((o, i) => `<button type="button" class="quiz-opt-btn" data-i="${i}">${o}</button>`).join("") +
           `<div class="q-fb" style="margin-top:6px;font-weight:600;font-size:12.5px;"></div>`;
