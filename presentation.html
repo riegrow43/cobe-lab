@@ -64,14 +64,8 @@
       opacity: 0.9;
       white-space: nowrap;
     }
-    body::before {
-      left: -75px;
-      transform: translateY(-50%) rotate(-90deg);
-    }
-    body::after {
-      right: -75px;
-      transform: translateY(-50%) rotate(90deg);
-    }
+    body::before { left: -75px; transform: translateY(-50%) rotate(-90deg); }
+    body::after { right: -75px; transform: translateY(-50%) rotate(90deg); }
 
     .collage-header {
       background: repeating-linear-gradient(90deg, #ff69b4 0 16px, #fff 16px 32px);
@@ -86,10 +80,11 @@
       background: linear-gradient(180deg, #fff9fc 0%, #ffd1e8 55%, #ff9ecd 100%);
       border: 3.5px solid #4a0423;
       border-radius: 22px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       position: relative;
       box-shadow: inset 0 0 0 3px #fff, inset 0 4px 12px #ff1493;
@@ -115,20 +110,25 @@
       font-weight: 900;
       font-size: 16.5px;
       color: #ff007f;
-      text-shadow:
-        -1.5px -1.5px 0 #fff,
-         1.5px -1.5px 0 #fff,
-        -1.5px  1.5px 0 #fff,
-         2.5px  2.5px 0 #4a0423;
+      text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 2.5px 2.5px 0 #4a0423;
       letter-spacing: 0.4px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
     .site-jump-btn {
       text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
       background: linear-gradient(135deg, #ff007f 0%, #ff69b4 45%, #fde047 100%);
       color: #4a0423;
       font-weight: 900;
-      font-size: 12px;
-      padding: 8px 14px;
+      font-size: 11.5px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 3px solid #fff;
       outline: 2.5px solid #4a0423;
@@ -142,6 +142,13 @@
     }
     .site-jump-btn:active { transform: scale(0.95); }
 
+    .download-btn {
+      background: linear-gradient(135deg, #4a0423 0%, #b8005c 55%, #ff1493 100%);
+      color: #fff;
+      text-shadow: 1px 1px 0 #4a0423;
+      box-shadow: 0 4px 0 #4a0423, 0 0 14px #ff69b4;
+    }
+
     .ticker-wrap {
       background: #4a0423;
       color: #fde047;
@@ -154,7 +161,7 @@
       font-size: 12px;
       letter-spacing: 1.5px;
       position: sticky;
-      top: 76px;
+      top: 90px;
       z-index: 190;
       box-shadow: 0 4px 10px rgba(0,0,0,0.35);
     }
@@ -167,9 +174,7 @@
       color: #fff;
       text-shadow: 0 0 6px #ff1493;
     }
-    .ticker-track b {
-      color: #fde047;
-    }
+    .ticker-track b { color: #fde047; }
 
     .stage {
       flex: 1;
@@ -290,13 +295,7 @@
       color: #ff007f;
       line-height: 1.15;
       margin-bottom: 14px;
-      text-shadow:
-        -2px -2px 0 #fff,
-         2px -2px 0 #fff,
-        -2px  2px 0 #fff,
-         2px  2px 0 #fff,
-         4px  4px 0 #4a0423,
-         6px  6px 0 #fde047;
+      text-shadow: -2px -2px 0 #fff, 2px -2px 0 #fff, -2px 2px 0 #fff, 2px 2px 0 #fff, 4px 4px 0 #4a0423, 6px 6px 0 #fde047;
       letter-spacing: 0.3px;
     }
     h2 {
@@ -304,12 +303,7 @@
       font-weight: 900;
       color: #9d174d;
       margin-bottom: 12px;
-      text-shadow:
-        -1.5px -1.5px 0 #fff,
-         1.5px -1.5px 0 #fff,
-        -1.5px  1.5px 0 #fff,
-         3.5px  3.5px 0 #f472b6,
-         5px  5px 0 #4a0423;
+      text-shadow: -1.5px -1.5px 0 #fff, 1.5px -1.5px 0 #fff, -1.5px 1.5px 0 #fff, 3.5px 3.5px 0 #f472b6, 5px 5px 0 #4a0423;
     }
 
     p.sub {
@@ -361,17 +355,11 @@
     }
 
     .box {
-      background:
-        radial-gradient(circle at top right, #fff 0%, transparent 45%),
-        linear-gradient(180deg, #ffffff 0%, #fff0f7 55%, #ffd1e8 100%);
+      background: radial-gradient(circle at top right, #fff 0%, transparent 45%), linear-gradient(180deg, #ffffff 0%, #fff0f7 55%, #ffd1e8 100%);
       border: 3.5px solid #4a0423;
       border-radius: 22px;
       padding: 16px 14px 15px;
-      box-shadow:
-        0 0 0 3px #fff,
-        0 6px 0 #ff1493,
-        0 10px 18px rgba(74, 4, 35, 0.28),
-        inset 0 0 12px #ffb6d9;
+      box-shadow: 0 0 0 3px #fff, 0 6px 0 #ff1493, 0 10px 18px rgba(74, 4, 35, 0.28), inset 0 0 12px #ffb6d9;
       position: relative;
       transition: transform 0.18s;
     }
@@ -481,12 +469,7 @@
       transition: transform 0.12s;
     }
     .dock-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #4a0423; }
-    .dock-btn:disabled {
-      opacity: 0.45;
-      background: #9ca3af;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
+    .dock-btn:disabled { opacity: 0.45; background: #9ca3af; box-shadow: none; cursor: not-allowed; }
     .counter-pill {
       font-weight: 900;
       font-size: 15px;
@@ -530,9 +513,9 @@
 
     @media (max-width: 480px) {
       .slide-card { padding: 28px 14px 26px; }
-      .ticker-wrap { top: 72px; }
+      .ticker-wrap { top: 104px; }
       .logo-main { font-size: 14.5px; }
-      .site-jump-btn { font-size: 11px; padding: 6px 11px; }
+      .site-jump-btn { font-size: 10.5px; padding: 6px 10px; }
       body::before, body::after { display: none; }
     }
 
@@ -552,7 +535,10 @@
         <span class="logo-top-line">★ 2000s MAGAZINE COLLAGE ★</span>
         <span class="logo-main">🎀 C++ ARENA ★ EDITION</span>
       </div>
-      <a href="https://riegrow43.github.io/cobe-lab/" target="_blank" class="site-jump-btn">💎 Открыть сайт</a>
+      <div class="header-actions">
+        <button type="button" class="site-jump-btn download-btn" onclick="downloadPresentationFile(event)">💾 Скачать HTML</button>
+        <a href="https://riegrow43.github.io/cobe-lab/" class="site-jump-btn" onclick="return openSite(event)">💎 Открыть сайт</a>
+      </div>
     </div>
   </header>
 
@@ -828,8 +814,11 @@
       <div class="tape-strip"></div>
       <div class="sticker">🌟 СЛАЙД 10 / 10 • СПАСИБО ЗА ВНИМАНИЕ! ★</div>
       <h1>Готова показать сайт вживую!</h1>
-      <p class="sub">🚀 Нажмите на яркую кнопку ниже, чтобы сразу перейти из презентации на рабочий тренажёр C++ Arena:</p>
-      <a href="https://riegrow43.github.io/cobe-lab/" target="_blank" class="site-jump-btn" style="font-size:15px; padding:14px 26px; display:inline-block; margin-bottom:14px; animation: pulseBtn 1.8s infinite;">🚀 ПЕРЕЙТИ НА САЙТ C++ ARENA</a>
+      <p class="sub">🚀 Нажмите на яркую кнопку ниже, чтобы сразу перейти на рабочий тренажёр C++ Arena или скачать презентацию файлом:</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:14px;">
+        <a href="https://riegrow43.github.io/cobe-lab/" class="site-jump-btn" style="font-size:14px; padding:13px 22px; display:inline-block; animation: pulseBtn 1.8s infinite;" onclick="return openSite(event)">🚀 ПЕРЕЙТИ НА САЙТ C++ ARENA</a>
+        <button type="button" class="site-jump-btn download-btn" style="font-size:14px; padding:13px 22px; display:inline-block;" onclick="downloadPresentationFile(event)">💾 СКАЧАТЬ HTML-ФАЙЛ</button>
+      </div>
       <div style="font-family:monospace; font-size:13px; color:#4a0423; font-weight:900; background:#fde047; display:inline-block; padding:5px 14px; border-radius:999px; border:2.5px solid #4a0423; box-shadow:0 3px 0 #ff1493;">riegrow43.github.io/cobe-lab</div>
       <div class="scrapbook-row" style="justify-content:center;">
         <span class="sticker-tag">🎀 СДЕЛАНО С ЛЮБОВЬЮ</span>
@@ -855,6 +844,7 @@
     var numBadge = document.getElementById("slide-num");
     var cur = 0;
     var startX = 0;
+    var SITE_URL = "https://riegrow43.github.io/cobe-lab/";
 
     function openSlide(i) {
       slides[cur].classList.remove("active");
@@ -884,6 +874,78 @@
         openSlide(diff > 0 ? cur + 1 : cur - 1);
       }
     }, { passive: true });
+
+    function openSite(e) {
+      if (e) e.preventDefault();
+      var w = null;
+      try {
+        w = window.open(SITE_URL, "_blank");
+      } catch (err) {}
+      if (w) return false;
+      try {
+        window.location.href = SITE_URL;
+        return false;
+      } catch (err) {}
+      showSiteFallback(SITE_URL);
+      return false;
+    }
+
+    function showSiteFallback(url) {
+      if (document.getElementById("site-fallback")) return;
+      var d = document.createElement("div");
+      d.id = "site-fallback";
+      d.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(74,4,35,0.85);display:flex;align-items:center;justify-content:center;padding:18px;";
+      d.innerHTML = '<div style="background:linear-gradient(180deg,#fff 0%,#ffd1e8 100%);border:4px solid #4a0423;border-radius:24px;padding:18px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 0 5px #fff,0 10px 0 #ff1493;">'
+        + '<div style="font-size:18px;font-weight:900;color:#b8005c;margin-bottom:8px;">💎 Ссылка на сайт C++ Arena</div>'
+        + '<p style="font-size:13px;font-weight:700;color:#4a0423;margin-bottom:12px;">Если предпросмотр заблокировал переход — открой ссылку в Safari / Chrome:</p>'
+        + '<div style="background:#fde047;border:2.5px solid #4a0423;border-radius:12px;padding:8px;font-weight:900;color:#4a0423;word-break:break-all;margin-bottom:12px;user-select:all;">' + url + '</div>'
+        + '<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + url + '\');this.textContent=\'✅ Скопировано!\'" style="padding:10px 16px;border-radius:999px;border:3px solid #fff;outline:2px solid #4a0423;background:linear-gradient(180deg,#ff4da6,#c90062);color:#fff;font-weight:900;margin-right:6px;">📋 Копировать</button>'
+        + '<button type="button" onclick="document.getElementById(\'site-fallback\').remove()" style="padding:10px 14px;border-radius:999px;border:3px solid #4a0423;background:#fff;color:#4a0423;font-weight:900;">Закрыть</button>'
+        + '</div>';
+      document.body.appendChild(d);
+    }
+
+    function downloadPresentationFile(e) {
+      if (e) e.preventDefault();
+      var clone = document.documentElement.cloneNode(true);
+
+      var fb = clone.querySelector("#site-fallback");
+      if (fb) fb.remove();
+
+      var demo = clone.querySelector("#theme-demo-slide");
+      if (demo) {
+        demo.removeAttribute("style");
+        var dTitle = demo.querySelector("#demo-title");
+        var dSub = demo.querySelector("#demo-sub");
+        if (dTitle) {
+          dTitle.removeAttribute("style");
+          dTitle.textContent = "4 уникальные темы оформления сайта";
+        }
+        if (dSub) {
+          dSub.removeAttribute("style");
+          dSub.textContent = "🎨 Никакого скучного минимализма! Нажмите на кнопки ниже, чтобы поменять стиль этого слайда прямо сейчас:";
+        }
+      }
+
+      var cards = clone.querySelectorAll(".slide-card");
+      for (var i = 0; i < cards.length; i++) {
+        if (i === 0) cards[i].classList.add("active");
+        else cards[i].classList.remove("active");
+      }
+
+      var html = "<!DOCTYPE html>\n" + clone.outerHTML;
+      var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "presentation.html";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+        a.remove();
+      }, 1500);
+    }
 
     var demoCard = document.getElementById("theme-demo-slide");
 
@@ -935,35 +997,7 @@
         "❄️ Изумрудный фон, красные акценты, снежинки и праздничное настроение."
       );
     });
-function openSite(e) {
-  if (e) e.preventDefault();
-  var url = "https://riegrow43.github.io/cobe-lab/";
-  try {
-    var w = window.open(url, "_blank");
-    if (!w) window.location.href = url;
-  } catch (err) {
-    window.location.href = url;
-  }
-  setTimeout(function () {
-    showSiteFallback(url);
-  }, 450);
-  return false;
-}
 
-function showSiteFallback(url) {
-  if (document.getElementById("site-fallback")) return;
-  var d = document.createElement("div");
-  d.id = "site-fallback";
-  d.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(74,4,35,0.82);display:flex;align-items:center;justify-content:center;padding:18px;";
-  d.innerHTML = '<div style="background:linear-gradient(180deg,#fff 0%,#ffd1e8 100%);border:4px solid #4a0423;border-radius:24px;padding:18px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 0 5px #fff,0 10px 0 #ff1493;">'
-    + '<div style="font-size:18px;font-weight:900;color:#b8005c;margin-bottom:8px;">💎 Ссылка на сайт C++ Arena</div>'
-    + '<p style="font-size:13px;font-weight:700;color:#4a0423;margin-bottom:12px;">Если предпросмотр заблокировал переход — открой ссылку в Safari / Chrome:</p>'
-    + '<div style="background:#fde047;border:2.5px solid #4a0423;border-radius:12px;padding:8px;font-weight:900;color:#4a0423;word-break:break-all;margin-bottom:12px;user-select:all;">' + url + '</div>'
-    + '<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + url + '\');this.textContent=\'✅ Скопировано!\'" style="padding:10px 16px;border-radius:999px;border:3px solid #fff;outline:2px solid #4a0423;background:linear-gradient(180deg,#ff4da6,#c90062);color:#fff;font-weight:900;margin-right:6px;">📋 Копировать</button>'
-    + '<button type="button" onclick="document.getElementById(\'site-fallback\').remove()" style="padding:10px 14px;border-radius:999px;border:3px solid #4a0423;background:#fff;color:#4a0423;font-weight:900;">Закрыть</button>'
-    + '</div>';
-  document.body.appendChild(d);
-}
     openSlide(0);
   </script>
 </body>
