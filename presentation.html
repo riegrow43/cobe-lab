@@ -935,7 +935,35 @@
         "❄️ Изумрудный фон, красные акценты, снежинки и праздничное настроение."
       );
     });
+function openSite(e) {
+  if (e) e.preventDefault();
+  var url = "https://riegrow43.github.io/cobe-lab/";
+  try {
+    var w = window.open(url, "_blank");
+    if (!w) window.location.href = url;
+  } catch (err) {
+    window.location.href = url;
+  }
+  setTimeout(function () {
+    showSiteFallback(url);
+  }, 450);
+  return false;
+}
 
+function showSiteFallback(url) {
+  if (document.getElementById("site-fallback")) return;
+  var d = document.createElement("div");
+  d.id = "site-fallback";
+  d.style.cssText = "position:fixed;inset:0;z-index:99999;background:rgba(74,4,35,0.82);display:flex;align-items:center;justify-content:center;padding:18px;";
+  d.innerHTML = '<div style="background:linear-gradient(180deg,#fff 0%,#ffd1e8 100%);border:4px solid #4a0423;border-radius:24px;padding:18px;max-width:360px;width:100%;text-align:center;box-shadow:0 0 0 5px #fff,0 10px 0 #ff1493;">'
+    + '<div style="font-size:18px;font-weight:900;color:#b8005c;margin-bottom:8px;">💎 Ссылка на сайт C++ Arena</div>'
+    + '<p style="font-size:13px;font-weight:700;color:#4a0423;margin-bottom:12px;">Если предпросмотр заблокировал переход — открой ссылку в Safari / Chrome:</p>'
+    + '<div style="background:#fde047;border:2.5px solid #4a0423;border-radius:12px;padding:8px;font-weight:900;color:#4a0423;word-break:break-all;margin-bottom:12px;user-select:all;">' + url + '</div>'
+    + '<button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(\'' + url + '\');this.textContent=\'✅ Скопировано!\'" style="padding:10px 16px;border-radius:999px;border:3px solid #fff;outline:2px solid #4a0423;background:linear-gradient(180deg,#ff4da6,#c90062);color:#fff;font-weight:900;margin-right:6px;">📋 Копировать</button>'
+    + '<button type="button" onclick="document.getElementById(\'site-fallback\').remove()" style="padding:10px 14px;border-radius:999px;border:3px solid #4a0423;background:#fff;color:#4a0423;font-weight:900;">Закрыть</button>'
+    + '</div>';
+  document.body.appendChild(d);
+}
     openSlide(0);
   </script>
 </body>
