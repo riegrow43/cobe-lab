@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>C++ Arena — Gyaru Presentation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background-color: #ff1493;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.35) 0%, transparent 50%),
+        repeating-radial-gradient(circle at 0 0, transparent 0, #ff1493 22px),
+        repeating-linear-gradient(#ff69b455, #c7158555);
+      color: #4a0424;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 86px;
+      overflow-x: hidden;
+    }
+
+    /* Верхняя гламурная панель со стразами */
+    .gyaru-header {
+      background: linear-gradient(90deg, #fff0f6, #ffe4f0, #fff0f6);
+      border-bottom: 4px dashed #ff1493;
+      box-shadow: 0 4px 18px rgba(131, 24, 67, 0.35);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .gyaru-logo {
+      font-weight: 900;
+      font-size: 16px;
+      color: #be185d;
+      text-shadow: 1px 1px 0 #fde047;
+    }
+    .site-jump-btn {
+      text-decoration: none;
+      background: linear-gradient(135deg, #ff1493, #d946ef, #f59e0b);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 12.5px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 20, 147, 0.5);
+    }
+
+    /* Контейнер слайдов с кружевной рамкой */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px;
+    }
+    .slide-card {
+      display: none;
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%);
+      border: 4px solid #f59e0b;
+      outline: 4px dotted #ffffff;
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 0 16px 40px rgba(80, 7, 36, 0.45);
+      position: relative;
+    }
+    .slide-card.active {
+      display: block;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Журнальный стикер Popteen */
+    .sticker {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff1493, #f43f5e);
+      color: #fff;
+      font-weight: 900;
+      font-size: 11.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 2px solid #fde047;
+      box-shadow: 0 3px 8px rgba(255, 20, 147, 0.35);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: clamp(24px, 4.5vw, 38px);
+      font-weight: 900;
+      color: #9d174d;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      text-shadow: 2px 2px 0 #fbcfe8;
+    }
+    h2 {
+      font-size: clamp(20px, 3.8vw, 30px);
+      font-weight: 900;
+      color: #be185d;
+      margin-bottom: 10px;
+    }
+    p.sub {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #701a3c;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .box {
+      background: #fff0f6;
+      border: 2px solid #f472b6;
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: 0 4px 10px rgba(244, 114, 182, 0.18);
+    }
+    .box h3 {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #db2777;
+      margin-bottom: 6px;
+    }
+    .box p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #500724;
+    }
+
+    /* Интерактивные кнопки тем на 8-м слайде */
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px 0;
+    }
+    .t-pill {
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 2px solid #f59e0b;
+      background: #fff;
+      color: #9d174d;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+    .t-pill:active { transform: scale(0.96); }
+
+    /* Фиксированная нижняя панель навигации */
+    .nav-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: rgba(255, 240, 246, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 3px solid #f59e0b;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dock-btn {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid #fff;
+      background: linear-gradient(135deg, #ec4899, #be185d);
+      color: #fff;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(190, 24, 93, 0.35);
+    }
+    .dock-btn:disabled {
+      opacity: 0.35;
+      background: #9ca3af;
+      box-shadow: none;
+    }
+    .counter-pill {
+      font-weight: 900;
+      font-size: 14px;
+      color: #be185d;
+      background: #fde047;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 2px solid #ff1493;
+    }
+
+    /* Настройки для сохранения в PDF (Ctrl+P) — печатает все 10 слайдов красиво по страницам */
+    @media print {
+      body { background: #fff !important; padding: 0 !important; }
+      .gyaru-header, .nav-dock { display: none !important; }
+      .stage { display: block !important; padding: 0 !important; }
+      .slide-card {
+        display: block !important;
+        page-break-after: always;
+        margin-bottom: 20px;
+        box-shadow: none !important;
+        border: 3px solid #ff1493 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gyaru-header">
+    <div class="gyaru-logo">🎀 C++ ARENA ★ GYARU EDITION</div>
+    <a href="https://github.io" target="_blank" class="site-jump-btn">💎 Открыть сайт</a>
+  </div>
+
+  <div class="stage" id="touch-zone">
+
+    <!-- СЛАЙД 1 -->
+    <div class="slide-card active">
+      <div class="sticker">✨ СЛАЙД 1 / 10 • ГЛАВНЫЙ ВЫПУСК 2026</div>
+      <h1>C++ Arena — яркая платформа для изучения программирования</h1>
+      <p class="sub">Интерактивный веб-сервис, где строгий язык C++ превращается в увлекательный тренажёр с ИИ-наставником, живым компилятором и уникальным дизайном.</p>
+      <div class="bento">
+        <div class="box"><h3>👑 Автор проекта</h3><p>Идея, дизайн, архитектура и разработка — <b>riegrow</b></p></div>
+        <div class="box"><h3>💖 Фишка проекта</h3><p>Никакой скучной теории — всё работает прямо в браузере с телефона и ПК</p></div>
+        <div class="box"><h3>🌐 Прямой доступ</h3><p>Опубликовано на <b>GitHub Pages</b>: riegrow43.github.io/cobe-lab</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 2 -->
+    <div class="slide-card">
+      <div class="sticker">💔 СЛАЙД 2 / 10 • ПРОБЛЕМА И РЕШЕНИЕ</div>
+      <h2>Почему новички бросают C++ на старте?</h2>
+      <p class="sub">Обычное обучение пугает сложными программами и сухими текстами без мгновенной проверки результата.</p>
+      <div class="bento">
+        <div class="box"><h3>❌ Как было раньше</h3><p>Часы на установку тяжёлых IDE и компиляторов, непонятные ошибки и скучный чёрно-белый интерфейс.</p></div>
+        <div class="box"><h3>✅ Как в C++ Arena</h3><p>Открыл ссылку → прочитал понятный разбор → решил задачу → запустил код в 1 клик и получил XP!</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 3 -->
+    <div class="slide-card">
+      <div class="sticker">🎀 СЛАЙД 3 / 10 • АРХИТЕКТУРА САЙТА</div>
+      <h2>4 главных раздела в одном окне</h2>
+      <p class="sub">Сайт построен на современной модульной сетке Bento Grid и мгновенно подстраивается под любой экран.</p>
+      <div class="bento">
+        <div class="box"><h3>📖 Теория C++</h3><p>8 пошаговых уроков с нуля с подсветкой синтаксиса и разбором каждой строчки.</p></div>
+        <div class="box"><h3>🧩 Каталог задач</h3><p>30 практических задач по возрастанию сложности + генератор новых задач.</p></div>
+        <div class="box"><h3>🤖 ИИ-Решатель</h3><p>Умный помощник с пошаговым объяснением алгоритмов и живым запуском кода.</p></div>
+        <div class="box"><h3>👤 Профиль</h3><p>Личный кабинет с аватаркой, рамками, шкалой уровня XP и картой навыков.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 4 -->
+    <div class="slide-card">
+      <div class="sticker">📚 СЛАЙД 4 / 10 • ТЕОРИЯ С НУЛЯ</div>
+      <h2>Хронология обучения: 8 уроков</h2>
+      <p class="sub">Материал выстроен последовательно — от самого первого вывода на экран до алгоритмов поиска.</p>
+      <div class="bento">
+        <div class="box"><h3>🌸 Уроки 1–4: Фундамент</h3><p>Структура программы, ввод и вывод (cin / cout), переменные, арифметика и условия if / else.</p></div>
+        <div class="box"><h3>⚡ Уроки 5–8: Продвинутый уровень</h3><p>Циклы for и while, динамические массивы (vector), строки и эффективные алгоритмы.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 5 -->
+    <div class="slide-card">
+      <div class="sticker">💎 СЛАЙД 5 / 10 • ПРАКТИКА И ЗАДАЧИ</div>
+      <h2>Каталог из 30 задач + ИИ-генератор</h2>
+      <p class="sub">Каждая задача привязана к своей теме и награждает ученика очками опыта (XP) за правильное решение.</p>
+      <div class="bento">
+        <div class="box"><h3>🔥 3 уровня сложности</h3><p>Лёгкие (базовый синтаксис), Средние (массивы, строки, матрицы) и Сложные (динамика и поиск).</p></div>
+        <div class="box"><h3>✨ Бесконечный тренажёр</h3><p>Кнопка генерации от ИИ придумывает новые задачи с тестами по выбранной теме в один клик.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 6 -->
+    <div class="slide-card">
+      <div class="sticker">⚙️ СЛАЙД 6 / 10 • ОБЛАЧНЫЙ КОМПИЛЯТОР</div>
+      <h2>Живой запуск кода GCC 13.2 в браузере</h2>
+      <p class="sub">Код отправляется на сервер компиляции Wandbox GCC с поддержкой стандарта C++17 и пользовательского ввода.</p>
+      <div class="bento">
+        <div class="box"><h3>⌨️ Ввод и вывод (stdin / stdout)</h3><p>Можно вводить свои тестовые числа в отдельное окно и сразу видеть результат работы программы.</p></div>
+        <div class="box"><h3>🛡️ Отказоустойчивость</h3><p>При сбоях сети включается локальный резервный анализатор, проверяющий синтаксис без зависаний.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 7 -->
+    <div class="slide-card">
+      <div class="sticker">🤖 СЛАЙД 7 / 10 • ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</div>
+      <h2>ИИ-Решатель и пошаговый наставник</h2>
+      <p class="sub">Инструмент помогает разобраться в трудной задаче, не просто выдавая ответ, а обучая логике.</p>
+      <div class="bento">
+        <div class="box"><h3>🧠 Разбор алгоритма</h3><p>Нейросеть объясняет идею решения, оценивает сложность O(N) и приводит наглядные примеры.</p></div>
+        <div class="box"><h3>✏️ Редактируемый Runner</h3><p>Код от ИИ можно менять прямо внутри ответа и тут же запускать его на проверку.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 8 -->
+    <div class="slide-card" id="gyaru-demo-slide">
+      <div class="sticker">💅 СЛАЙД 8 / 10 • UI / UX МАКСИМАЛИЗМ</div>
+      <h2>6 уникальных тем оформления сайта</h2>
+      <p class="sub">Никакого скучного минимализма! Нажмите на кнопки ниже, чтобы поменять стиль этого слайда прямо сейчас:</p>
+      <div class="theme-pills">
+        <button type="button" class="t-pill" id="btn-th-gyaru">🎀 Gyaru Pink</button>
+        <button type="button" class="t-pill" id="btn-th-goth">🕯️ Gothic Gold</button>
+        <button type="button" class="t-pill" id="btn-th-scene">🦖 Scene Neon</button>
+        <button type="button" class="t-pill" id="btn-th-ny">🎄 New Year</button>
+      </div>
+      <div class="bento">
+        <div class="box"><h3>🎨 Атмосфера под настроение</h3><p>От роскошной готики с золотым гербом R до неонового леопарда в стиле 2007 года и новогоднего декора.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 9 -->
+    <div class="slide-card">
+      <div class="sticker">👑 СЛАЙД 9 / 10 • ПРОФИЛЬ И БЕЗОПАСНОСТЬ</div>
+      <h2>Геймификация и защита данных</h2>
+      <p class="sub">Личный кабинет превращает учёбу в игру, а данные пользователя надёжно защищены.</p>
+      <div class="bento">
+        <div class="box"><h3>💖 Кастомизация профиля</h3><p>Загрузка своей аватарки, выбор декоративных рамок, смена обложки, шкала уровня XP и 6 достижений.</p></div>
+        <div class="box"><h3>🔐 Безопасность и бэкап</h3><p>В коде нет секретных API-ключей, а прогресс хранится локально с экспортом и импортом в файл JSON.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 10 -->
+    <div class="slide-card" style="text-align:center;">
+      <div class="sticker">🌟 СЛАЙД 10 / 10 • СПАСИБО ЗА ВНИМАНИЕ!</div>
+      <h1>Готова показать сайт вживую!</h1>
+      <p class="sub">Нажмите на яркую кнопку ниже, чтобы сразу перейти из презентации на рабочий тренажёр C++ Arena:</p>
+      <a href="index.html" target="_blank" class="site-jump-btn" style="font-size:15px; padding:13px 26px; display:inline-block; margin-bottom:14px;">🚀 ПЕРЕЙТИ НА САЙТ C++ ARENA</a>
+      <div style="font-family:monospace; font-size:12.5px; color:#9d174d; font-weight:700;">https://github.io</div>
+    </div>
+
+  </div>
+
+  <div class="nav-dock">
+    <button type="button" class="dock-btn" id="prev-slide" disabled>← Назад</button>
+    <span class="counter-pill" id="slide-num">1 / 10</span>
+    <button type="button" class="dock-btn" id="next-slide">Вперёд →</button>
+  </div>
+
+  <script>
+    var slides = document.querySelectorAll(".slide-card");
+    var prevBtn = document.getElementById("prev-slide");
+    var nextBtn = document.getElementById("next-slide");
+    var numBadge = document.getElementById("slide-num");
+    var cur = 0;
+    var startX = 0;
+
+    function openSlide(i) {
+      slides[cur].classList.remove("active");
+      cur = Math.max(0, Math.min(slides.length - 1, i));
+      slides[cur].classList.add("active");
+      numBadge.textContent = (cur + 1) + " / " + slides.length;
+      prevBtn.disabled = (cur === 0);
+      nextBtn.disabled = (cur === slides.length - 1);
+      window.scrollTo(0, 0);
+    }
+
+    prevBtn.addEventListener("click", function () { openSlide(cur - 1); });
+    nextBtn.addEventListener("click", function () { openSlide(cur + 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === " ") openSlide(cur + 1);
+      if (e.key === "ArrowLeft") openSlide(cur - 1);
+    });
+
+    document.addEventListener("touchstart", function (e) {
+      startX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener("touchend", function (e) {
+      var diff = startX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 45) {
+        openSlide(diff > 0 ? cur + 1 : cur - 1);
+      }
+    }, { passive: true });
+
+    function setCardStyle(bg, border, textColor) {
+      var card = document.getElementById("gyaru-demo-slide");
+      card.style.background = bg;
+      card.style.borderColor = border;
+      card.querySelector("h2").style.color = textColor;
+      card.querySelector("p.sub").style.color = textColor;
+    }
+
+    document.getElementById("btn-th-gyaru").addEventListener("click", function () {
+      setCardStyle("linear-gradient(180deg, #ffffff 0%, #fff5f9 100%)", "#f59e0b", "#be185d");
+    });
+    document.getElementById("btn-th-goth").addEventListener("click", function () {
+      setCardStyle("#12121b", "#eab308", "#fde047");
+    });
+    document.getElementById("btn-th-scene").addEventListener("click", function () {
+      setCardStyle("#2a0826", "#39ff14", "#39ff14");
+    });
+    document.getElementById("btn-th-ny").addEventListener("click", function () {
+      setCardStyle("#062c22", "#ef4444", "#fecaca");
+    });
+
+    openSlide(0);
+  </script>
+</body>
+</html>
