@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>C++ Arena — Интерактивная презентация (10 слайдов)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #07070c;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 85px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #0f0f18;
+      border-bottom: 1px solid rgba(234, 179, 8, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand { font-weight: 800; font-size: 15px; }
+    .brand span { color: #eab308; }
+    .live-link {
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: radial-gradient(circle at 50% 15%, rgba(124, 58, 237, 0.18), transparent 65%);
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      background: #12121e;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    }
+    .slide.active { display: block; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(234, 179, 8, 0.15);
+      color: #eab308;
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 25px; line-height: 1.25; margin-bottom: 12px; }
+    h2 { font-size: 21px; line-height: 1.3; margin-bottom: 10px; }
+    p.lead { font-size: 14px; line-height: 1.55; color: #cbd5e1; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .card h3 { font-size: 15px; margin-bottom: 6px; color: #e9d5ff; }
+    .card p { font-size: 13px; line-height: 1.45; color: #94a3b8; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .demo-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .q-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .q-btn.ok { background: rgba(34,197,94,0.25); border-color: #22c55e; font-weight: 700; }
+    .q-btn.no { background: rgba(239,68,68,0.25); border-color: #ef4444; }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      background: #0d0d16;
+      border-top: 1px solid rgba(234, 179, 8, 0.45);
+    }
+    .nav-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid #a855f7;
+      background: #2e1065;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .nav-btn:disabled { opacity: 0.35; border-color: #475569; background: #1e293b; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="brand">⚜️ <span>C++ Arena</span> • Презентация</div>
+    <a href="index.html" class="live-link">🚀 Открыть сайт</a>
+  </div>
+
+  <div class="viewport" id="swipe-area">
+
+    <!-- СЛАЙД 1 -->
+    <div class="slide active">
+      <div class="tag">Слайд 1 / 10 • Введение</div>
+      <h1>C++ Arena — интерактивная образовательная платформа</h1>
+      <p class="lead">Веб-тренажёр нового поколения для изучения языка C++ с нуля: от первого вывода на экран до олимпиадных алгоритмов и работы с нейросетью.</p>
+      <div class="grid">
+        <div class="card"><h3>👩‍💻 Автор</h3><p>Проектирование, код, дизайн и методика — <b>riegrow</b></p></div>
+        <div class="card"><h3>🌐 Платформа</h3><p>Работает в любом браузере на смартфоне и ПК без установки программ</p></div>
+        <div class="card"><h3>🚀 Деплой</h3><p>Размещено на <b>GitHub Pages</b> с автоматическим обновлением</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 2 -->
+    <div class="slide">
+      <div class="tag">Слайд 2 / 10 • Актуальность</div>
+      <h2>Почему новичкам сложно учить C++?</h2>
+      <p class="lead">Традиционный подход требует установки тяжёлых сред разработки и чтения сухих учебников без мгновенной обратной связи.</p>
+      <div class="grid">
+        <div class="card"><h3>❌ Барьер входа</h3><p>Настройка компиляторов (GCC/MinGW) отнимает часы и отбивает желание учиться на старте.</p></div>
+        <div class="card"><h3>❌ Разрыв теории и практики</h3><p>Непонятно, в каком порядке решать задачи и как исправить ошибки компиляции.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 3 -->
+    <div class="slide">
+      <div class="tag">Слайд 3 / 10 • Цель и задачи</div>
+      <h2>Цель проекта: «Всё в одном окне»</h2>
+      <p class="lead">Создать единую экосистему, где теория, практика, компилятор и ИИ-наставник объединены в одном интерфейсе.</p>
+      <div class="grid">
+        <div class="card"><h3>1. Структурировать базу</h3><p>Выстроить уроки и задачи строго по хронологии усложнения тем.</p></div>
+        <div class="card"><h3>2. Внедрить ИИ и компилятор</h3><p>Обеспечить запуск реального кода C++17 и объяснение решений через нейросеть.</p></div>
+        <div class="card"><h3>3. Добавить геймификацию</h3><p>Мотивировать учеников через уровни, опыт (XP), достижения и кастомизацию.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 4 -->
+    <div class="slide">
+      <div class="tag">Слайд 4 / 10 • Архитектура и стек</div>
+      <h2>Техническая реализация проекта</h2>
+      <p class="lead">Проект построен на чистом фронтенд-стеке без тяжёлых фреймворков, что обеспечивает мгновенную загрузку даже при слабом интернете.</p>
+      <div class="grid">
+        <div class="card"><h3>🎨 HTML5 + CSS3</h3><p>Адаптивная модульная сетка (Bento Grid), CSS-переменные и кастомные анимации.</p></div>
+        <div class="card"><h3>⚙️ Vanilla JavaScript</h3><p>Управление состоянием, локальная база прогресса (localStorage) и маршрутизация вкладок.</p></div>
+        <div class="card"><h3>🔌 Внешние API</h3><p>Wandbox GCC API для компиляции C++ и Pollinations AI для разбора задач.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 5 -->
+    <div class="slide">
+      <div class="tag">Слайд 5 / 10 • Обучающее ядро</div>
+      <h2>Курс теории: 8 пошаговых уроков с нуля</h2>
+      <p class="lead">Каждый урок объясняет тему простым языком, содержит готовый пример кода и закрепляется встроенным мини-тестом.</p>
+      <div class="grid">
+        <div class="card"><h3>Уроки 1–4: База</h3><p>Структура программы, ввод/вывод (cin/cout), типы данных, арифметика и условия if/else.</p></div>
+        <div class="card"><h3>Уроки 5–8: Алгоритмы</h3><p>Циклы for/while, массивы (vector), работа со строками и базовые алгоритмы поиска.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 6 -->
+    <div class="slide">
+      <div class="tag">Слайд 6 / 10 • Практика</div>
+      <h2>Каталог из 30 задач + ИИ-генератор</h2>
+      <p class="lead">Задачи разделены на 3 уровня сложности (Лёгкие, Средние, Сложные) и привязаны к соответствующим урокам теории.</p>
+      <div class="grid">
+        <div class="card"><h3>🧩 30 авторских задач</h3><p>От простейших вычислений до матриц, бинарного поиска и динамического программирования.</p></div>
+        <div class="card"><h3>✨ Бесконечный режим</h3><p>Встроенный ИИ-генератор позволяет создать новую уникальную задачу с тестами в 1 клик.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 7 -->
+    <div class="slide">
+      <div class="tag">Слайд 7 / 10 • Искусственный интеллект</div>
+      <h2>ИИ-Решатель и живой компилятор GCC</h2>
+      <p class="lead">Инструмент для глубокого разбора сложных задач с возможностью редактировать сгенерированный код прямо на странице.</p>
+      <div class="grid">
+        <div class="card"><h3>🤖 Умный разбор</h3><p>ИИ не просто даёт ответ, а расписывает идею алгоритма, оценку сложности O(N) и примеры.</p></div>
+        <div class="card"><h3>⚡ Интерактивный Runner</h3><p>Пользователь может изменить код ИИ, ввести свои данные (stdin) и сразу проверить результат (stdout).</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 8 -->
+    <div class="slide">
+      <div class="tag">Слайд 8 / 10 • Интерактив на слайде</div>
+      <h2>Попробуйте мини-тест прямо сейчас!</h2>
+      <p class="lead">Нажмите на правильный вариант ответа, чтобы увидеть, как работает проверка знаний в разделе «Теория»:</p>
+      <div class="card">
+        <h3 style="margin-bottom:10px;">Какая библиотека подключает cin и cout в C++?</h3>
+        <button type="button" class="q-btn" id="q1">A) #include &amp;lt;math&amp;gt;</button>
+        <button type="button" class="q-btn" id="q2">B) #include &amp;lt;iostream&amp;gt;</button>
+        <button type="button" class="q-btn" id="q3">C) #import &amp;lt;stdio&amp;gt;</button>
+        <div id="q-msg" style="margin-top:8px; font-weight:700; font-size:13.5px;"></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 9 -->
+    <div class="slide" id="s-theme">
+      <div class="tag">Слайд 9 / 10 • Дизайн и геймификация</div>
+      <h2>6 тем оформления и профиль разработчика</h2>
+      <p class="lead">Нажмите на кнопки ниже, чтобы протестировать смену цветовой атмосферы прямо на этом слайде:</p>
+      <div class="btn-row">
+        <button type="button" class="demo-btn" id="t-goth">🕯️ Gothic Gold</button>
+        <button type="button" class="demo-btn" id="t-coq">🎀 Coquette Pink</button>
+        <button type="button" class="demo-btn" id="t-scene">🦖 Scene Neon</button>
+        <button type="button" class="demo-btn" id="t-ny">🎄 New Year</button>
+      </div>
+      <div class="grid" style="margin-top:14px;">
+        <div class="card"><h3>👤 Личный кабинет</h3><p>Загрузка своей аватарки, декоративные рамки, шкала опыта XP, карта навыков и 6 ачивок.</p></div>
+        <div class="card"><h3>🛡️ Безопасность и бэкап</h3><p>Отсутствие секретных ключей в коде, резервный режим при сбоях сети и экспорт прогресса в JSON.</p></div>
+      </div>
+    </div>
+
+    <!-- СЛАЙД 10 -->
+    <div class="slide" style="text-align:center;">
+      <div class="tag">Слайд 10 / 10 • Итоги и развитие</div>
+      <h1>Спасибо за внимание!</h1>
+      <p class="lead">Проект полностью готов к работе и открыт для тестирования. В планах — подключение облачной БД (Supabase) и добавление Python 3.</p>
+      <a href="index.html" class="live-link" style="font-size:15px; padding:12px 24px; display:inline-block; margin-bottom:12px;">⚡ Открыть живой сайт C++ Arena</a>
+      <div style="font-family:monospace; font-size:12px; color:#94a3b8;">https://github.io</div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar">
+    <button type="button" class="nav-btn" id="p-btn" disabled>← Назад</button>
+    <span id="cnt" style="font-size:13px; font-weight:700; color:#eab308;">1 / 10</span>
+    <button type="button" class="nav-btn" id="n-btn">Вперёд →</button>
+  </div>
+
+  <script>
+    var list = document.querySelectorAll(".slide");
+    var pBtn = document.getElementById("p-btn");
+    var nBtn = document.getElementById("n-btn");
+    var cnt = document.getElementById("cnt");
+    var idx = 0;
+    var startX = 0;
+
+    function show(n) {
+      list[idx].classList.remove("active");
+      idx = Math.max(0, Math.min(list.length - 1, n));
+      list[idx].classList.add("active");
+      cnt.textContent = (idx + 1) + " / " + list.length;
+      pBtn.disabled = (idx === 0);
+      nBtn.disabled = (idx === list.length - 1);
+      window.scrollTo(0, 0);
+    }
+
+    pBtn.addEventListener("click", function () { show(idx - 1); });
+    nBtn.addEventListener("click", function () { show(idx + 1); });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+
+    document.addEventListener("touchstart", function (e) {
+      startX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener("touchend", function (e) {
+      var dx = startX - e.changedTouches[0].screenX;
+      if (Math.abs(dx) > 45) show(dx > 0 ? idx + 1 : idx - 1);
+    }, { passive: true });
+
+    function answerQuiz(btn, ok) {
+      document.querySelectorAll(".q-btn").forEach(function (x) { x.classList.remove("ok", "no"); });
+      btn.classList.add(ok ? "ok" : "no");
+      var m = document.getElementById("q-msg");
+      m.textContent = ok ? "✅ Верно! Именно так работают мини-тесты в разделе Теория." : "❌ Неверно, попробуйте выбрать вариант B!";
+      m.style.color = ok ? "#22c55e" : "#ef4444";
+    }
+
+    document.getElementById("q1").addEventListener("click", function () { answerQuiz(this, false); });
+    document.getElementById("q2").addEventListener("click", function () { answerQuiz(this, true); });
+    document.getElementById("q3").addEventListener("click", function () { answerQuiz(this, false); });
+
+    function changeDemoTheme(bg, br) {
+      var s = document.getElementById("s-theme");
+      s.style.background = bg;
+      s.style.borderColor = br;
+    }
+
+    document.getElementById("t-goth").addEventListener("click", function () { changeDemoTheme("#12121e", "#eab308"); });
+    document.getElementById("t-coq").addEventListener("click", function () { changeDemoTheme("#3b0722", "#f472b6"); });
+    document.getElementById("t-scene").addEventListener("click", function () { changeDemoTheme("#2a0826", "#39ff14"); });
+    document.getElementById("t-ny").addEventListener("click", function () { changeDemoTheme("#062c22", "#ef4444"); });
+
+    show(0);
+  </script>
+</body>
+</html>
