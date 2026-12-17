@@ -37,7 +37,6 @@
       padding-bottom: 118px;
       overflow-x: hidden;
       position: relative;
-      /* Многослойный максималистский коллаж: глиттер, сердечки, бантики, шахматка */
       background-color: #ff2a85;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(255,255,255,0.75) 0%, transparent 25%),
@@ -50,7 +49,6 @@
       background-attachment: fixed;
     }
 
-    /* Боковые вертикальные коллаж-ленты */
     body::before,
     body::after {
       content: "🎀 ✦ 💖 ✦ 🍓 ✦ 💎 ✦ 📸 ✦ 👑 ✦ 💿 ✦ 🎀 ✦ 💖 ✦ 🍒 ✦ ✨ ✦ 🐾 ✦";
@@ -75,10 +73,8 @@
       transform: translateY(-50%) rotate(90deg);
     }
 
-    /* ВЕРХНЯЯ ШАПКА-КОЛЛАЖ */
     .collage-header {
-      background:
-        repeating-linear-gradient(90deg, #ff69b4 0 16px, #fff 16px 32px);
+      background: repeating-linear-gradient(90deg, #ff69b4 0 16px, #fff 16px 32px);
       padding: 6px 10px 10px;
       position: sticky;
       top: 0;
@@ -146,7 +142,6 @@
     }
     .site-jump-btn:active { transform: scale(0.95); }
 
-    /* БЕГУЩАЯ СТРОКА */
     .ticker-wrap {
       background: #4a0423;
       color: #fde047;
@@ -176,7 +171,6 @@
       color: #fde047;
     }
 
-    /* СЦЕНА */
     .stage {
       flex: 1;
       display: flex;
@@ -187,7 +181,6 @@
       z-index: 10;
     }
 
-    /* ГЛАВНАЯ КАРТОЧКА-КОЛЛАЖ */
     .slide-card {
       display: none;
       width: 100%;
@@ -212,7 +205,6 @@
       overflow: visible;
     }
 
-    /* Угловые наклейки и блёстки поверх рамки */
     .slide-card::before {
       content: "🎀 ✦ 💎 ✦ 👑";
       position: absolute;
@@ -259,7 +251,6 @@
       to { opacity: 1; transform: scale(1) rotate(0deg) translateY(0); }
     }
 
-    /* Декоративный скотч и стикеры внутри слайда */
     .tape-strip {
       position: absolute;
       top: -13px;
@@ -274,7 +265,6 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.18);
     }
 
-    /* Верхний бейдж-наклейка */
     .sticker {
       display: inline-block;
       background: linear-gradient(135deg, #ff007f 0%, #ff1493 50%, #ff8c00 100%);
@@ -294,7 +284,6 @@
       position: relative;
     }
 
-    /* Заголовки */
     h1 {
       font-size: clamp(23px, 4.8vw, 39px);
       font-weight: 900;
@@ -336,7 +325,6 @@
       box-shadow: 0 3px 0 #ffb6d9;
     }
 
-    /* Иконки-наклейки как на 2 скриншоте */
     .icon-cloud {
       display: flex;
       flex-wrap: wrap;
@@ -365,7 +353,6 @@
       box-shadow: 0 3px 0 #ff007f, 0 5px 8px rgba(0,0,0,0.18);
     }
 
-    /* Bento-сетка максималистских карточек */
     .bento {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
@@ -392,7 +379,6 @@
     .box:nth-child(even) { transform: rotate(0.9deg); }
     .box:hover { transform: rotate(0deg) scale(1.025); z-index: 5; }
 
-    /* Уголок-стразик на каждой коробке */
     .box::before {
       content: "✦";
       position: absolute;
@@ -436,7 +422,6 @@
       display: inline-block;
     }
 
-    /* Кнопки тем на 8 слайде */
     .theme-pills {
       display: flex;
       flex-wrap: wrap;
@@ -457,15 +442,13 @@
     }
     .t-pill:active { transform: translateY(3px); box-shadow: 0 1px 0 #ff007f; }
 
-    /* Нижняя плавающая панель навигации */
     .nav-dock {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 9999;
-      background:
-        repeating-linear-gradient(90deg, #ff69b4 0 14px, #fff 14px 28px);
+      background: repeating-linear-gradient(90deg, #ff69b4 0 14px, #fff 14px 28px);
       border-top: 5px solid #4a0423;
       padding: 10px 12px 14px;
       box-shadow: 0 -8px 25px rgba(74, 4, 35, 0.55);
@@ -517,7 +500,6 @@
       white-space: nowrap;
     }
 
-    /* Дополнительные коллаж-наклейки */
     .scrapbook-row {
       display: flex;
       flex-wrap: wrap;
@@ -564,26 +546,23 @@
 </head>
 <body>
 
-  <!-- ВЕРХНЯЯ ШАПКА -->
   <header class="collage-header">
     <div class="header-inner">
       <div class="logo-cluster">
         <span class="logo-top-line">★ 2000s MAGAZINE COLLAGE ★</span>
         <span class="logo-main">🎀 C++ ARENA ★ EDITION</span>
       </div>
-      <a href="index.html" target="_blank" class="site-jump-btn">💎 Открыть сайт</a>
+      <a href="https://riegrow43.github.io/cobe-lab/" target="_blank" class="site-jump-btn">💎 Открыть сайт</a>
     </div>
   </header>
 
-  <!-- БЕГУЩАЯ СТРОКА -->
   <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker-track">
-      <span>✦ <b>C++ ARENA 2026</b> ✦ 30 ЗАДАЧ С АВТОПРОВЕРКОЙ ✦ ИИ-НАСТАВНИК ✦ КОМПИЛЯТОР GCC 13.2 В БРАУЗЕРЕ ✦ 8 УРОКОВ С НУЛЯ ✦ 6 ТЕМ ОФОРМЛЕНИЯ ✦ АВТОР: RIEGROW ✦</span>
-      <span>✦ <b>C++ ARENA 2026</b> ✦ 30 ЗАДАЧ С АВТОПРОВЕРКОЙ ✦ ИИ-НАСТАВНИК ✦ КОМПИЛЯТОР GCC 13.2 В БРАУЗЕРЕ ✦ 8 УРОКОВ С НУЛЯ ✦ 6 ТЕМ ОФОРМЛЕНИЯ ✦ АВТОР: RIEGROW ✦</span>
+      <span>✦ <b>C++ ARENA 2026</b> ✦ 30 ЗАДАЧ С АВТОПРОВЕРКОЙ ✦ ИИ-НАСТАВНИК ✦ КОМПИЛЯТОР GCC 13.2 В БРАУЗЕРЕ ✦ 8 УРОКОВ С НУЛЯ ✦ 4 ТЕМЫ ОФОРМЛЕНИЯ ✦ АВТОР: RIEGROW ✦</span>
+      <span>✦ <b>C++ ARENA 2026</b> ✦ 30 ЗАДАЧ С АВТОПРОВЕРКОЙ ✦ ИИ-НАСТАВНИК ✦ КОМПИЛЯТОР GCC 13.2 В БРАУЗЕРЕ ✦ 8 УРОКОВ С НУЛЯ ✦ 4 ТЕМЫ ОФОРМЛЕНИЯ ✦ АВТОР: RIEGROW ✦</span>
     </div>
   </div>
 
-  <!-- СЦЕНА СЛАЙДОВ -->
   <main class="stage" id="touch-zone">
 
     <!-- СЛАЙД 1 -->
@@ -613,7 +592,7 @@
         </div>
         <div class="box">
           <h3>🌐 Прямой доступ</h3>
-          <p>Опубликовано на <b>GitHub Pages</b>: <b>riegrow43.github.io</b></p>
+          <p>Опубликовано на <b>GitHub Pages</b>: <b>riegrow43.github.io/cobe-lab</b></p>
         </div>
       </div>
 
@@ -793,19 +772,17 @@
       </div>
     </section>
 
-    <!-- СЛАЙД 8 (ИНТЕРАКТИВНЫЙ) -->
+    <!-- СЛАЙД 8 (ИНТЕРАКТИВНЫЙ — 4 ТЕМЫ) -->
     <section class="slide-card" id="theme-demo-slide">
       <div class="tape-strip"></div>
       <div class="sticker">💅 СЛАЙД 8 / 10 • UI / UX МАКСИМАЛИЗМ ★</div>
-      <h2 id="demo-title">6 уникальных тем оформления сайта</h2>
+      <h2 id="demo-title">4 уникальные темы оформления сайта</h2>
       <p class="sub" id="demo-sub">🎨 Никакого скучного минимализма! Нажмите на кнопки ниже, чтобы поменять стиль этого слайда прямо сейчас:</p>
       <div class="theme-pills">
         <button type="button" class="t-pill" id="btn-th-pink">🎀 Pink Glitter</button>
         <button type="button" class="t-pill" id="btn-th-goth">🕯️ Gothic Gold</button>
         <button type="button" class="t-pill" id="btn-th-scene">🦖 Scene Neon</button>
         <button type="button" class="t-pill" id="btn-th-ny">🎄 Frosty Holiday</button>
-        <button type="button" class="t-pill" id="btn-th-berry">🍓 Berry Pop</button>
-        <button type="button" class="t-pill" id="btn-th-cyber">🌙 Cyber Angel</button>
       </div>
       <div class="bento">
         <div class="box">
@@ -852,8 +829,8 @@
       <div class="sticker">🌟 СЛАЙД 10 / 10 • СПАСИБО ЗА ВНИМАНИЕ! ★</div>
       <h1>Готова показать сайт вживую!</h1>
       <p class="sub">🚀 Нажмите на яркую кнопку ниже, чтобы сразу перейти из презентации на рабочий тренажёр C++ Arena:</p>
-      <a href="index.html" target="_blank" class="site-jump-btn" style="font-size:15px; padding:14px 26px; display:inline-block; margin-bottom:14px; animation: pulseBtn 1.8s infinite;">🚀 ПЕРЕЙТИ НА САЙТ C++ ARENA</a>
-      <div style="font-family:monospace; font-size:13px; color:#4a0423; font-weight:900; background:#fde047; display:inline-block; padding:5px 14px; border-radius:999px; border:2.5px solid #4a0423; box-shadow:0 3px 0 #ff1493;">riegrow43.github.io</div>
+      <a href="https://riegrow43.github.io/cobe-lab/" target="_blank" class="site-jump-btn" style="font-size:15px; padding:14px 26px; display:inline-block; margin-bottom:14px; animation: pulseBtn 1.8s infinite;">🚀 ПЕРЕЙТИ НА САЙТ C++ ARENA</a>
+      <div style="font-family:monospace; font-size:13px; color:#4a0423; font-weight:900; background:#fde047; display:inline-block; padding:5px 14px; border-radius:999px; border:2.5px solid #4a0423; box-shadow:0 3px 0 #ff1493;">riegrow43.github.io/cobe-lab</div>
       <div class="scrapbook-row" style="justify-content:center;">
         <span class="sticker-tag">🎀 СДЕЛАНО С ЛЮБОВЬЮ</span>
         <span class="sticker-tag">💎 RIEGROW 2026</span>
@@ -863,7 +840,6 @@
 
   </main>
 
-  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ -->
   <nav class="nav-dock">
     <div class="dock-inner">
       <button type="button" class="dock-btn" id="prev-slide" disabled>← Назад</button>
@@ -909,7 +885,6 @@
       }
     }, { passive: true });
 
-    // Переключение 6 тем на 8 слайде
     var demoCard = document.getElementById("theme-demo-slide");
 
     function applyDemoTheme(bg, outlineColor, borderCol, textCol, titleText, subText) {
@@ -958,24 +933,6 @@
         "#ef4444", "#ef4444", "#fecaca",
         "🎄 Frosty Holiday — зимняя сказка",
         "❄️ Изумрудный фон, красные акценты, снежинки и праздничное настроение."
-      );
-    });
-
-    document.getElementById("btn-th-berry").addEventListener("click", function () {
-      applyDemoTheme(
-        "linear-gradient(180deg, #fff0f5 0%, #ffb7d5 100%)",
-        "#d90452", "#d90452", "#8a0037",
-        "🍓 Berry Pop — ягодный глянец",
-        "🍒 Сочные ягодные оттенки, сладкие рамки и глянцевые кнопки."
-      );
-    });
-
-    document.getElementById("btn-th-cyber").addEventListener("click", function () {
-      applyDemoTheme(
-        "linear-gradient(180deg, #131836 0%, #29123b 100%)",
-        "#ff69b4", "#38bdf8", "#ffb3e6",
-        "🌙 Cyber Angel — цифровая мечта",
-        "💎 Кибер-фиолетовый космос, неоново-голубая подсветка и сияние звёзд."
       );
     });
 
